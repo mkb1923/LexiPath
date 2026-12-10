@@ -1,0 +1,227 @@
+{
+  "audit_version": "paket-c-v1",
+  "f23_fold_local_rt_cv": {
+    "train_valid_exercises": 93458,
+    "zero_heldout_leakage_asserted": true,
+    "elapsed_seconds": 22.86,
+    "original_global_lookup_cv": {
+      "ridge": {
+        "records": 93458,
+        "rmse_log": 0.6496447909821443,
+        "mae_log": 0.5092137738415061,
+        "r2_log": 0.03348610258601903,
+        "mae_seconds": 7.808256099891965,
+        "spearman_r": 0.211840407940848
+      },
+      "decision_tree_reg": {
+        "records": 93458,
+        "rmse_log": 0.6344992263093876,
+        "mae_log": 0.49623216357465033,
+        "r2_log": 0.07802663300700785,
+        "mae_seconds": 7.670101003082954,
+        "spearman_r": 0.2888156875429807
+      },
+      "random_forest_reg": {
+        "records": 93458,
+        "rmse_log": 0.6210879845272215,
+        "mae_log": 0.4845538277752023,
+        "r2_log": 0.11658974358007013,
+        "mae_seconds": 7.515899548498792,
+        "spearman_r": 0.35977025277963226
+      },
+      "hist_gbdt_reg": {
+        "records": 93458,
+        "rmse_log": 0.6071928235188284,
+        "mae_log": 0.47166177088541666,
+        "r2_log": 0.15567540193422613,
+        "mae_seconds": 7.362327469897087,
+        "spearman_r": 0.40959598851242646
+      }
+    },
+    "corrected_fold_local_cv": {
+      "ridge": {
+        "records": 93458,
+        "rmse_log": 0.6496340769278923,
+        "mae_log": 0.509204752238469,
+        "r2_log": 0.033517982151853865,
+        "mae_seconds": 7.8080907886026045,
+        "spearman_r": 0.21187830602563434
+      },
+      "decision_tree_reg": {
+        "records": 93458,
+        "rmse_log": 0.636308807261386,
+        "mae_log": 0.49795595900716183,
+        "r2_log": 0.072760229275464,
+        "mae_seconds": 7.687059161434864,
+        "spearman_r": 0.2826940555835537
+      },
+      "random_forest_reg": {
+        "records": 93458,
+        "rmse_log": 0.6210284257689592,
+        "mae_log": 0.4845587222681528,
+        "r2_log": 0.11675916336113257,
+        "mae_seconds": 7.515879954197196,
+        "spearman_r": 0.36102333046755836
+      },
+      "hist_gbdt_reg": {
+        "records": 93458,
+        "rmse_log": 0.6071072384936689,
+        "mae_log": 0.47158662501589554,
+        "r2_log": 0.15591340359190775,
+        "mae_seconds": 7.363046745566004,
+        "spearman_r": 0.41048478778920533
+      }
+    }
+  },
+  "f21_policy_ablation": {
+    "note": "Measures decision sensitivity across topic review pools; real human RCT learning impact remains future work.",
+    "variants": {
+      "baseline_lz_repair": {
+        "top1_flips_vs_baseline": 0,
+        "total_topics_tested": 6,
+        "mean_utility": 0.5122
+      },
+      "plus_urgency": {
+        "top1_flips_vs_baseline": 0,
+        "total_topics_tested": 6,
+        "mean_utility": 0.6151
+      },
+      "plus_visual_queue": {
+        "top1_flips_vs_baseline": 5,
+        "total_topics_tested": 6,
+        "mean_utility": 0.6442
+      },
+      "plus_rt_proxy_hesitation": {
+        "top1_flips_vs_baseline": 5,
+        "total_topics_tested": 6,
+        "mean_utility": 0.6915
+      },
+      "plus_committee_spread": {
+        "top1_flips_vs_baseline": 5,
+        "total_topics_tested": 6,
+        "mean_utility": 0.7658
+      },
+      "full_v2_policy": {
+        "top1_flips_vs_baseline": 5,
+        "total_topics_tested": 6,
+        "mean_utility": 0.7983
+      }
+    },
+    "per_topic_top1": [
+      {
+        "topic": "animals",
+        "top1": {
+          "baseline_lz_repair": "caballo",
+          "plus_urgency": "caballo",
+          "plus_visual_queue": "perro",
+          "plus_rt_proxy_hesitation": "perro",
+          "plus_committee_spread": "perro",
+          "full_v2_policy": "pescado"
+        },
+        "mean_utility": {
+          "baseline_lz_repair": 0.47887914191732106,
+          "plus_urgency": 0.5463244013398207,
+          "plus_visual_queue": 0.5754910680064874,
+          "plus_rt_proxy_hesitation": 0.6318577346731541,
+          "plus_committee_spread": 0.6874327346731541,
+          "full_v2_policy": 0.7183994013398208
+        }
+      },
+      {
+        "topic": "food",
+        "top1": {
+          "baseline_lz_repair": "agua",
+          "plus_urgency": "agua",
+          "plus_visual_queue": "agua",
+          "plus_rt_proxy_hesitation": "agua",
+          "plus_committee_spread": "agua",
+          "full_v2_policy": "agua"
+        },
+        "mean_utility": {
+          "baseline_lz_repair": 0.41202840129749885,
+          "plus_urgency": 0.49920012183842966,
+          "plus_visual_queue": 0.5283667885050963,
+          "plus_rt_proxy_hesitation": 0.5739067885050965,
+          "plus_committee_spread": 0.622923455171763,
+          "full_v2_policy": 0.6803567885050962
+        }
+      },
+      {
+        "topic": "home",
+        "top1": {
+          "baseline_lz_repair": "escritorio",
+          "plus_urgency": "escritorio",
+          "plus_visual_queue": "puerta",
+          "plus_rt_proxy_hesitation": "puerta",
+          "plus_committee_spread": "puerta",
+          "full_v2_policy": "puerta"
+        },
+        "mean_utility": {
+          "baseline_lz_repair": 0.5518049015673555,
+          "plus_urgency": 0.6529727706095393,
+          "plus_visual_queue": 0.6821394372762059,
+          "plus_rt_proxy_hesitation": 0.7268861039428726,
+          "plus_committee_spread": 0.8086277706095392,
+          "full_v2_policy": 0.8211277706095391
+        }
+      },
+      {
+        "topic": "clothing",
+        "top1": {
+          "baseline_lz_repair": "corbata",
+          "plus_urgency": "corbata",
+          "plus_visual_queue": "zapato",
+          "plus_rt_proxy_hesitation": "zapato",
+          "plus_committee_spread": "zapato",
+          "full_v2_policy": "zapato"
+        },
+        "mean_utility": {
+          "baseline_lz_repair": 0.6191539387101969,
+          "plus_urgency": 0.7311780646490997,
+          "plus_visual_queue": 0.7603447313157665,
+          "plus_rt_proxy_hesitation": 0.8011530646490997,
+          "plus_committee_spread": 0.8722030646490998,
+          "full_v2_policy": 0.9259947313157667
+        }
+      },
+      {
+        "topic": "people",
+        "top1": {
+          "baseline_lz_repair": "abuelo",
+          "plus_urgency": "abuelo",
+          "plus_visual_queue": "mujer",
+          "plus_rt_proxy_hesitation": "mujer",
+          "plus_committee_spread": "mujer",
+          "full_v2_policy": "mujer"
+        },
+        "mean_utility": {
+          "baseline_lz_repair": 0.44955283586082756,
+          "plus_urgency": 0.5704471697958073,
+          "plus_visual_queue": 0.599613836462474,
+          "plus_rt_proxy_hesitation": 0.6506405031291408,
+          "plus_committee_spread": 0.7382988364624742,
+          "full_v2_policy": 0.7601405031291408
+        }
+      },
+      {
+        "topic": "travel_objects",
+        "top1": {
+          "baseline_lz_repair": "coche",
+          "plus_urgency": "coche",
+          "plus_visual_queue": "diario",
+          "plus_rt_proxy_hesitation": "diario",
+          "plus_committee_spread": "diario",
+          "full_v2_policy": "diario"
+        },
+        "mean_utility": {
+          "baseline_lz_repair": 0.5619393478322247,
+          "plus_urgency": 0.6903333359388973,
+          "plus_visual_queue": 0.7195000026055639,
+          "plus_rt_proxy_hesitation": 0.7648366692722307,
+          "plus_committee_spread": 0.8651450026055642,
+          "full_v2_policy": 0.883545002605564
+        }
+      }
+    ]
+  }
+}

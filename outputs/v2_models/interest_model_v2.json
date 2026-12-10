@@ -1,0 +1,374 @@
+{
+  "task": "Supervised multi-label interest classification of onboarding chat utterances (typed text)",
+  "model_version": "interest_tfidf_ovr_lr_calibrated_v2",
+  "created_utc": "2026-12-02T17:58:56Z",
+  "dataset": {
+    "paths": [
+      "data/v2/interest_utterances_en.json",
+      "data/v2/interest_utterances_en_extra.json"
+    ],
+    "n_utterances": 578,
+    "n_original": 296,
+    "n_extra_diverse_vocabulary": 282,
+    "label_counts": {
+      "animals": 100,
+      "food": 103,
+      "home": 99,
+      "clothing": 97,
+      "people": 106,
+      "travel_objects": 100
+    },
+    "no_topic_utterances": 37,
+    "multi_topic_utterances": 60,
+    "provenance": "Written by the project team with AI assistance; not collected from real learners."
+  },
+  "features": "TF-IDF word 1-2 grams + TF-IDF char_wb 2-5 grams + 6 topic-lexicon counts (FeatureUnion)",
+  "model": "OneVsRestClassifier(CalibratedClassifierCV(LogisticRegression, sigmoid, cv=3))",
+  "threshold": 0.45,
+  "cv": {
+    "scheme": "5-fold shuffled KFold, seed 42",
+    "C_grid_micro_f1": {
+      "1.0": 0.8163,
+      "2.0": 0.8167,
+      "4.0": 0.8171,
+      "8.0": 0.815,
+      "16.0": 0.8186,
+      "32.0": 0.8151
+    },
+    "selected_C": 16.0
+  },
+  "model_oof_scores": {
+    "micro_f1": 0.8186,
+    "macro_f1": 0.8197,
+    "micro_precision": 0.8911,
+    "micro_recall": 0.757,
+    "subset_accuracy": 0.6869,
+    "hamming_loss": 0.0585,
+    "per_topic_f1": {
+      "animals": 0.8324,
+      "food": 0.8586,
+      "home": 0.8197,
+      "clothing": 0.8571,
+      "people": 0.761,
+      "travel_objects": 0.7892
+    }
+  },
+  "model_oof_reliability": [
+    {
+      "bin": [
+        0.0,
+        0.2
+      ],
+      "n": 2862,
+      "mean_p": 0.047,
+      "observed": 0.041
+    },
+    {
+      "bin": [
+        0.2,
+        0.45
+      ],
+      "n": 92,
+      "mean_p": 0.296,
+      "observed": 0.315
+    },
+    {
+      "bin": [
+        0.45,
+        0.7
+      ],
+      "n": 86,
+      "mean_p": 0.588,
+      "observed": 0.651
+    },
+    {
+      "bin": [
+        0.7,
+        1.0
+      ],
+      "n": 428,
+      "mean_p": 0.909,
+      "observed": 0.939
+    }
+  ],
+  "ablation_no_lexicon": {
+    "selected_C": 32.0,
+    "scores": {
+      "micro_f1": 0.6583,
+      "macro_f1": 0.6573,
+      "micro_precision": 0.7151,
+      "micro_recall": 0.6099,
+      "subset_accuracy": 0.5104,
+      "hamming_loss": 0.1104,
+      "per_topic_f1": {
+        "animals": 0.5604,
+        "food": 0.6322,
+        "home": 0.7938,
+        "clothing": 0.6885,
+        "people": 0.62,
+        "travel_objects": 0.6489
+      }
+    }
+  },
+  "keyword_baseline_scores": {
+    "micro_f1": 0.4982,
+    "macro_f1": 0.4938,
+    "micro_precision": 0.9043,
+    "micro_recall": 0.3438,
+    "subset_accuracy": 0.3408,
+    "hamming_loss": 0.1208,
+    "per_topic_f1": {
+      "animals": 0.5874,
+      "food": 0.4031,
+      "home": 0.6309,
+      "clothing": 0.5517,
+      "people": 0.3504,
+      "travel_objects": 0.4394
+    }
+  },
+  "holdout": {
+    "path": "data/v2/interest_utterances_en_holdout.json",
+    "n_utterances": 60,
+    "model_scores": {
+      "micro_f1": 0.8872,
+      "macro_f1": 0.8882,
+      "micro_precision": 0.9516,
+      "micro_recall": 0.831,
+      "subset_accuracy": 0.7667,
+      "hamming_loss": 0.0417,
+      "per_topic_f1": {
+        "animals": 0.8889,
+        "food": 0.8571,
+        "home": 0.9474,
+        "clothing": 0.9524,
+        "people": 0.75,
+        "travel_objects": 0.9333
+      }
+    },
+    "micro_f1_bootstrap_ci95": [
+      0.826,
+      0.938
+    ],
+    "reliability": [
+      {
+        "bin": [
+          0.0,
+          0.2
+        ],
+        "n": 286,
+        "mean_p": 0.036,
+        "observed": 0.01
+      },
+      {
+        "bin": [
+          0.2,
+          0.45
+        ],
+        "n": 12,
+        "mean_p": 0.326,
+        "observed": 0.75
+      },
+      {
+        "bin": [
+          0.45,
+          0.7
+        ],
+        "n": 12,
+        "mean_p": 0.6,
+        "observed": 0.917
+      },
+      {
+        "bin": [
+          0.7,
+          1.0
+        ],
+        "n": 50,
+        "mean_p": 0.896,
+        "observed": 0.96
+      }
+    ],
+    "keyword_baseline_scores": {
+      "micro_f1": 0.5053,
+      "macro_f1": 0.5141,
+      "micro_precision": 1.0,
+      "micro_recall": 0.338,
+      "subset_accuracy": 0.3333,
+      "hamming_loss": 0.1306,
+      "per_topic_f1": {
+        "animals": 0.8,
+        "food": 0.5,
+        "home": 0.4615,
+        "clothing": 0.6667,
+        "people": 0.2353,
+        "travel_objects": 0.4211
+      }
+    }
+  },
+  "unseen_vocabulary_blind_set": {
+    "path": "data/v2/interest_utterances_en_unseen.json",
+    "n_utterances": 72,
+    "model_scores": {
+      "micro_f1": 0.1795,
+      "macro_f1": 0.1695,
+      "micro_precision": 1.0,
+      "micro_recall": 0.0986,
+      "subset_accuracy": 0.125,
+      "hamming_loss": 0.1481,
+      "per_topic_f1": {
+        "animals": 0.4,
+        "food": 0.0,
+        "home": 0.1429,
+        "clothing": 0.0,
+        "people": 0.3077,
+        "travel_objects": 0.1667
+      }
+    },
+    "micro_f1_bootstrap_ci95": [
+      0.078,
+      0.295
+    ],
+    "reliability": [
+      {
+        "bin": [
+          0.0,
+          0.2
+        ],
+        "n": 397,
+        "mean_p": 0.088,
+        "observed": 0.103
+      },
+      {
+        "bin": [
+          0.2,
+          0.45
+        ],
+        "n": 28,
+        "mean_p": 0.292,
+        "observed": 0.821
+      },
+      {
+        "bin": [
+          0.45,
+          0.7
+        ],
+        "n": 7,
+        "mean_p": 0.534,
+        "observed": 1.0
+      }
+    ],
+    "keyword_baseline_scores": {
+      "micro_f1": 0.0,
+      "macro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "subset_accuracy": 0.0417,
+      "hamming_loss": 0.1644,
+      "per_topic_f1": {
+        "animals": 0.0,
+        "food": 0.0,
+        "home": 0.0,
+        "clothing": 0.0,
+        "people": 0.0,
+        "travel_objects": 0.0
+      }
+    }
+  },
+  "previous_model_on_blind_sets": {
+    "version": "interest_tfidf_ovr_lr_v1",
+    "holdout": {
+      "micro_f1": 0.9037,
+      "macro_f1": 0.9027,
+      "micro_precision": 0.9531,
+      "micro_recall": 0.8592,
+      "subset_accuracy": 0.7833,
+      "hamming_loss": 0.0361,
+      "per_topic_f1": {
+        "animals": 0.8889,
+        "food": 0.8571,
+        "home": 1.0,
+        "clothing": 0.9524,
+        "people": 0.75,
+        "travel_objects": 0.9677
+      }
+    },
+    "unseen": {
+      "path": "data/v2/interest_utterances_en_unseen.json",
+      "n_utterances": 72,
+      "model_scores": {
+        "micro_f1": 0.0789,
+        "macro_f1": 0.0722,
+        "micro_precision": 0.6,
+        "micro_recall": 0.0423,
+        "subset_accuracy": 0.0833,
+        "hamming_loss": 0.162,
+        "per_topic_f1": {
+          "animals": 0.0,
+          "food": 0.0,
+          "home": 0.0,
+          "clothing": 0.0,
+          "people": 0.2667,
+          "travel_objects": 0.1667
+        }
+      },
+      "micro_f1_bootstrap_ci95": [
+        0.0,
+        0.177
+      ],
+      "reliability": [
+        {
+          "bin": [
+            0.0,
+            0.2
+          ],
+          "n": 406,
+          "mean_p": 0.068,
+          "observed": 0.138
+        },
+        {
+          "bin": [
+            0.2,
+            0.45
+          ],
+          "n": 21,
+          "mean_p": 0.272,
+          "observed": 0.571
+        },
+        {
+          "bin": [
+            0.45,
+            0.7
+          ],
+          "n": 4,
+          "mean_p": 0.585,
+          "observed": 0.5
+        },
+        {
+          "bin": [
+            0.7,
+            1.0
+          ],
+          "n": 1,
+          "mean_p": 0.838,
+          "observed": 1.0
+        }
+      ],
+      "keyword_baseline_scores": {
+        "micro_f1": 0.0,
+        "macro_f1": 0.0,
+        "micro_precision": 0.0,
+        "micro_recall": 0.0,
+        "subset_accuracy": 0.0417,
+        "hamming_loss": 0.1644,
+        "per_topic_f1": {
+          "animals": 0.0,
+          "food": 0.0,
+          "home": 0.0,
+          "clothing": 0.0,
+          "people": 0.0,
+          "travel_objects": 0.0
+        }
+      }
+    }
+  },
+  "baseline_description": "Predict a topic when the utterance contains an English gloss of one of its catalog words (no ML)."
+}

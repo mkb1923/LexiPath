@@ -1,0 +1,32 @@
+{
+  "repeat_improvement": {
+    "word_A": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "word_B": [
+      1,
+      0
+    ],
+    "code_result": 0.4,
+    "equal_weight_per_word_change": 0.0
+  },
+  "wrong_article_accepted": {
+    "correct": 1,
+    "match_kind": "accent_hint",
+    "hint": "Accepted! Notice the exact Spanish accent spelling: \"mesa\"."
+  },
+  "different_accent_word_accepted": {
+    "correct": 1,
+    "match_kind": "accent_hint",
+    "hint": "Accepted! Notice the exact Spanish accent spelling: \"papa\"."
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LexiPath · English to Spanish Adaptive Tutor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23147780'/%3E%3Cpath d='M20 15v32h25' stroke='white' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="LexiPath home">
+        <span class="brand-mark">L<span>·</span></span><span>LexiPath</span>
+      </a>
+      <p class="sidebar-caption">Small steps.<br>Adaptive recall.</p>
+      <div class="journey" aria-label="Learning flow">
+        <div data-step="topics"><span>1</span><p>Chat &amp; topics<small>Interest chat → 6 Spanish themes</small></p></div>
+        <div data-step="diagnostic"><span>2</span><p>Baseline check<small>12 calibration prompts</small></p></div>
+        <div data-step="practice"><span>3</span><p>Adaptive rounds<small>Write · Listen · Speak · Visual</small></p></div>
+        <div data-step="progress"><span>4</span><p>6D Analytics<small>Radar profile &amp; half-life</small></p></div>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="local-icon">⌂</span>
+        <p>100% Local Execution<small>Models, speech ASR, CV vision, and SQLite run offline on your machine.</small></p>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <span class="edition">English → Spanish · 100 Words · Kademe 2 Multi-Task ML</span>
+        <nav aria-label="Top navigation">
+          <button class="quiet-button" id="how-button" type="button">How It Works</button>
+          <button class="quiet-button" id="home-button" type="button" hidden>Back to Tutor</button>
+          <button class="outline-button" id="new-button" type="button">New Learner</button>
+        </nav>
+      </header>
+      <main id="screen" tabindex="-1"><div class="loading">Initializing adaptive Spanish models…</div></main>
+      <footer class="page-footer">LexiPath Kademe 2 · 4-Model Committee + Exercise RT Proxy + Ling. Diff Reg + Apriori + 6D Unsupervised + Offline Whisper/DTW &amp; CV k-NN</footer>
+    </div>
+  </div>
+  <div id="error-message" class="error-toast" role="alert" hidden></div>
+</body>
+</html>

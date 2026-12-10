@@ -1,0 +1,296 @@
+{
+  "diagnostic_topic_formats": {
+    "animals": [
+      "reverse_translate"
+    ],
+    "food": [
+      "listen"
+    ],
+    "home": [
+      "reverse_translate"
+    ],
+    "clothing": [
+      "listen"
+    ],
+    "people": [
+      "reverse_translate"
+    ],
+    "travel_objects": [
+      "listen"
+    ]
+  },
+  "launcher": {
+    "actual_raw_features": 39,
+    "accepts_healthy_v2": false
+  },
+  "flow_probes": {
+    "intro_timer_reset": false,
+    "speak_typed_fallback": {
+      "format": "speak",
+      "correct": 1,
+      "speak_tries": 0,
+      "speak_eventually_passed": true,
+      "pronunciation": null
+    },
+    "visual_answer_leak": {
+      "max_similarity": 1.0,
+      "max_similarity_is_target": true
+    },
+    "visual_model_history": {
+      "before_total_text_profile_total": [
+        16,
+        8,
+        16
+      ],
+      "after_total_text_profile_total": [
+        17,
+        8,
+        17
+      ],
+      "word_text_history": [
+        1,
+        1
+      ],
+      "last_temporal_mode": [
+        "diario",
+        "reverse_translate"
+      ]
+    }
+  },
+  "hint_record": {
+    "correct": 0,
+    "assisted_correct": true,
+    "history_targets": 1,
+    "history_correct": 0
+  },
+  "simulation": {
+    "same_learner_id": "5fd824a1730f4c0b90aafcef9cc46ae2",
+    "before_day": 9.51986621927332e-06,
+    "warped_day": 14.00000951997108,
+    "after_reset_offset": 0.0,
+    "after_reset_effective_day": 14.000010514005467,
+    "last_record_simulated": true
+  },
+  "source_key_mismatches": [
+    {
+      "id": "raton",
+      "word_key": "ratón",
+      "canonical_count": [
+        719,
+        622
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "leon",
+      "word_key": "león",
+      "canonical_count": [
+        448,
+        368
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "pinguino",
+      "word_key": "pingüino",
+      "canonical_count": [
+        494,
+        240
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "pajaro",
+      "word_key": "pájaro",
+      "canonical_count": [
+        147,
+        101
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "arana",
+      "word_key": "araña",
+      "canonical_count": [
+        120,
+        84
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "limon",
+      "word_key": "limón",
+      "canonical_count": [
+        474,
+        407
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "cafe",
+      "word_key": "café",
+      "canonical_count": [
+        16,
+        13
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "sofa",
+      "word_key": "sofá",
+      "canonical_count": [
+        137,
+        133
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "lampara",
+      "word_key": "lámpara",
+      "canonical_count": [
+        157,
+        119
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "bano",
+      "word_key": "baño",
+      "canonical_count": [
+        42,
+        33
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "sueter",
+      "word_key": "suéter",
+      "canonical_count": [
+        67,
+        52
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "cinturon",
+      "word_key": "cinturón",
+      "canonical_count": [
+        60,
+        38
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "nino",
+      "word_key": "niño",
+      "canonical_count": [
+        1071,
+        947
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "nina",
+      "word_key": "niña",
+      "canonical_count": [
+        999,
+        904
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "tio",
+      "word_key": "tío",
+      "canonical_count": [
+        232,
+        207
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "tia",
+      "word_key": "tía",
+      "canonical_count": [
+        110,
+        101
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "policia",
+      "word_key": "policía",
+      "canonical_count": [
+        31,
+        27
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "television",
+      "word_key": "televisión",
+      "canonical_count": [
+        188,
+        156
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "telefono",
+      "word_key": "teléfono",
+      "canonical_count": [
+        78,
+        47
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "estacion",
+      "word_key": "estación",
+      "canonical_count": [
+        231,
+        157
+      ],
+      "runtime_count": null
+    },
+    {
+      "id": "avion",
+      "word_key": "avión",
+      "canonical_count": [
+        31,
+        29
+      ],
+      "runtime_count": null
+    }
+  ],
+  "hgb_actual_time_monotonicity": {
+    "curves": 400,
+    "upward_steps": 238,
+    "worst": {
+      "word": "hospital",
+      "format": "reverse_translate",
+      "prior_correct": 0,
+      "from_day": 0.041666666666666664,
+      "to_day": 0.25,
+      "from_probability": 0.6139799349138698,
+      "to_probability": 0.6268163732050882,
+      "jump": 0.012836438291218388
+    }
+  },
+  "speech_rule_with_forced_correct_transcript": {
+    "passed": true,
+    "pronunciation_score": 0.7017,
+    "transcript_score": 1.0,
+    "acoustic_score": 0.1476,
+    "feedback": "Great pronunciation! Heard \"gato\"."
+  },
+  "runtime_score_batch100_ms": {
+    "all": [
+      40.14550000010786,
+      43.53699999956007,
+      38.19839999960095,
+      54.92130000038742,
+      47.16019999978016
+    ],
+    "median": 43.53699999956007
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "actual frozen ZIP v1 state",
+  "legacy_topics": [
+    "daily"
+  ],
+  "completed_diagnostic": true,
+  "status": "failed",
+  "error_type": "TutorError",
+  "error": "No eligible words remain in this round. Please start a fresh practice round."
+}

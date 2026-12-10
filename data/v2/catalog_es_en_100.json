@@ -1,0 +1,1839 @@
+{
+  "version": 3,
+  "language_pair": "en_to_es",
+  "source_dataset": "slam_es_en_500 (TRAIN verified)",
+  "topics": [
+    {
+      "id": "animals",
+      "title": "Animals",
+      "description": "Learn 18 everyday animal names from pets to wildlife."
+    },
+    {
+      "id": "food",
+      "title": "Food & Drinks",
+      "description": "Master 18 essential foods, fruits, and beverages."
+    },
+    {
+      "id": "home",
+      "title": "Home & Kitchen",
+      "description": "Practice 16 household rooms, furniture, and tableware words."
+    },
+    {
+      "id": "clothing",
+      "title": "Clothing & Style",
+      "description": "Build confidence with 16 everyday clothes and accessories."
+    },
+    {
+      "id": "people",
+      "title": "People & Roles",
+      "description": "Identify 16 family members and everyday professions."
+    },
+    {
+      "id": "travel_objects",
+      "title": "City, Travel & Objects",
+      "description": "Navigate 16 everyday objects, places, and vehicles."
+    }
+  ],
+  "words": [
+    {
+      "id": "gato",
+      "word_key": "gato",
+      "target_word": "gato",
+      "article": "el",
+      "english": "cat",
+      "topic_id": "animals",
+      "example_es": "El gato duerme en la cama.",
+      "example_en": "The cat sleeps on the bed.",
+      "audio": "/static/audio_es/gato.wav",
+      "image": "/static/visual_es/gato.svg",
+      "train_stats": {
+        "total_count": 1946,
+        "reverse_translate_count": 446,
+        "listen_count": 1500,
+        "train_accuracy": 0.8947
+      }
+    },
+    {
+      "id": "perro",
+      "word_key": "perro",
+      "target_word": "perro",
+      "article": "el",
+      "english": "dog",
+      "topic_id": "animals",
+      "example_es": "Su perro es negro.",
+      "example_en": "His dog is black.",
+      "audio": "/static/audio_es/perro.wav",
+      "image": "/static/visual_es/perro.svg",
+      "train_stats": {
+        "total_count": 457,
+        "reverse_translate_count": 112,
+        "listen_count": 345,
+        "train_accuracy": 0.8621
+      }
+    },
+    {
+      "id": "oso",
+      "word_key": "oso",
+      "target_word": "oso",
+      "article": "el",
+      "english": "bear",
+      "topic_id": "animals",
+      "example_es": "El oso camina despacio.",
+      "example_en": "The bear walks slowly.",
+      "audio": "/static/audio_es/oso.wav",
+      "image": "/static/visual_es/oso.svg",
+      "train_stats": {
+        "total_count": 855,
+        "reverse_translate_count": 280,
+        "listen_count": 575,
+        "train_accuracy": 0.8339
+      }
+    },
+    {
+      "id": "mono",
+      "word_key": "mono",
+      "target_word": "mono",
+      "article": "el",
+      "english": "monkey",
+      "topic_id": "animals",
+      "example_es": "El mono come fruta.",
+      "example_en": "The monkey eats fruit.",
+      "audio": "/static/audio_es/mono.wav",
+      "image": "/static/visual_es/mono.svg",
+      "train_stats": {
+        "total_count": 854,
+        "reverse_translate_count": 192,
+        "listen_count": 662,
+        "train_accuracy": 0.897
+      }
+    },
+    {
+      "id": "raton",
+      "word_key": "ratón",
+      "target_word": "ratón",
+      "article": "el",
+      "english": "mouse",
+      "topic_id": "animals",
+      "example_es": "El ratón bebe leche.",
+      "example_en": "The mouse drinks milk.",
+      "audio": "/static/audio_es/raton.wav",
+      "image": "/static/visual_es/raton.svg",
+      "train_stats": {
+        "total_count": 719,
+        "reverse_translate_count": 269,
+        "listen_count": 450,
+        "train_accuracy": 0.8651
+      }
+    },
+    {
+      "id": "caballo",
+      "word_key": "caballo",
+      "target_word": "caballo",
+      "article": "el",
+      "english": "horse",
+      "topic_id": "animals",
+      "example_es": "El caballo corre rápido.",
+      "example_en": "The horse runs fast.",
+      "audio": "/static/audio_es/caballo.wav",
+      "image": "/static/visual_es/caballo.svg",
+      "train_stats": {
+        "total_count": 609,
+        "reverse_translate_count": 535,
+        "listen_count": 74,
+        "train_accuracy": 0.7011
+      }
+    },
+    {
+      "id": "pollo",
+      "word_key": "pollo",
+      "target_word": "pollo",
+      "article": "el",
+      "english": "chicken",
+      "topic_id": "animals",
+      "example_es": "El pollo está en la granja.",
+      "example_en": "The chicken is on the farm.",
+      "audio": "/static/audio_es/pollo.wav",
+      "image": "/static/visual_es/pollo.svg",
+      "train_stats": {
+        "total_count": 586,
+        "reverse_translate_count": 341,
+        "listen_count": 245,
+        "train_accuracy": 0.8788
+      }
+    },
+    {
+      "id": "pescado",
+      "word_key": "pescado",
+      "target_word": "pescado",
+      "article": "el",
+      "english": "fish",
+      "topic_id": "animals",
+      "example_es": "Nuestro gato come pescado.",
+      "example_en": "Our cat eats fish.",
+      "audio": "/static/audio_es/pescado.wav",
+      "image": "/static/visual_es/pescado.svg",
+      "train_stats": {
+        "total_count": 684,
+        "reverse_translate_count": 510,
+        "listen_count": 174,
+        "train_accuracy": 0.7617
+      }
+    },
+    {
+      "id": "pato",
+      "word_key": "pato",
+      "target_word": "pato",
+      "article": "el",
+      "english": "duck",
+      "topic_id": "animals",
+      "example_es": "El pato bebe agua.",
+      "example_en": "The duck drinks water.",
+      "audio": "/static/audio_es/pato.wav",
+      "image": "/static/visual_es/pato.svg",
+      "train_stats": {
+        "total_count": 388,
+        "reverse_translate_count": 33,
+        "listen_count": 355,
+        "train_accuracy": 0.866
+      }
+    },
+    {
+      "id": "toro",
+      "word_key": "toro",
+      "target_word": "toro",
+      "article": "el",
+      "english": "bull",
+      "topic_id": "animals",
+      "example_es": "El toro come en el campo.",
+      "example_en": "The bull eats in the field.",
+      "audio": "/static/audio_es/toro.wav",
+      "image": "/static/visual_es/toro.svg",
+      "train_stats": {
+        "total_count": 449,
+        "reverse_translate_count": 162,
+        "listen_count": 287,
+        "train_accuracy": 0.8285
+      }
+    },
+    {
+      "id": "leon",
+      "word_key": "león",
+      "target_word": "león",
+      "article": "el",
+      "english": "lion",
+      "topic_id": "animals",
+      "example_es": "El león es un animal fuerte.",
+      "example_en": "The lion is a strong animal.",
+      "audio": "/static/audio_es/leon.wav",
+      "image": "/static/visual_es/leon.svg",
+      "train_stats": {
+        "total_count": 448,
+        "reverse_translate_count": 263,
+        "listen_count": 185,
+        "train_accuracy": 0.8214
+      }
+    },
+    {
+      "id": "pinguino",
+      "word_key": "pingüino",
+      "target_word": "pingüino",
+      "article": "el",
+      "english": "penguin",
+      "topic_id": "animals",
+      "example_es": "El pingüino vive en el frío.",
+      "example_en": "The penguin lives in the cold.",
+      "audio": "/static/audio_es/pinguino.wav",
+      "image": "/static/visual_es/pinguino.svg",
+      "train_stats": {
+        "total_count": 494,
+        "reverse_translate_count": 320,
+        "listen_count": 174,
+        "train_accuracy": 0.4858
+      }
+    },
+    {
+      "id": "tortuga",
+      "word_key": "tortuga",
+      "target_word": "tortuga",
+      "article": "la",
+      "english": "turtle",
+      "topic_id": "animals",
+      "example_es": "La tortuga bebe agua.",
+      "example_en": "The turtle drinks water.",
+      "audio": "/static/audio_es/tortuga.wav",
+      "image": "/static/visual_es/tortuga.svg",
+      "train_stats": {
+        "total_count": 277,
+        "reverse_translate_count": 59,
+        "listen_count": 218,
+        "train_accuracy": 0.8087
+      }
+    },
+    {
+      "id": "cerdo",
+      "word_key": "cerdo",
+      "target_word": "cerdo",
+      "article": "el",
+      "english": "pig",
+      "topic_id": "animals",
+      "example_es": "Un cerdo pequeño.",
+      "example_en": "A small pig.",
+      "audio": "/static/audio_es/cerdo.wav",
+      "image": "/static/visual_es/cerdo.svg",
+      "train_stats": {
+        "total_count": 248,
+        "reverse_translate_count": 62,
+        "listen_count": 186,
+        "train_accuracy": 0.6492
+      }
+    },
+    {
+      "id": "conejo",
+      "word_key": "conejo",
+      "target_word": "conejo",
+      "article": "el",
+      "english": "rabbit",
+      "topic_id": "animals",
+      "example_es": "El conejo es blanco.",
+      "example_en": "The rabbit is white.",
+      "audio": "/static/audio_es/conejo.wav",
+      "image": "/static/visual_es/conejo.svg",
+      "train_stats": {
+        "total_count": 184,
+        "reverse_translate_count": 31,
+        "listen_count": 153,
+        "train_accuracy": 0.6957
+      }
+    },
+    {
+      "id": "pajaro",
+      "word_key": "pájaro",
+      "target_word": "pájaro",
+      "article": "el",
+      "english": "bird",
+      "topic_id": "animals",
+      "example_es": "El pájaro canta hoy.",
+      "example_en": "The bird sings today.",
+      "audio": "/static/audio_es/pajaro.wav",
+      "image": "/static/visual_es/pajaro.svg",
+      "train_stats": {
+        "total_count": 147,
+        "reverse_translate_count": 65,
+        "listen_count": 82,
+        "train_accuracy": 0.6871
+      }
+    },
+    {
+      "id": "elefante",
+      "word_key": "elefante",
+      "target_word": "elefante",
+      "article": "el",
+      "english": "elephant",
+      "topic_id": "animals",
+      "example_es": "El elefante es gris.",
+      "example_en": "The elephant is gray.",
+      "audio": "/static/audio_es/elefante.wav",
+      "image": "/static/visual_es/elefante.svg",
+      "train_stats": {
+        "total_count": 125,
+        "reverse_translate_count": 93,
+        "listen_count": 32,
+        "train_accuracy": 0.68
+      }
+    },
+    {
+      "id": "arana",
+      "word_key": "araña",
+      "target_word": "araña",
+      "article": "la",
+      "english": "spider",
+      "topic_id": "animals",
+      "example_es": "La araña es muy pequeña.",
+      "example_en": "The spider is very small.",
+      "audio": "/static/audio_es/arana.wav",
+      "image": "/static/visual_es/arana.svg",
+      "train_stats": {
+        "total_count": 120,
+        "reverse_translate_count": 81,
+        "listen_count": 39,
+        "train_accuracy": 0.7
+      }
+    },
+    {
+      "id": "agua",
+      "word_key": "agua",
+      "target_word": "agua",
+      "article": "el",
+      "english": "water",
+      "topic_id": "food",
+      "example_es": "Yo quiero agua fría.",
+      "example_en": "I want cold water.",
+      "audio": "/static/audio_es/agua.wav",
+      "image": "/static/visual_es/agua.svg",
+      "train_stats": {
+        "total_count": 2175,
+        "reverse_translate_count": 985,
+        "listen_count": 1190,
+        "train_accuracy": 0.8437
+      }
+    },
+    {
+      "id": "pan",
+      "word_key": "pan",
+      "target_word": "pan",
+      "article": "el",
+      "english": "bread",
+      "topic_id": "food",
+      "example_es": "El pan está fresco.",
+      "example_en": "The bread is fresh.",
+      "audio": "/static/audio_es/pan.wav",
+      "image": "/static/visual_es/pan.svg",
+      "train_stats": {
+        "total_count": 1597,
+        "reverse_translate_count": 561,
+        "listen_count": 1036,
+        "train_accuracy": 0.9242
+      }
+    },
+    {
+      "id": "pasta",
+      "word_key": "pasta",
+      "target_word": "pasta",
+      "article": "la",
+      "english": "pasta",
+      "topic_id": "food",
+      "example_es": "Quiero pasta sin queso.",
+      "example_en": "I want pasta without cheese.",
+      "audio": "/static/audio_es/pasta.wav",
+      "image": "/static/visual_es/pasta.svg",
+      "train_stats": {
+        "total_count": 1725,
+        "reverse_translate_count": 498,
+        "listen_count": 1227,
+        "train_accuracy": 0.9351
+      }
+    },
+    {
+      "id": "leche",
+      "word_key": "leche",
+      "target_word": "leche",
+      "article": "la",
+      "english": "milk",
+      "topic_id": "food",
+      "example_es": "La niña bebe leche.",
+      "example_en": "The girl drinks milk.",
+      "audio": "/static/audio_es/leche.wav",
+      "image": "/static/visual_es/leche.svg",
+      "train_stats": {
+        "total_count": 1214,
+        "reverse_translate_count": 547,
+        "listen_count": 667,
+        "train_accuracy": 0.9168
+      }
+    },
+    {
+      "id": "queso",
+      "word_key": "queso",
+      "target_word": "queso",
+      "article": "el",
+      "english": "cheese",
+      "topic_id": "food",
+      "example_es": "Ella come queso y pan.",
+      "example_en": "She eats cheese and bread.",
+      "audio": "/static/audio_es/queso.wav",
+      "image": "/static/visual_es/queso.svg",
+      "train_stats": {
+        "total_count": 874,
+        "reverse_translate_count": 286,
+        "listen_count": 588,
+        "train_accuracy": 0.8146
+      }
+    },
+    {
+      "id": "manzana",
+      "word_key": "manzana",
+      "target_word": "manzana",
+      "article": "la",
+      "english": "apple",
+      "topic_id": "food",
+      "example_es": "Ella come una manzana.",
+      "example_en": "She eats an apple.",
+      "audio": "/static/audio_es/manzana.wav",
+      "image": "/static/visual_es/manzana.svg",
+      "train_stats": {
+        "total_count": 823,
+        "reverse_translate_count": 258,
+        "listen_count": 565,
+        "train_accuracy": 0.8518
+      }
+    },
+    {
+      "id": "carne",
+      "word_key": "carne",
+      "target_word": "carne",
+      "article": "la",
+      "english": "meat",
+      "topic_id": "food",
+      "example_es": "Él come carne hoy.",
+      "example_en": "He eats meat today.",
+      "audio": "/static/audio_es/carne.wav",
+      "image": "/static/visual_es/carne.svg",
+      "train_stats": {
+        "total_count": 792,
+        "reverse_translate_count": 329,
+        "listen_count": 463,
+        "train_accuracy": 0.8826
+      }
+    },
+    {
+      "id": "sopa",
+      "word_key": "sopa",
+      "target_word": "sopa",
+      "article": "la",
+      "english": "soup",
+      "topic_id": "food",
+      "example_es": "La sopa está caliente.",
+      "example_en": "The soup is hot.",
+      "audio": "/static/audio_es/sopa.wav",
+      "image": "/static/visual_es/sopa.svg",
+      "train_stats": {
+        "total_count": 651,
+        "reverse_translate_count": 181,
+        "listen_count": 470,
+        "train_accuracy": 0.8848
+      }
+    },
+    {
+      "id": "arroz",
+      "word_key": "arroz",
+      "target_word": "arroz",
+      "article": "el",
+      "english": "rice",
+      "topic_id": "food",
+      "example_es": "Como arroz con pollo.",
+      "example_en": "I eat rice with chicken.",
+      "audio": "/static/audio_es/arroz.wav",
+      "image": "/static/visual_es/arroz.svg",
+      "train_stats": {
+        "total_count": 631,
+        "reverse_translate_count": 412,
+        "listen_count": 219,
+        "train_accuracy": 0.7876
+      }
+    },
+    {
+      "id": "papa",
+      "word_key": "papa",
+      "target_word": "papa",
+      "article": "la",
+      "english": "potato",
+      "topic_id": "food",
+      "example_es": "La papa es grande.",
+      "example_en": "The potato is big.",
+      "audio": "/static/audio_es/papa.wav",
+      "image": "/static/visual_es/papa.svg",
+      "train_stats": {
+        "total_count": 503,
+        "reverse_translate_count": 104,
+        "listen_count": 399,
+        "train_accuracy": 0.9165
+      }
+    },
+    {
+      "id": "limon",
+      "word_key": "limón",
+      "target_word": "limón",
+      "article": "el",
+      "english": "lemon",
+      "topic_id": "food",
+      "example_es": "El limón es amarillo.",
+      "example_en": "The lemon is yellow.",
+      "audio": "/static/audio_es/limon.wav",
+      "image": "/static/visual_es/limon.svg",
+      "train_stats": {
+        "total_count": 474,
+        "reverse_translate_count": 210,
+        "listen_count": 264,
+        "train_accuracy": 0.8586
+      }
+    },
+    {
+      "id": "tomate",
+      "word_key": "tomate",
+      "target_word": "tomate",
+      "article": "el",
+      "english": "tomato",
+      "topic_id": "food",
+      "example_es": "El tomate es rojo.",
+      "example_en": "The tomato is red.",
+      "audio": "/static/audio_es/tomate.wav",
+      "image": "/static/visual_es/tomate.svg",
+      "train_stats": {
+        "total_count": 457,
+        "reverse_translate_count": 54,
+        "listen_count": 403,
+        "train_accuracy": 0.8009
+      }
+    },
+    {
+      "id": "huevo",
+      "word_key": "huevo",
+      "target_word": "huevo",
+      "article": "el",
+      "english": "egg",
+      "topic_id": "food",
+      "example_es": "Ella come un huevo.",
+      "example_en": "She eats an egg.",
+      "audio": "/static/audio_es/huevo.wav",
+      "image": "/static/visual_es/huevo.svg",
+      "train_stats": {
+        "total_count": 260,
+        "reverse_translate_count": 218,
+        "listen_count": 42,
+        "train_accuracy": 0.7731
+      }
+    },
+    {
+      "id": "cebolla",
+      "word_key": "cebolla",
+      "target_word": "cebolla",
+      "article": "la",
+      "english": "onion",
+      "topic_id": "food",
+      "example_es": "La cebolla está en la mesa.",
+      "example_en": "The onion is on the table.",
+      "audio": "/static/audio_es/cebolla.wav",
+      "image": "/static/visual_es/cebolla.svg",
+      "train_stats": {
+        "total_count": 267,
+        "reverse_translate_count": 215,
+        "listen_count": 52,
+        "train_accuracy": 0.6105
+      }
+    },
+    {
+      "id": "fresa",
+      "word_key": "fresa",
+      "target_word": "fresa",
+      "article": "la",
+      "english": "strawberry",
+      "topic_id": "food",
+      "example_es": "La fresa es dulce.",
+      "example_en": "The strawberry is sweet.",
+      "audio": "/static/audio_es/fresa.wav",
+      "image": "/static/visual_es/fresa.svg",
+      "train_stats": {
+        "total_count": 113,
+        "reverse_translate_count": 34,
+        "listen_count": 79,
+        "train_accuracy": 0.823
+      }
+    },
+    {
+      "id": "jugo",
+      "word_key": "jugo",
+      "target_word": "jugo",
+      "article": "el",
+      "english": "juice",
+      "topic_id": "food",
+      "example_es": "Tú bebes jugo de naranja.",
+      "example_en": "You drink orange juice.",
+      "audio": "/static/audio_es/jugo.wav",
+      "image": "/static/visual_es/jugo.svg",
+      "train_stats": {
+        "total_count": 158,
+        "reverse_translate_count": 129,
+        "listen_count": 29,
+        "train_accuracy": 0.7468
+      }
+    },
+    {
+      "id": "te",
+      "word_key": "té",
+      "target_word": "té",
+      "article": "el",
+      "english": "tea",
+      "topic_id": "food",
+      "example_es": "Quiero una taza de té.",
+      "example_en": "I want a cup of tea.",
+      "audio": "/static/audio_es/te.wav",
+      "image": "/static/visual_es/te.svg",
+      "train_stats": {
+        "total_count": 91,
+        "reverse_translate_count": 69,
+        "listen_count": 22,
+        "train_accuracy": 0.9121
+      }
+    },
+    {
+      "id": "cafe",
+      "word_key": "café",
+      "target_word": "café",
+      "article": "el",
+      "english": "coffee",
+      "topic_id": "food",
+      "example_es": "Ella bebe café con leche.",
+      "example_en": "She drinks coffee with milk.",
+      "audio": "/static/audio_es/cafe.wav",
+      "image": "/static/visual_es/cafe.svg",
+      "train_stats": {
+        "total_count": 16,
+        "reverse_translate_count": 13,
+        "listen_count": 3,
+        "train_accuracy": 0.8125
+      }
+    },
+    {
+      "id": "casa",
+      "word_key": "casa",
+      "target_word": "casa",
+      "article": "la",
+      "english": "house",
+      "topic_id": "home",
+      "example_es": "Miro hacia mi casa.",
+      "example_en": "I look toward my house.",
+      "audio": "/static/audio_es/casa.wav",
+      "image": "/static/visual_es/casa.svg",
+      "train_stats": {
+        "total_count": 94,
+        "reverse_translate_count": 65,
+        "listen_count": 29,
+        "train_accuracy": 0.8936
+      }
+    },
+    {
+      "id": "puerta",
+      "word_key": "puerta",
+      "target_word": "puerta",
+      "article": "la",
+      "english": "door",
+      "topic_id": "home",
+      "example_es": "La puerta es azul.",
+      "example_en": "The door is blue.",
+      "audio": "/static/audio_es/puerta.wav",
+      "image": "/static/visual_es/puerta.svg",
+      "train_stats": {
+        "total_count": 535,
+        "reverse_translate_count": 245,
+        "listen_count": 290,
+        "train_accuracy": 0.8
+      }
+    },
+    {
+      "id": "ventana",
+      "word_key": "ventana",
+      "target_word": "ventana",
+      "article": "la",
+      "english": "window",
+      "topic_id": "home",
+      "example_es": "La ventana está abierta.",
+      "example_en": "The window is open.",
+      "audio": "/static/audio_es/ventana.wav",
+      "image": "/static/visual_es/ventana.svg",
+      "train_stats": {
+        "total_count": 84,
+        "reverse_translate_count": 51,
+        "listen_count": 33,
+        "train_accuracy": 0.7857
+      }
+    },
+    {
+      "id": "cama",
+      "word_key": "cama",
+      "target_word": "cama",
+      "article": "la",
+      "english": "bed",
+      "topic_id": "home",
+      "example_es": "El niño duerme en la cama.",
+      "example_en": "The boy sleeps on the bed.",
+      "audio": "/static/audio_es/cama.wav",
+      "image": "/static/visual_es/cama.svg",
+      "train_stats": {
+        "total_count": 68,
+        "reverse_translate_count": 8,
+        "listen_count": 60,
+        "train_accuracy": 0.8824
+      }
+    },
+    {
+      "id": "mesa",
+      "word_key": "mesa",
+      "target_word": "mesa",
+      "article": "la",
+      "english": "table",
+      "topic_id": "home",
+      "example_es": "El libro está en la mesa.",
+      "example_en": "The book is on the table.",
+      "audio": "/static/audio_es/mesa.wav",
+      "image": "/static/visual_es/mesa.svg",
+      "train_stats": {
+        "total_count": 133,
+        "reverse_translate_count": 71,
+        "listen_count": 62,
+        "train_accuracy": 0.8271
+      }
+    },
+    {
+      "id": "silla",
+      "word_key": "silla",
+      "target_word": "silla",
+      "article": "la",
+      "english": "chair",
+      "topic_id": "home",
+      "example_es": "La silla es de madera.",
+      "example_en": "The chair is made of wood.",
+      "audio": "/static/audio_es/silla.wav",
+      "image": "/static/visual_es/silla.svg",
+      "train_stats": {
+        "total_count": 53,
+        "reverse_translate_count": 18,
+        "listen_count": 35,
+        "train_accuracy": 0.6981
+      }
+    },
+    {
+      "id": "sofa",
+      "word_key": "sofá",
+      "target_word": "sofá",
+      "article": "el",
+      "english": "sofa",
+      "topic_id": "home",
+      "example_es": "El sofá está en la sala.",
+      "example_en": "The sofa is in the living room.",
+      "audio": "/static/audio_es/sofa.wav",
+      "image": "/static/visual_es/sofa.svg",
+      "train_stats": {
+        "total_count": 137,
+        "reverse_translate_count": 29,
+        "listen_count": 108,
+        "train_accuracy": 0.9708
+      }
+    },
+    {
+      "id": "lampara",
+      "word_key": "lámpara",
+      "target_word": "lámpara",
+      "article": "la",
+      "english": "lamp",
+      "topic_id": "home",
+      "example_es": "Es mi lámpara nueva.",
+      "example_en": "It is my new lamp.",
+      "audio": "/static/audio_es/lampara.wav",
+      "image": "/static/visual_es/lampara.svg",
+      "train_stats": {
+        "total_count": 157,
+        "reverse_translate_count": 51,
+        "listen_count": 106,
+        "train_accuracy": 0.758
+      }
+    },
+    {
+      "id": "cocina",
+      "word_key": "cocina",
+      "target_word": "cocina",
+      "article": "la",
+      "english": "kitchen",
+      "topic_id": "home",
+      "example_es": "Preparamos comida en la cocina.",
+      "example_en": "We prepare food in the kitchen.",
+      "audio": "/static/audio_es/cocina.wav",
+      "image": "/static/visual_es/cocina.svg",
+      "train_stats": {
+        "total_count": 382,
+        "reverse_translate_count": 93,
+        "listen_count": 289,
+        "train_accuracy": 0.7487
+      }
+    },
+    {
+      "id": "bano",
+      "word_key": "baño",
+      "target_word": "baño",
+      "article": "el",
+      "english": "bathroom",
+      "topic_id": "home",
+      "example_es": "Limpio el baño hoy.",
+      "example_en": "I clean the bathroom today.",
+      "audio": "/static/audio_es/bano.wav",
+      "image": "/static/visual_es/bano.svg",
+      "train_stats": {
+        "total_count": 42,
+        "reverse_translate_count": 8,
+        "listen_count": 34,
+        "train_accuracy": 0.7857
+      }
+    },
+    {
+      "id": "horno",
+      "word_key": "horno",
+      "target_word": "horno",
+      "article": "el",
+      "english": "oven",
+      "topic_id": "home",
+      "example_es": "El pan está en el horno.",
+      "example_en": "The bread is in the oven.",
+      "audio": "/static/audio_es/horno.wav",
+      "image": "/static/visual_es/horno.svg",
+      "train_stats": {
+        "total_count": 151,
+        "reverse_translate_count": 63,
+        "listen_count": 88,
+        "train_accuracy": 0.7616
+      }
+    },
+    {
+      "id": "escritorio",
+      "word_key": "escritorio",
+      "target_word": "escritorio",
+      "article": "el",
+      "english": "desk",
+      "topic_id": "home",
+      "example_es": "El libro está en el escritorio.",
+      "example_en": "The book is on the desk.",
+      "audio": "/static/audio_es/escritorio.wav",
+      "image": "/static/visual_es/escritorio.svg",
+      "train_stats": {
+        "total_count": 184,
+        "reverse_translate_count": 140,
+        "listen_count": 44,
+        "train_accuracy": 0.7174
+      }
+    },
+    {
+      "id": "espejo",
+      "word_key": "espejo",
+      "target_word": "espejo",
+      "article": "el",
+      "english": "mirror",
+      "topic_id": "home",
+      "example_es": "El espejo es grande.",
+      "example_en": "The mirror is big.",
+      "audio": "/static/audio_es/espejo.wav",
+      "image": "/static/visual_es/espejo.svg",
+      "train_stats": {
+        "total_count": 320,
+        "reverse_translate_count": 66,
+        "listen_count": 254,
+        "train_accuracy": 0.6219
+      }
+    },
+    {
+      "id": "plato",
+      "word_key": "plato",
+      "target_word": "plato",
+      "article": "el",
+      "english": "plate",
+      "topic_id": "home",
+      "example_es": "El plato está limpio.",
+      "example_en": "The plate is clean.",
+      "audio": "/static/audio_es/plato.wav",
+      "image": "/static/visual_es/plato.svg",
+      "train_stats": {
+        "total_count": 134,
+        "reverse_translate_count": 68,
+        "listen_count": 66,
+        "train_accuracy": 0.8955
+      }
+    },
+    {
+      "id": "cuchara",
+      "word_key": "cuchara",
+      "target_word": "cuchara",
+      "article": "la",
+      "english": "spoon",
+      "topic_id": "home",
+      "example_es": "La cuchara está con la sopa.",
+      "example_en": "The spoon is with the soup.",
+      "audio": "/static/audio_es/cuchara.wav",
+      "image": "/static/visual_es/cuchara.svg",
+      "train_stats": {
+        "total_count": 70,
+        "reverse_translate_count": 36,
+        "listen_count": 34,
+        "train_accuracy": 0.7
+      }
+    },
+    {
+      "id": "cuchillo",
+      "word_key": "cuchillo",
+      "target_word": "cuchillo",
+      "article": "el",
+      "english": "knife",
+      "topic_id": "home",
+      "example_es": "El cuchillo está en la cocina.",
+      "example_en": "The knife is in the kitchen.",
+      "audio": "/static/audio_es/cuchillo.wav",
+      "image": "/static/visual_es/cuchillo.svg",
+      "train_stats": {
+        "total_count": 133,
+        "reverse_translate_count": 91,
+        "listen_count": 42,
+        "train_accuracy": 0.6842
+      }
+    },
+    {
+      "id": "camisa",
+      "word_key": "camisa",
+      "target_word": "camisa",
+      "article": "la",
+      "english": "shirt",
+      "topic_id": "clothing",
+      "example_es": "Tu camisa es blanca.",
+      "example_en": "Your shirt is white.",
+      "audio": "/static/audio_es/camisa.wav",
+      "image": "/static/visual_es/camisa.svg",
+      "train_stats": {
+        "total_count": 611,
+        "reverse_translate_count": 190,
+        "listen_count": 421,
+        "train_accuracy": 0.8347
+      }
+    },
+    {
+      "id": "zapato",
+      "word_key": "zapato",
+      "target_word": "zapato",
+      "article": "el",
+      "english": "shoe",
+      "topic_id": "clothing",
+      "example_es": "Mi zapato es verde.",
+      "example_en": "My shoe is green.",
+      "audio": "/static/audio_es/zapato.wav",
+      "image": "/static/visual_es/zapato.svg",
+      "train_stats": {
+        "total_count": 405,
+        "reverse_translate_count": 140,
+        "listen_count": 265,
+        "train_accuracy": 0.6914
+      }
+    },
+    {
+      "id": "abrigo",
+      "word_key": "abrigo",
+      "target_word": "abrigo",
+      "article": "el",
+      "english": "coat",
+      "topic_id": "clothing",
+      "example_es": "Llevo mi abrigo hoy.",
+      "example_en": "I wear my coat today.",
+      "audio": "/static/audio_es/abrigo.wav",
+      "image": "/static/visual_es/abrigo.svg",
+      "train_stats": {
+        "total_count": 404,
+        "reverse_translate_count": 144,
+        "listen_count": 260,
+        "train_accuracy": 0.6906
+      }
+    },
+    {
+      "id": "sombrero",
+      "word_key": "sombrero",
+      "target_word": "sombrero",
+      "article": "el",
+      "english": "hat",
+      "topic_id": "clothing",
+      "example_es": "Tu sombrero es gris.",
+      "example_en": "Your hat is gray.",
+      "audio": "/static/audio_es/sombrero.wav",
+      "image": "/static/visual_es/sombrero.svg",
+      "train_stats": {
+        "total_count": 374,
+        "reverse_translate_count": 283,
+        "listen_count": 91,
+        "train_accuracy": 0.8289
+      }
+    },
+    {
+      "id": "corbata",
+      "word_key": "corbata",
+      "target_word": "corbata",
+      "article": "la",
+      "english": "tie",
+      "topic_id": "clothing",
+      "example_es": "Mi corbata es naranja.",
+      "example_en": "My tie is orange.",
+      "audio": "/static/audio_es/corbata.wav",
+      "image": "/static/visual_es/corbata.svg",
+      "train_stats": {
+        "total_count": 354,
+        "reverse_translate_count": 106,
+        "listen_count": 248,
+        "train_accuracy": 0.6921
+      }
+    },
+    {
+      "id": "traje",
+      "word_key": "traje",
+      "target_word": "traje",
+      "article": "el",
+      "english": "suit",
+      "topic_id": "clothing",
+      "example_es": "Su traje es oscuro.",
+      "example_en": "His suit is dark.",
+      "audio": "/static/audio_es/traje.wav",
+      "image": "/static/visual_es/traje.svg",
+      "train_stats": {
+        "total_count": 343,
+        "reverse_translate_count": 58,
+        "listen_count": 285,
+        "train_accuracy": 0.7055
+      }
+    },
+    {
+      "id": "falda",
+      "word_key": "falda",
+      "target_word": "falda",
+      "article": "la",
+      "english": "skirt",
+      "topic_id": "clothing",
+      "example_es": "La falda es azul.",
+      "example_en": "The skirt is blue.",
+      "audio": "/static/audio_es/falda.wav",
+      "image": "/static/visual_es/falda.svg",
+      "train_stats": {
+        "total_count": 338,
+        "reverse_translate_count": 56,
+        "listen_count": 282,
+        "train_accuracy": 0.7959
+      }
+    },
+    {
+      "id": "botas",
+      "word_key": "botas",
+      "target_word": "botas",
+      "article": "las",
+      "english": "boots",
+      "topic_id": "clothing",
+      "example_es": "Mis botas son negras.",
+      "example_en": "My boots are black.",
+      "audio": "/static/audio_es/botas.wav",
+      "image": "/static/visual_es/botas.svg",
+      "train_stats": {
+        "total_count": 306,
+        "reverse_translate_count": 86,
+        "listen_count": 220,
+        "train_accuracy": 0.7255
+      }
+    },
+    {
+      "id": "ropa",
+      "word_key": "ropa",
+      "target_word": "ropa",
+      "article": "la",
+      "english": "clothes",
+      "topic_id": "clothing",
+      "example_es": "Mi ropa está limpia.",
+      "example_en": "My clothes are clean.",
+      "audio": "/static/audio_es/ropa.wav",
+      "image": "/static/visual_es/ropa.svg",
+      "train_stats": {
+        "total_count": 442,
+        "reverse_translate_count": 54,
+        "listen_count": 388,
+        "train_accuracy": 0.8507
+      }
+    },
+    {
+      "id": "vestido",
+      "word_key": "vestido",
+      "target_word": "vestido",
+      "article": "el",
+      "english": "dress",
+      "topic_id": "clothing",
+      "example_es": "Mi vestido es rojo.",
+      "example_en": "My dress is red.",
+      "audio": "/static/audio_es/vestido.wav",
+      "image": "/static/visual_es/vestido.svg",
+      "train_stats": {
+        "total_count": 122,
+        "reverse_translate_count": 66,
+        "listen_count": 56,
+        "train_accuracy": 0.6557
+      }
+    },
+    {
+      "id": "pantalones",
+      "word_key": "pantalones",
+      "target_word": "pantalones",
+      "article": "los",
+      "english": "pants",
+      "topic_id": "clothing",
+      "example_es": "Sus pantalones son grises.",
+      "example_en": "His pants are gray.",
+      "audio": "/static/audio_es/pantalones.wav",
+      "image": "/static/visual_es/pantalones.svg",
+      "train_stats": {
+        "total_count": 107,
+        "reverse_translate_count": 60,
+        "listen_count": 47,
+        "train_accuracy": 0.6542
+      }
+    },
+    {
+      "id": "sueter",
+      "word_key": "suéter",
+      "target_word": "suéter",
+      "article": "el",
+      "english": "sweater",
+      "topic_id": "clothing",
+      "example_es": "Es mi suéter favorito.",
+      "example_en": "It is my favorite sweater.",
+      "audio": "/static/audio_es/sueter.wav",
+      "image": "/static/visual_es/sueter.svg",
+      "train_stats": {
+        "total_count": 67,
+        "reverse_translate_count": 62,
+        "listen_count": 5,
+        "train_accuracy": 0.7761
+      }
+    },
+    {
+      "id": "cinturon",
+      "word_key": "cinturón",
+      "target_word": "cinturón",
+      "article": "el",
+      "english": "belt",
+      "topic_id": "clothing",
+      "example_es": "El cinturón es negro.",
+      "example_en": "The belt is black.",
+      "audio": "/static/audio_es/cinturon.wav",
+      "image": "/static/visual_es/cinturon.svg",
+      "train_stats": {
+        "total_count": 60,
+        "reverse_translate_count": 48,
+        "listen_count": 12,
+        "train_accuracy": 0.6333
+      }
+    },
+    {
+      "id": "cartera",
+      "word_key": "cartera",
+      "target_word": "cartera",
+      "article": "la",
+      "english": "wallet",
+      "topic_id": "clothing",
+      "example_es": "Tengo mi cartera aquí.",
+      "example_en": "I have my wallet here.",
+      "audio": "/static/audio_es/cartera.wav",
+      "image": "/static/visual_es/cartera.svg",
+      "train_stats": {
+        "total_count": 340,
+        "reverse_translate_count": 77,
+        "listen_count": 263,
+        "train_accuracy": 0.75
+      }
+    },
+    {
+      "id": "paraguas",
+      "word_key": "paraguas",
+      "target_word": "paraguas",
+      "article": "el",
+      "english": "umbrella",
+      "topic_id": "clothing",
+      "example_es": "Necesito mi paraguas hoy.",
+      "example_en": "I need my umbrella today.",
+      "audio": "/static/audio_es/paraguas.wav",
+      "image": "/static/visual_es/paraguas.svg",
+      "train_stats": {
+        "total_count": 72,
+        "reverse_translate_count": 40,
+        "listen_count": 32,
+        "train_accuracy": 0.6111
+      }
+    },
+    {
+      "id": "reloj",
+      "word_key": "reloj",
+      "target_word": "reloj",
+      "article": "el",
+      "english": "watch",
+      "topic_id": "clothing",
+      "example_es": "Tienes un reloj nuevo.",
+      "example_en": "You have a new watch.",
+      "audio": "/static/audio_es/reloj.wav",
+      "image": "/static/visual_es/reloj.svg",
+      "train_stats": {
+        "total_count": 18,
+        "reverse_translate_count": 12,
+        "listen_count": 6,
+        "train_accuracy": 0.6667
+      }
+    },
+    {
+      "id": "hombre",
+      "word_key": "hombre",
+      "target_word": "hombre",
+      "article": "el",
+      "english": "man",
+      "topic_id": "people",
+      "example_es": "Él es un hombre amable.",
+      "example_en": "He is a kind man.",
+      "audio": "/static/audio_es/hombre.wav",
+      "image": "/static/visual_es/hombre.svg",
+      "train_stats": {
+        "total_count": 1170,
+        "reverse_translate_count": 599,
+        "listen_count": 571,
+        "train_accuracy": 0.8863
+      }
+    },
+    {
+      "id": "mujer",
+      "word_key": "mujer",
+      "target_word": "mujer",
+      "article": "la",
+      "english": "woman",
+      "topic_id": "people",
+      "example_es": "La mujer lee un libro.",
+      "example_en": "The woman reads a book.",
+      "audio": "/static/audio_es/mujer.wav",
+      "image": "/static/visual_es/mujer.svg",
+      "train_stats": {
+        "total_count": 656,
+        "reverse_translate_count": 325,
+        "listen_count": 331,
+        "train_accuracy": 0.7851
+      }
+    },
+    {
+      "id": "nino",
+      "word_key": "niño",
+      "target_word": "niño",
+      "article": "el",
+      "english": "boy",
+      "topic_id": "people",
+      "example_es": "El niño estudia mucho.",
+      "example_en": "The boy studies a lot.",
+      "audio": "/static/audio_es/nino.wav",
+      "image": "/static/visual_es/nino.svg",
+      "train_stats": {
+        "total_count": 1071,
+        "reverse_translate_count": 510,
+        "listen_count": 561,
+        "train_accuracy": 0.8842
+      }
+    },
+    {
+      "id": "nina",
+      "word_key": "niña",
+      "target_word": "niña",
+      "article": "la",
+      "english": "girl",
+      "topic_id": "people",
+      "example_es": "La niña dibuja una casa.",
+      "example_en": "The girl draws a house.",
+      "audio": "/static/audio_es/nina.wav",
+      "image": "/static/visual_es/nina.svg",
+      "train_stats": {
+        "total_count": 999,
+        "reverse_translate_count": 306,
+        "listen_count": 693,
+        "train_accuracy": 0.9049
+      }
+    },
+    {
+      "id": "hermano",
+      "word_key": "hermano",
+      "target_word": "hermano",
+      "article": "el",
+      "english": "brother",
+      "topic_id": "people",
+      "example_es": "Mi hermano vive aquí.",
+      "example_en": "My brother lives here.",
+      "audio": "/static/audio_es/hermano.wav",
+      "image": "/static/visual_es/hermano.svg",
+      "train_stats": {
+        "total_count": 221,
+        "reverse_translate_count": 152,
+        "listen_count": 69,
+        "train_accuracy": 0.8552
+      }
+    },
+    {
+      "id": "hermana",
+      "word_key": "hermana",
+      "target_word": "hermana",
+      "article": "la",
+      "english": "sister",
+      "topic_id": "people",
+      "example_es": "Mi hermana tiene un trabajo.",
+      "example_en": "My sister has a job.",
+      "audio": "/static/audio_es/hermana.wav",
+      "image": "/static/visual_es/hermana.svg",
+      "train_stats": {
+        "total_count": 179,
+        "reverse_translate_count": 87,
+        "listen_count": 92,
+        "train_accuracy": 0.8715
+      }
+    },
+    {
+      "id": "abuelo",
+      "word_key": "abuelo",
+      "target_word": "abuelo",
+      "article": "el",
+      "english": "grandfather",
+      "topic_id": "people",
+      "example_es": "Mi abuelo cocina bien.",
+      "example_en": "My grandfather cooks well.",
+      "audio": "/static/audio_es/abuelo.wav",
+      "image": "/static/visual_es/abuelo.svg",
+      "train_stats": {
+        "total_count": 102,
+        "reverse_translate_count": 31,
+        "listen_count": 71,
+        "train_accuracy": 0.7255
+      }
+    },
+    {
+      "id": "abuela",
+      "word_key": "abuela",
+      "target_word": "abuela",
+      "article": "la",
+      "english": "grandmother",
+      "topic_id": "people",
+      "example_es": "Mi abuela bebe té.",
+      "example_en": "My grandmother drinks tea.",
+      "audio": "/static/audio_es/abuela.wav",
+      "image": "/static/visual_es/abuela.svg",
+      "train_stats": {
+        "total_count": 124,
+        "reverse_translate_count": 24,
+        "listen_count": 100,
+        "train_accuracy": 0.7339
+      }
+    },
+    {
+      "id": "tio",
+      "word_key": "tío",
+      "target_word": "tío",
+      "article": "el",
+      "english": "uncle",
+      "topic_id": "people",
+      "example_es": "Mi tío trabaja lejos.",
+      "example_en": "My uncle works far away.",
+      "audio": "/static/audio_es/tio.wav",
+      "image": "/static/visual_es/tio.svg",
+      "train_stats": {
+        "total_count": 232,
+        "reverse_translate_count": 85,
+        "listen_count": 147,
+        "train_accuracy": 0.8922
+      }
+    },
+    {
+      "id": "tia",
+      "word_key": "tía",
+      "target_word": "tía",
+      "article": "la",
+      "english": "aunt",
+      "topic_id": "people",
+      "example_es": "Mi tía es médica.",
+      "example_en": "My aunt is a doctor.",
+      "audio": "/static/audio_es/tia.wav",
+      "image": "/static/visual_es/tia.svg",
+      "train_stats": {
+        "total_count": 110,
+        "reverse_translate_count": 78,
+        "listen_count": 32,
+        "train_accuracy": 0.9182
+      }
+    },
+    {
+      "id": "doctor",
+      "word_key": "doctor",
+      "target_word": "doctor",
+      "article": "el",
+      "english": "doctor",
+      "topic_id": "people",
+      "example_es": "El doctor ayuda mucho.",
+      "example_en": "The doctor helps a lot.",
+      "audio": "/static/audio_es/doctor.wav",
+      "image": "/static/visual_es/doctor.svg",
+      "train_stats": {
+        "total_count": 70,
+        "reverse_translate_count": 32,
+        "listen_count": 38,
+        "train_accuracy": 0.8429
+      }
+    },
+    {
+      "id": "maestro",
+      "word_key": "maestro",
+      "target_word": "maestro",
+      "article": "el",
+      "english": "teacher",
+      "topic_id": "people",
+      "example_es": "El maestro lee un libro.",
+      "example_en": "The teacher reads a book.",
+      "audio": "/static/audio_es/maestro.wav",
+      "image": "/static/visual_es/maestro.svg",
+      "train_stats": {
+        "total_count": 49,
+        "reverse_translate_count": 20,
+        "listen_count": 29,
+        "train_accuracy": 0.7755
+      }
+    },
+    {
+      "id": "policia",
+      "word_key": "policía",
+      "target_word": "policía",
+      "article": "el",
+      "english": "police officer",
+      "topic_id": "people",
+      "example_es": "El policía cuida la ciudad.",
+      "example_en": "The police officer guards the city.",
+      "audio": "/static/audio_es/policia.wav",
+      "image": "/static/visual_es/policia.svg",
+      "train_stats": {
+        "total_count": 31,
+        "reverse_translate_count": 16,
+        "listen_count": 15,
+        "train_accuracy": 0.871
+      }
+    },
+    {
+      "id": "cocinero",
+      "word_key": "cocinero",
+      "target_word": "cocinero",
+      "article": "el",
+      "english": "chef",
+      "topic_id": "people",
+      "example_es": "El cocinero prepara la cena.",
+      "example_en": "The chef prepares dinner.",
+      "audio": "/static/audio_es/cocinero.wav",
+      "image": "/static/visual_es/cocinero.svg",
+      "train_stats": {
+        "total_count": 26,
+        "reverse_translate_count": 12,
+        "listen_count": 14,
+        "train_accuracy": 0.6923
+      }
+    },
+    {
+      "id": "rey",
+      "word_key": "rey",
+      "target_word": "rey",
+      "article": "el",
+      "english": "king",
+      "topic_id": "people",
+      "example_es": "El rey vive en el palacio.",
+      "example_en": "The king lives in the palace.",
+      "audio": "/static/audio_es/rey.wav",
+      "image": "/static/visual_es/rey.svg",
+      "train_stats": {
+        "total_count": 23,
+        "reverse_translate_count": 15,
+        "listen_count": 8,
+        "train_accuracy": 0.8696
+      }
+    },
+    {
+      "id": "reina",
+      "word_key": "reina",
+      "target_word": "reina",
+      "article": "la",
+      "english": "queen",
+      "topic_id": "people",
+      "example_es": "La reina lleva corona.",
+      "example_en": "The queen wears a crown.",
+      "audio": "/static/audio_es/reina.wav",
+      "image": "/static/visual_es/reina.svg",
+      "train_stats": {
+        "total_count": 19,
+        "reverse_translate_count": 6,
+        "listen_count": 13,
+        "train_accuracy": 0.8421
+      }
+    },
+    {
+      "id": "libro",
+      "word_key": "libro",
+      "target_word": "libro",
+      "article": "el",
+      "english": "book",
+      "topic_id": "travel_objects",
+      "example_es": "Es un libro nuevo.",
+      "example_en": "It is a new book.",
+      "audio": "/static/audio_es/libro.wav",
+      "image": "/static/visual_es/libro.svg",
+      "train_stats": {
+        "total_count": 946,
+        "reverse_translate_count": 254,
+        "listen_count": 692,
+        "train_accuracy": 0.8605
+      }
+    },
+    {
+      "id": "diario",
+      "word_key": "diario",
+      "target_word": "diario",
+      "article": "el",
+      "english": "newspaper",
+      "topic_id": "travel_objects",
+      "example_es": "Leo el diario hoy.",
+      "example_en": "I read the newspaper today.",
+      "audio": "/static/audio_es/diario.wav",
+      "image": "/static/visual_es/diario.svg",
+      "train_stats": {
+        "total_count": 410,
+        "reverse_translate_count": 116,
+        "listen_count": 294,
+        "train_accuracy": 0.7488
+      }
+    },
+    {
+      "id": "carta",
+      "word_key": "carta",
+      "target_word": "carta",
+      "article": "la",
+      "english": "letter",
+      "topic_id": "travel_objects",
+      "example_es": "Escribo una carta larga.",
+      "example_en": "I write a long letter.",
+      "audio": "/static/audio_es/carta.wav",
+      "image": "/static/visual_es/carta.svg",
+      "train_stats": {
+        "total_count": 290,
+        "reverse_translate_count": 109,
+        "listen_count": 181,
+        "train_accuracy": 0.8448
+      }
+    },
+    {
+      "id": "television",
+      "word_key": "televisión",
+      "target_word": "televisión",
+      "article": "la",
+      "english": "television",
+      "topic_id": "travel_objects",
+      "example_es": "Veo noticias en la televisión.",
+      "example_en": "I watch news on television.",
+      "audio": "/static/audio_es/television.wav",
+      "image": "/static/visual_es/television.svg",
+      "train_stats": {
+        "total_count": 188,
+        "reverse_translate_count": 89,
+        "listen_count": 99,
+        "train_accuracy": 0.8298
+      }
+    },
+    {
+      "id": "dinero",
+      "word_key": "dinero",
+      "target_word": "dinero",
+      "article": "el",
+      "english": "money",
+      "topic_id": "travel_objects",
+      "example_es": "Guardo dinero en la cartera.",
+      "example_en": "I keep money in the wallet.",
+      "audio": "/static/audio_es/dinero.wav",
+      "image": "/static/visual_es/dinero.svg",
+      "train_stats": {
+        "total_count": 81,
+        "reverse_translate_count": 59,
+        "listen_count": 22,
+        "train_accuracy": 0.9136
+      }
+    },
+    {
+      "id": "telefono",
+      "word_key": "teléfono",
+      "target_word": "teléfono",
+      "article": "el",
+      "english": "phone",
+      "topic_id": "travel_objects",
+      "example_es": "Mi teléfono es grande.",
+      "example_en": "My phone is big.",
+      "audio": "/static/audio_es/telefono.wav",
+      "image": "/static/visual_es/telefono.svg",
+      "train_stats": {
+        "total_count": 78,
+        "reverse_translate_count": 58,
+        "listen_count": 20,
+        "train_accuracy": 0.6026
+      }
+    },
+    {
+      "id": "llaves",
+      "word_key": "llaves",
+      "target_word": "llaves",
+      "article": "las",
+      "english": "keys",
+      "topic_id": "travel_objects",
+      "example_es": "Busco las llaves de casa.",
+      "example_en": "I look for the house keys.",
+      "audio": "/static/audio_es/llaves.wav",
+      "image": "/static/visual_es/llaves.svg",
+      "train_stats": {
+        "total_count": 157,
+        "reverse_translate_count": 134,
+        "listen_count": 23,
+        "train_accuracy": 0.7389
+      }
+    },
+    {
+      "id": "botella",
+      "word_key": "botella",
+      "target_word": "botella",
+      "article": "la",
+      "english": "bottle",
+      "topic_id": "travel_objects",
+      "example_es": "Es mi botella de agua.",
+      "example_en": "It is my bottle of water.",
+      "audio": "/static/audio_es/botella.wav",
+      "image": "/static/visual_es/botella.svg",
+      "train_stats": {
+        "total_count": 23,
+        "reverse_translate_count": 16,
+        "listen_count": 7,
+        "train_accuracy": 0.4783
+      }
+    },
+    {
+      "id": "vaso",
+      "word_key": "vaso",
+      "target_word": "vaso",
+      "article": "el",
+      "english": "drinking glass",
+      "topic_id": "travel_objects",
+      "example_es": "Es un vaso con agua.",
+      "example_en": "It is a glass with water.",
+      "audio": "/static/audio_es/vaso.wav",
+      "image": "/static/visual_es/vaso.svg",
+      "train_stats": {
+        "total_count": 16,
+        "reverse_translate_count": 9,
+        "listen_count": 7,
+        "train_accuracy": 0.8125
+      }
+    },
+    {
+      "id": "estacion",
+      "word_key": "estación",
+      "target_word": "estación",
+      "article": "la",
+      "english": "train station",
+      "topic_id": "travel_objects",
+      "example_es": "Voy a la estación central.",
+      "example_en": "I go to the central station.",
+      "audio": "/static/audio_es/estacion.wav",
+      "image": "/static/visual_es/estacion.svg",
+      "train_stats": {
+        "total_count": 231,
+        "reverse_translate_count": 63,
+        "listen_count": 168,
+        "train_accuracy": 0.6797
+      }
+    },
+    {
+      "id": "piscina",
+      "word_key": "piscina",
+      "target_word": "piscina",
+      "article": "la",
+      "english": "swimming pool",
+      "topic_id": "travel_objects",
+      "example_es": "Nado en la piscina.",
+      "example_en": "I swim in the swimming pool.",
+      "audio": "/static/audio_es/piscina.wav",
+      "image": "/static/visual_es/piscina.svg",
+      "train_stats": {
+        "total_count": 201,
+        "reverse_translate_count": 53,
+        "listen_count": 148,
+        "train_accuracy": 0.6219
+      }
+    },
+    {
+      "id": "coche",
+      "word_key": "coche",
+      "target_word": "coche",
+      "article": "el",
+      "english": "car",
+      "topic_id": "travel_objects",
+      "example_es": "El coche es rojo.",
+      "example_en": "The car is red.",
+      "audio": "/static/audio_es/coche.wav",
+      "image": "/static/visual_es/coche.svg",
+      "train_stats": {
+        "total_count": 54,
+        "reverse_translate_count": 35,
+        "listen_count": 19,
+        "train_accuracy": 0.8148
+      }
+    },
+    {
+      "id": "avion",
+      "word_key": "avión",
+      "target_word": "avión",
+      "article": "el",
+      "english": "airplane",
+      "topic_id": "travel_objects",
+      "example_es": "El avión vuela alto.",
+      "example_en": "The airplane flies high.",
+      "audio": "/static/audio_es/avion.wav",
+      "image": "/static/visual_es/avion.svg",
+      "train_stats": {
+        "total_count": 31,
+        "reverse_translate_count": 14,
+        "listen_count": 17,
+        "train_accuracy": 0.9355
+      }
+    },
+    {
+      "id": "hotel",
+      "word_key": "hotel",
+      "target_word": "hotel",
+      "article": "el",
+      "english": "hotel",
+      "topic_id": "travel_objects",
+      "example_es": "El hotel es grande.",
+      "example_en": "The hotel is big.",
+      "audio": "/static/audio_es/hotel.wav",
+      "image": "/static/visual_es/hotel.svg",
+      "train_stats": {
+        "total_count": 23,
+        "reverse_translate_count": 14,
+        "listen_count": 9,
+        "train_accuracy": 0.913
+      }
+    },
+    {
+      "id": "hospital",
+      "word_key": "hospital",
+      "target_word": "hospital",
+      "article": "el",
+      "english": "hospital",
+      "topic_id": "travel_objects",
+      "example_es": "El hospital está cerca.",
+      "example_en": "The hospital is nearby.",
+      "audio": "/static/audio_es/hospital.wav",
+      "image": "/static/visual_es/hospital.svg",
+      "train_stats": {
+        "total_count": 19,
+        "reverse_translate_count": 6,
+        "listen_count": 13,
+        "train_accuracy": 0.9474
+      }
+    },
+    {
+      "id": "museo",
+      "word_key": "museo",
+      "target_word": "museo",
+      "article": "el",
+      "english": "museum",
+      "topic_id": "travel_objects",
+      "example_es": "Visitamos el museo hoy.",
+      "example_en": "We visit the museum today.",
+      "audio": "/static/audio_es/museo.wav",
+      "image": "/static/visual_es/museo.svg",
+      "train_stats": {
+        "total_count": 16,
+        "reverse_translate_count": 7,
+        "listen_count": 9,
+        "train_accuracy": 0.875
+      }
+    }
+  ]
+}

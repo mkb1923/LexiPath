@@ -1,0 +1,441 @@
+{
+  "description": "Blind test set for the interest classifier: English utterances that deliberately avoid every word of the topic lexicon and catalog glosses (checked by script), to measure generalisation beyond keyword lookup. Written before the v3 model changes and never used for training or tuning. Authored by the project team (AI-assisted); NOT collected from real learners.",
+  "topics": [
+    "animals",
+    "food",
+    "home",
+    "clothing",
+    "people",
+    "travel_objects"
+  ],
+  "utterances": [
+    {
+      "text": "I help at a shelter for stray hounds and old tomcats.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "Seeing eagles and hawks circle over the hills is my favourite hobby.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "I keep a hamster and two goldfish.",
+      "topics": [
+        "animals",
+        "home"
+      ]
+    },
+    {
+      "text": "Butterflies and beetles fascinate me, I collect pictures of them.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "I ride ponies at a stable every weekend.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "I would love to see jaguars and sloths in the rainforest.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "My hobby is birdwatching with binoculars at dawn.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "I adopted a stray kitty last winter and she follows me everywhere.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "Reptiles like lizards and geckos are so cool to me.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "I feed the ducklings and swans at the pond near my school.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "Someday I want to look after creatures in a sanctuary.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "Frogs, toads and salamanders are my thing.",
+      "topics": [
+        "animals"
+      ]
+    },
+    {
+      "text": "I am always hungry, I love trying spicy noodles and dumplings.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "On Sundays I grill burgers and corn for everyone.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "Ordering churros and hot cocoa is the first thing I would do there.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "I make sourdough and pancakes almost every weekend.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "I'm a big fan of street stalls that sell empanadas.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "My favourite thing is a picnic with sandwiches and lemonade.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "I recreate courses from TV contests, starters, mains and sweets.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "Sushi, ramen and curry are what I crave most.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "I would like to learn how they prepare guacamole and salsa.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "Grocery stores in other countries fascinate me, all those spices and sauces.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "I'm vegan and always look for tasty plant-based options.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "I love ice cream, cookies and anything sweet.",
+      "topics": [
+        "food"
+      ]
+    },
+    {
+      "text": "I spend my free time rearranging shelves and hanging new curtains.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "My plants and my little nook by the radiator make me happy.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "I'm painting the walls of my studio a warm yellow.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "I like vacuuming and organising cupboards, it relaxes me.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "I'd love to describe my dream loft with a fireplace.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "Building shelves and fixing things around the place is what I do.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "I just moved into a new condo and need rugs and cushions.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "Staying in with a warm quilt and soft lights is my perfect evening.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "I love makeover shows about turning old cottages into modern ones.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "Laundry, dishes, the whole household routine, I'm good at it.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "I'd describe my rooftop terrace and the herbs I grow there.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "I hunt for old cabinets and shelves to restore for my place.",
+      "topics": [
+        "home"
+      ]
+    },
+    {
+      "text": "I collect trainers and limited edition caps.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "Thrifting for second-hand blouses and cardigans is my weekend plan.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "I design tees and hoodies for my mates' band.",
+      "topics": [
+        "clothing",
+        "people"
+      ]
+    },
+    {
+      "text": "I'd love to browse the tailors and buy a linen blazer there.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "Runway shows and seasonal trends are what I follow online.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "I always match my socks with my gloves, it's a silly habit.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "I'm into streetwear, baggy trousers and bucket caps.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "I make my own earrings and bracelets.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "Picking an elegant gown for a wedding is my kind of fun.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "I need to buy sandals and swimwear before summer.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "Embroidery and stitching patches on denim, that's my hobby.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "I like putting on elegant attire for parties.",
+      "topics": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "I spend most evenings with my nephew and niece.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "I'd like to get to know locals and hear their life stories.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "My classmates and I organise game nights.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "I am a pediatrician, I take care of little patients.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "I visit my granny's village to see all my relatives.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "Making new pals at language exchanges is the best part for me.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "My twin and I do everything together.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "I coach a youth football team on weekends.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "I'd like to have long conversations with strangers and hear their stories.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "My fiancé speaks Spanish and I want to understand his relatives.",
+      "topics": [
+        "people"
+      ]
+    },
+    {
+      "text": "I'm planning a long journey across South America with just a rucksack.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "Riding the tram and getting lost in old streets is what I'd do.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "I love tech toys, my tablet and headphones go everywhere with me.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "I spend hours in bookshops picking up thrillers and poetry.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "I'd visit galleries and cathedrals and take lots of pictures.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "Long journeys along the coast with a playlist in a convertible are my dream.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "I need to ask for directions to the ferry and the harbour.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "I'm a gamer and I like tech, consoles and smartwatches.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "Reserving a hostel near the old town would be my first step.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "I want to wander through Seville and Valencia.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "I'd like to go to the cinema and see Spanish dramas.",
+      "topics": [
+        "travel_objects"
+      ]
+    },
+    {
+      "text": "Honestly I don't know yet, I just want to learn.",
+      "topics": []
+    },
+    {
+      "text": "Nothing special comes to mind right now.",
+      "topics": []
+    },
+    {
+      "text": "I mostly sleep and scroll on weekends, nothing exciting.",
+      "topics": []
+    }
+  ]
+}

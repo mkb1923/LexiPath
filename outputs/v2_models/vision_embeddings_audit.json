@@ -1,0 +1,44 @@
+{
+  "version": "cv-hsv-hog-hu-v1",
+  "words_indexed": 100,
+  "descriptor_dim": 359,
+  "components": {
+    "hsv_hist": 128,
+    "hog_4x4x8": 128,
+    "spatial_rgb_4x4": 96,
+    "hu_moments": 7
+  },
+  "cosine_similarity_stats": {
+    "min": -0.5047,
+    "median": -0.0698,
+    "max": 0.9711
+  },
+  "pca_2d_explained_variance_sum": 0.3037,
+  "sample_hard_distractors": {
+    "gato": [
+      "perro",
+      "cerdo",
+      "pollo"
+    ],
+    "cafe": [
+      "pasta",
+      "sopa",
+      "papa"
+    ],
+    "camisa": [
+      "abrigo",
+      "zapato",
+      "botas"
+    ],
+    "doctor": [
+      "tia",
+      "rey",
+      "abuela"
+    ],
+    "avion": [
+      "carta",
+      "libro",
+      "llaves"
+    ]
+  }
+}

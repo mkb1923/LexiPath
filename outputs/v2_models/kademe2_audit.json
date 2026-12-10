@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-11-28T16:08:05.820681+00:00",
+  "kademe": 2,
+  "test_opened": false,
+  "frozen_existing_unchanged": true,
+  "frozen_existing_sha256": {
+    "v1_lr12_joblib": "e70888379ad7de867bb965718309caab4326a2f384f60ee13757129d7c7653d7",
+    "v1_kmeans_joblib": "3170768cbcc80872c9533b681a8abf4c93eea761b22090c10f026d2ac147b83d",
+    "k1_supervised_joblib": "3dc0c5ccfea416941f29228bebfcfa6d9d613b82a8dfe2916bfca981e2077ade",
+    "k1_unsupervised_joblib": "199eb8317c627d2bf07ed1dba41444b59630f329b5037c1500f1ef2c6823f600",
+    "k1_vision_joblib": "d039892ef3fed5e966477f6a59f1494b61b873519a10cfdfa24317641b2d8c71"
+  },
+  "kademe2_artifacts_sha256": {
+    "cognitive_load_v2.joblib": "1948993f30848ad44e71dc62d7ab98b2bdeccd05fc0ce7005cb436c26e700980",
+    "linguistic_difficulty_v2.joblib": "5762058569cd20ba4579a1d04d5e3e69685283e2e6dcc457d5b7e81c20865ad0",
+    "apriori_co_error_rules_v2.json": "018399b028286f31d84a5d79fd4dbbeb87dd045132281e2f3fb3c1e196346704",
+    "ensemble_committee_v2.joblib": "9a10d5753784c8184c256aaa72a4a3c91ecb287657edf352f5f0a1f037957ade"
+  },
+  "gates": {
+    "cognitive_load_positive_spearman": true,
+    "linguistic_difficulty_positive_spearman": true,
+    "apriori_non_empty_strong_rules": true,
+    "committee_monotonic_uncertainty_error_slope": true,
+    "committee_latency_lt_50ms": true,
+    "test_opened": false
+  },
+  "total_runtime_seconds": 23.3
+}

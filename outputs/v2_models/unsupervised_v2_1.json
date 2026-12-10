@@ -1,0 +1,86 @@
+{
+  "version": "unsupervised6d-v2.1",
+  "based_on": "unsupervised_v2.joblib (priors, hard words, StandardScaler, GMM, PCA-2D, IsolationForest reused)",
+  "kmeans_training_snapshots": 1399,
+  "all_train_snapshots": 1901,
+  "min_attempts_filter": 36,
+  "space": "RobustScaler -> PCA(3)",
+  "pca_explained_variance": 0.8311031853398506,
+  "k": 3,
+  "silhouette_kmeans_space": 0.32290388565054584,
+  "silhouette_std6": 0.2615058467086703,
+  "davies_bouldin_kmeans_space": 1.1531217157944391,
+  "seed_ari_mean_20": 0.9957542637129349,
+  "seed_ari_min_20": 0.9775919473738224,
+  "min_group_share": 0.08934953538241601,
+  "v2_silhouette_for_reference": 0.2332,
+  "agreement_with_v2_groups_all_snapshots": {
+    "ari": 0.7496598628019755,
+    "same_group_share": 0.9079431877958969
+  },
+  "groups": [
+    {
+      "number": 1,
+      "title": "Foundation Builders",
+      "description": "Building core recall and recognition across high-frequency words.",
+      "snapshot_count": 125,
+      "snapshot_share": 0.08934953538241601,
+      "gmm_share": 0.2644746247319514,
+      "center_original": {
+        "text_accuracy": 0.6421731863332023,
+        "listen_accuracy": 0.5875537576714619,
+        "repeat_improvement": 0.09659685430875656,
+        "temporal_retention": 0.7041929208363171,
+        "hard_word_accuracy": 0.46892165518870105,
+        "session_stability": 0.5954675438353916
+      },
+      "center_scaled": [
+        -3.226779154066628,
+        -0.5523312683937424,
+        0.26648632692602586
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Developing Steady Learners",
+      "description": "Consolidating vocabulary with emerging stability across sessions.",
+      "snapshot_count": 561,
+      "snapshot_share": 0.4010007147962831,
+      "gmm_share": 0.7083631165117942,
+      "center_original": {
+        "text_accuracy": 0.7185542061160669,
+        "listen_accuracy": 0.7789134234280377,
+        "repeat_improvement": 0.11770968322984467,
+        "temporal_retention": 0.8456365842981309,
+        "hard_word_accuracy": 0.6168960568317782,
+        "session_stability": 0.6508636680096681
+      },
+      "center_scaled": [
+        -0.6837000009226785,
+        0.39655561611233037,
+        -0.16330932956822597
+      ]
+    },
+    {
+      "number": 3,
+      "title": "High-Recall Proficient",
+      "description": "Sustaining strong retention across text, listening, and harder items.",
+      "snapshot_count": 713,
+      "snapshot_share": 0.509649749821301,
+      "gmm_share": 0.027162258756254467,
+      "center_original": {
+        "text_accuracy": 0.8386884840999153,
+        "listen_accuracy": 0.8950286768648404,
+        "repeat_improvement": 0.04513157792041017,
+        "temporal_retention": 0.8891593614071924,
+        "hard_word_accuracy": 0.7874694325059797,
+        "session_stability": 0.7428076452311178
+      },
+      "center_scaled": [
+        1.1036509043140976,
+        -0.2151841403784008,
+        0.08177523565500897
+      ]
+    }
+  ]
+}

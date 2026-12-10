@@ -1,0 +1,56 @@
+{
+  "eval_seconds": 1.31,
+  "batch100_committee_median_ms": 24.7,
+  "batch100_committee_p95_ms": 27.12,
+  "dev_targets": 42711,
+  "dev_std_mean": 0.026492023578299818,
+  "dev_std_p90": 0.05540045583109946,
+  "spearman_std_vs_error": 0.28929206391471773,
+  "dev_uncertainty_quintiles": [
+    {
+      "quintile": 1,
+      "std_min": 0.00038,
+      "std_max": 0.00916,
+      "std_mean": 0.00606,
+      "count": 8542,
+      "observed_error_rate": 0.0657,
+      "observed_accuracy": 0.9343
+    },
+    {
+      "quintile": 2,
+      "std_min": 0.00916,
+      "std_max": 0.01577,
+      "std_mean": 0.0123,
+      "count": 8542,
+      "observed_error_rate": 0.1085,
+      "observed_accuracy": 0.8915
+    },
+    {
+      "quintile": 3,
+      "std_min": 0.01577,
+      "std_max": 0.02508,
+      "std_mean": 0.02009,
+      "count": 8542,
+      "observed_error_rate": 0.1721,
+      "observed_accuracy": 0.8279
+    },
+    {
+      "quintile": 4,
+      "std_min": 0.02508,
+      "std_max": 0.04047,
+      "std_mean": 0.03199,
+      "count": 8542,
+      "observed_error_rate": 0.2594,
+      "observed_accuracy": 0.7406
+    },
+    {
+      "quintile": 5,
+      "std_min": 0.04047,
+      "std_max": 0.21013,
+      "std_mean": 0.06201,
+      "count": 8543,
+      "observed_error_rate": 0.3845,
+      "observed_accuracy": 0.6155
+    }
+  ]
+}

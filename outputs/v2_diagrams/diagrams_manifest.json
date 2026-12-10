@@ -1,0 +1,105 @@
+{
+  "generated_from_audit_utc": "2026-11-28T13:23:17.004065+00:00",
+  "test_opened": false,
+  "frozen_v1_unchanged": true,
+  "diagram_count": 6,
+  "diagrams": [
+    {
+      "id": "01_architecture",
+      "title": "System Architecture & Multi-Task ML Flow",
+      "subtitle": "End-to-end FR/NFR/MLR traceability including Kademe 2 multi-task ML & external Whisper backbone separation.",
+      "requirements_covered": [
+        "FR-01..12",
+        "NFR-01..06",
+        "MLR-01..12"
+      ],
+      "svg_file": "01_system_architecture_and_requirements.svg",
+      "png_file": "01_system_architecture_and_requirements.png",
+      "bytes_svg": 31710,
+      "bytes_png": 714685,
+      "sha256_svg": "01ece7c1277aa706bca965438fa0e72cf4226c4756d3b1d65e7295bcfedca899",
+      "sha256_png": "68545c536bd3c4addd6e6dc848409f3a48851585a75f8536103b79a35bb96d74"
+    },
+    {
+      "id": "02_supervised_benchmark",
+      "title": "7 Supervised Models & Monotonic Forgetting Curves",
+      "subtitle": "strict30 cold-start vs DEV metrics, error PR-AUC, latency SLA, and 0->14d decay.",
+      "requirements_covered": [
+        "FR-05",
+        "NFR-02",
+        "NFR-03",
+        "MLR-02",
+        "MLR-03",
+        "MLR-04"
+      ],
+      "svg_file": "02_supervised_7_benchmark_and_forgetting.svg",
+      "png_file": "02_supervised_7_benchmark_and_forgetting.png",
+      "bytes_svg": 84411,
+      "bytes_png": 526614,
+      "sha256_svg": "24894a096a916b73848e11289d4f9ce0bcbeb51ea81c16451e3d344014402981",
+      "sha256_png": "c658c4f0db6385f7a391da722131f2c9f663c51f67cc668544e8ea85e7f6845e"
+    },
+    {
+      "id": "03_unsupervised_pca_grid",
+      "title": "7 Unsupervised Methods 2D PCA Comparison Grid",
+      "subtitle": "K-Means k=3, GMM, Ward, HDBSCAN, Spectral, Isolation Forest & PCA loadings on 1,901 snapshots.",
+      "requirements_covered": [
+        "FR-07",
+        "MLR-05"
+      ],
+      "svg_file": "03_unsupervised_7_methods_pca_grid.svg",
+      "png_file": "03_unsupervised_7_methods_pca_grid.png",
+      "bytes_svg": 1960687,
+      "bytes_png": 1873007,
+      "sha256_svg": "71b5b873d9cd3f17c8cb0c9d5630f651ff54dd4326e266e8d6c7783d198025a6",
+      "sha256_png": "b6b428666ff4fa9ca53da92d773c882d2c88edc32a12793ce92b2e96dd6f8a8d"
+    },
+    {
+      "id": "04_ward_and_selection",
+      "title": "Ward Dendrogram & Cluster Selection Curves",
+      "subtitle": "Ward hierarchical merge tree, K-Means ARI stability gates, GMM BIC, and PCA scree.",
+      "requirements_covered": [
+        "FR-07",
+        "MLR-05",
+        "MLR-08"
+      ],
+      "svg_file": "04_ward_dendrogram_and_selection_curves.svg",
+      "png_file": "04_ward_dendrogram_and_selection_curves.png",
+      "bytes_svg": 76681,
+      "bytes_png": 510649,
+      "sha256_svg": "616c7e59e173c47055b4422031c98f80a98a3a84b3d5d79099268bec5b44a19a",
+      "sha256_png": "0367c097ea3ba2354cb817534734794671dcbe65ebdf2d20c01696b535212107"
+    },
+    {
+      "id": "05_ari_and_vision_map",
+      "title": "Cross-Method ARI Heatmap & 100-Word CV Visual Map",
+      "subtitle": "5x5 pairwise cluster agreement alongside 359-D HSV/HOG/RGB/Hu k-NN distractor graph.",
+      "requirements_covered": [
+        "FR-10",
+        "MLR-05",
+        "MLR-07",
+        "MLR-08"
+      ],
+      "svg_file": "05_ari_heatmap_and_visual_similarity_map.svg",
+      "png_file": "05_ari_heatmap_and_visual_similarity_map.png",
+      "bytes_svg": 65086,
+      "bytes_png": 365898,
+      "sha256_svg": "ff719933e066b129b49168fd1fab2c02e29cf9c5ad00b03dce9abffafce87902",
+      "sha256_png": "1447a92875af48dab5c1a72b39e64629ae60d6a71cbbfdf19dfeb8bee962de50"
+    },
+    {
+      "id": "06_kademe2_multitask_ml",
+      "title": "Kademe 2 Multi-Task ML & Apriori Co-Error Mining",
+      "subtitle": "Exercise RT Proxy Regression, Cold-Start Linguistics, 4-Model Committee Disagreement, and Apriori Rules.",
+      "requirements_covered": [
+        "MLR-09..12"
+      ],
+      "svg_file": "06_kademe2_multitask_ml_and_apriori.svg",
+      "png_file": "06_kademe2_multitask_ml_and_apriori.png",
+      "bytes_svg": 93938,
+      "bytes_png": 458361,
+      "sha256_svg": "47221f327c918e6f25f9981856cff2e475d4f9d6b9d4fcfa0546c99dce844e21",
+      "sha256_png": "fbbf48f4eeb209e16ecc35f95648096cb19e0cb4a8efde5e40bda06f0663687c"
+    }
+  ]
+}

@@ -1,0 +1,1695 @@
+{
+ "description": "Additional diverse-vocabulary training utterances for the interest classifier. Authored by an AI assistant for the project team; NOT collected from real learners.",
+ "topics": [
+  "animals",
+  "food",
+  "home",
+  "clothing",
+  "people",
+  "travel_objects"
+ ],
+ "utterances": [
+  {
+   "text": "I love watching hummingbirds in my garden feeder",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "my tabby won't stop knocking things off shelves",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I volunteer at a rescue shelter on weekends",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "horses are my whole life, I ride every Saturday",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'd love to see wild flamingos and howler monkeys",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "my parrot can imitate the doorbell",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I keep three goldfish and a tank of tetras",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "beekeeping is my new hobby, the hives are buzzing",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'm scared of spiders but fascinated by them",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "we raise chickens and a couple of goats on our farm",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'd like to talk about whales and dolphins",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "my hamster escaped again lol",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "puppies!!! that's all i want to talk about",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I walk my labrador by the river every morning",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "birdwatching with binoculars is so relaxing",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I want to go on a safari and see lions and elephants",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "my grandmother's cows need milking at dawn",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'm into reptiles, I own a bearded dragon and a gecko",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "turtles and tortoises are adorable",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I worry about endangered tigers and pandas",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "butterflies and ladybugs everywhere in spring",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "our vet says the kitten needs her shots",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I like grooming and training my poodle",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "snakes don't bother me at all",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I adopted a stray mutt last winter",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "owls and hawks fascinate me",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'd like to learn the names of farm creatures like sheep, pigs and ducks",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "bunnies are the cutest, mine eats carrots all day",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I took my ferret to the park yesterday",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "mosquitos are ruining my summer",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I follow a channel about octopuses and sharks",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "feeding the pigeons in the plaza is my little ritual",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "my rooster wakes the whole street at 5am",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'm a zoo volunteer and love the penguins",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "sea otters holding hands, I can't even",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I breed canaries as a hobby",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "my pup chews every slipper in the house",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "do you have a word for donkey? I met one on a trek",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "wolves and foxes in the forest, that's my thing",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "the aquarium with the jellyfish was magical",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I could eat tacos al pastor every single day",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "baking sourdough bread is my lockdown habit",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm obsessed with spicy ramen and dumplings",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I want to learn the names of fruits and veggies at the market",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "my abuela's paella is unbeatable",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm vegetarian so I need to ask about ingredients",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "coffee, strong and black, first thing in the morning",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I love trying street snacks like churros and empanadas",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "what's a good tapas bar around here?",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I grill steaks and sausages every summer weekend",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "dessert is the best course, give me flan or tiramisu",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm learning to make a decent omelette",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm craving chocolate and ice cream rn",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "ordering a table at a nice restaurant and reading the menu",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I want to know how to buy cheese and ham at the deli",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "wine tasting in the countryside sounds perfect",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I always forget to buy milk, eggs and butter",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "brunch with pancakes and orange juice",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm allergic to peanuts so I check every label",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "seafood stew by the coast, yes please",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "my fridge is full of leftovers and yoghurt",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I make a mean guacamole",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'd like to talk about spices, garlic and chili peppers",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "lunch at the cafeteria is always rice and beans",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm on a diet but I keep sneaking cookies",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "smoothies, juices and herbal tea are my thing",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I want to learn how to order a beer politely",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "my favorite supper is a bowl of soup and crusty bread",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "kebabs, falafel, hummus... I'm hungry just thinking",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I like trying new recipes from cookbooks",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "hungry!! what do you eat for breakfast there?",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I love picking tomatoes and turning them into sauce",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "snacking on crisps and nuts while I study",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "sushi night with friends is a tradition",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I bake cupcakes for every birthday",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "what do locals drink with dinner?",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I enjoy a good pasta carbonara",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm into gourmet burgers and fries",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "taking cooking classes abroad would be a dream",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "salad, grilled fish, a glass of water, simple stuff",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I just moved into a tiny flat downtown",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm repainting the living room a soft green",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "my sofa is falling apart and I need a new one",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I love decorating with plants and candles",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "fixing the leaky tap myself felt great",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "my bedroom has a huge wardrobe and a creaky bed",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm planting tomatoes and roses in the backyard",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "we're renting a house with a big terrace",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "vacuuming and doing the laundry are my Sunday chores",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I want to buy a bookshelf and a desk lamp",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "the kitchen cabinets need new handles",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm assembling flat-pack furniture and losing my mind",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "cleaning the bathroom is my least favorite task",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I love cozy blankets and cushions on the couch",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "our attic is full of old boxes",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm learning how to use a power drill and hammer",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "mowing the lawn and trimming the hedge",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'd like to describe my apartment, it has two balconies",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "the roof leaks whenever it rains",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "my landlord won't fix the heating",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I love interior design and pinterest boards for rooms",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "hanging curtains and rugs makes it feel like mine",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm tidying the garage and sorting out the basement",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "the washing machine broke down again",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I dream of a house with a fireplace",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "redecorating the nursery before the baby comes",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I sweep, mop and dust every morning",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "my studio is small but the windows are huge",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I keep a little herb garden by the kitchen window",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm saving up for a mortgage on a place of my own",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "what do you call a dishwasher or a fridge in Spanish?",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I painted the fence and built a shed",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "the living room needs a bigger table and some chairs",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I live in a dorm room with a messy roommate",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "mattress shopping is exhausting",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I want to learn words for the stairs, the hallway and the door",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I love a tidy desk and a minimalist apartment",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "changing lightbulbs and fixing shelves is my kind of weekend",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "our neighbourhood houses all have red tile roofs",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "switching to a smart thermostat for my place",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm always hunting for vintage jackets at thrift shops",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "sneakers are my weakness, I own like thirty pairs",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I knit scarves and mittens every winter",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I need a proper raincoat and some boots",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I love jewellery, especially silver rings and necklaces",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "my jeans are ripped and I like it that way",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "what should I wear to a wedding, a suit or a blazer?",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I sew my own skirts on an old machine",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "hats, sunglasses and belts finish an outfit",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I'm shopping for a swimsuit before the beach trip",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "socks always disappear in the wash",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like streetwear, hoodies and baggy trousers",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "fashion weeks and runway shows fascinate me",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I want a leather handbag that lasts",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I'm into tailoring and altering old coats",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "my favorite sweater has a hole in the elbow",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "high heels hurt my feet so I wear flats",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I'd like to know sizes and how to try things on in a shop",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I collect watches and cufflinks",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "pyjamas all day, that's my lifestyle",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I'm looking for a nice blouse and a pair of tights",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "my uniform is a shirt and tie for work",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I crochet little hats for babies",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "sandals and shorts are all I wear in summer",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I love bold prints and bright outfits",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "my scarf collection is getting out of control",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "gloves and a beanie for the cold season",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I got a tattoo-style bracelet and new earrings",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I'm obsessed with designer labels and boutique stores",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "denim jacket, white tee, done",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I want to know how to say that something is too tight or too loose",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "folding and ironing my shirts takes forever",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I bought a gorgeous silk robe",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "trainers or loafers? I can't decide",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I love putting together a stylish outfit for every season",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "my wardrobe is mostly black and grey",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I would like to learn about traditional costumes and embroidery",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "lingerie and underwear shopping is awkward in any language",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I need a waterproof jacket for hiking",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "tailor-made suits are so much better than off the rack",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "my little brother is in high school and drives me nuts",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a nurse and I work night shifts",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "meeting new people at language exchanges is my favorite",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my grandparents live in a village and I visit often",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'd like to say what my cousins and aunts do for a living",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my best mate and I have known each other since kindergarten",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a teacher and I love my students",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my boyfriend and I just celebrated two years",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I volunteer at a community center for neighbours",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I work as an engineer in a big company",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my mum is a lawyer and my dad is a carpenter",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "making friends in a new city is hard",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my wife's parents are coming for the holidays",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I want to introduce myself and ask about someone's job",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a plumber and proud of it",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I have twin sisters and a nephew",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my coworkers are like a second family",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "dating apps are weird, but I met my partner there",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'd like to talk about my roommates and neighbors",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "the baker and the pharmacist on my street know everyone",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "our club meets every Thursday and we chat for hours",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a student and I want to meet other students",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my uncle is a firefighter",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I think about my ex a lot, to be honest",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "being a good host to visiting relatives",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I work with doctors and patients all day",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my toddler just said her first words",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I care about my community, I help elderly people with shopping",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I mentor young entrepreneurs",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "a wedding with all my in-laws, cousins and godparents",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a freelance designer and my clients are great",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "what do you call a stepmother or a brother-in-law?",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'd love to hang out with locals and make pals",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my colleague is an accountant from Madrid",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "we're a big noisy clan, five kids and two grandmas",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a mechanic and my apprentice is learning fast",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "my girlfriend works as a journalist",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "strangers on the bus sometimes become friends",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I miss my buddies back home",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "waiters, police officers and taxi drivers, I'd like to learn their job titles",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm saving up for a backpacking trip through Patagonia",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love riding trains and checking the timetable",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my passport expires next month",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'm reading a thriller novel on my kindle",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I want to visit the museums and cathedrals in Barcelona",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my phone battery dies constantly",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love sci-fi movies and going to the cinema",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "booking flights and hotels is a puzzle",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I take the metro and bus to work",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I need to withdraw cash from an ATM",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'd like to rent a car and drive along the coast",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my laptop is old and slow, time for an upgrade",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I collect old maps and postcards",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "exploring ancient ruins in Peru is on my list",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I take photos with my mirrorless camera",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "what's the exchange rate for pesos?",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'm a huge fan of detective novels and poetry",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "cycling around the old town with a map",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'd love a cruise to the islands",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my headphones broke so I'm shopping for new ones",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "airport security and lost luggage stories",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I watch documentaries and series every evening",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "opening a bank account abroad seems complicated",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love long road trips with a playlist",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "the tourist office gave me a brochure of the old castle",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I want to ask for directions to the station",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like gadgets, drones and smartwatches",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I read comics and graphic novels on the tram",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "city breaks in Lisbon and Seville",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my suitcase is packed and my ticket is booked",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "taxi, ferry or scooter, any way to get around",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'm a bookworm and I spend hours in libraries",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'd like to visit a famous plaza and a fountain",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "streaming platforms have so many good films",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "hitchhiking across the country was an adventure",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'd like to talk about credit cards and budgeting for a trip",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "hiking trails and campsites in the mountains",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my tablet has all my ebooks",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I want to see the pyramids and the beaches",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "sightseeing by helicopter or hot air balloon",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my dog loves chewing my old sneakers",
+   "topics": [
+    "animals",
+    "clothing"
+   ]
+  },
+  {
+   "text": "I cook paella for my whole family on Sundays",
+   "topics": [
+    "food",
+    "people"
+   ]
+  },
+  {
+   "text": "we're painting the kitchen and then baking a cake to celebrate",
+   "topics": [
+    "home",
+    "food"
+   ]
+  },
+  {
+   "text": "I'd like to take my puppy on a road trip to the coast",
+   "topics": [
+    "animals",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my sister knits sweaters for her cats",
+   "topics": [
+    "clothing",
+    "animals"
+   ]
+  },
+  {
+   "text": "my brother is a chef in a little bistro",
+   "topics": [
+    "people",
+    "food"
+   ]
+  },
+  {
+   "text": "I bought a new sofa and a matching rug for the lounge, and I need a bigger flat",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "my roommate and I are decorating our flat together",
+   "topics": [
+    "people",
+    "home"
+   ]
+  },
+  {
+   "text": "I met my best friend while backpacking across Chile",
+   "topics": [
+    "people",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I want to find a nice pair of boots for my hiking holiday",
+   "topics": [
+    "clothing",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my neighbour's rabbit keeps eating my lettuce in the garden",
+   "topics": [
+    "animals",
+    "home"
+   ]
+  },
+  {
+   "text": "my uncle raises sheep and makes cheese",
+   "topics": [
+    "animals",
+    "food"
+   ]
+  },
+  {
+   "text": "I read cookbooks on the train",
+   "topics": [
+    "food",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my mother sews all my dresses and curtains",
+   "topics": [
+    "people",
+    "clothing"
+   ]
+  },
+  {
+   "text": "breakfast at a street cafe and then a stroll to the cathedral",
+   "topics": [
+    "food",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love shopping for jackets with my girlfriend",
+   "topics": [
+    "clothing",
+    "people"
+   ]
+  },
+  {
+   "text": "there are mice in my kitchen cupboards",
+   "topics": [
+    "animals",
+    "home"
+   ]
+  },
+  {
+   "text": "grandpa fishes and grills the trout himself",
+   "topics": [
+    "people",
+    "food"
+   ]
+  },
+  {
+   "text": "I film my horse rides with a GoPro",
+   "topics": [
+    "animals",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my coworkers and I have lunch at the noodle place every Friday",
+   "topics": [
+    "people",
+    "food"
+   ]
+  },
+  {
+   "text": "I'm hanging framed photos of my grandparents in the hallway",
+   "topics": [
+    "home",
+    "people"
+   ]
+  },
+  {
+   "text": "I wear a scarf and hat when I take the dog out in winter",
+   "topics": [
+    "clothing",
+    "animals"
+   ]
+  },
+  {
+   "text": "I want to rent a cottage with a big oven for a weekend away",
+   "topics": [
+    "home",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "my wedding dress was made by my aunt",
+   "topics": [
+    "clothing",
+    "people"
+   ]
+  },
+  {
+   "text": "we buy fresh fruit and veg at the market, then tidy the pantry at home",
+   "topics": [
+    "food",
+    "home"
+   ]
+  },
+  {
+   "text": "I'm not sure yet",
+   "topics": []
+  },
+  {
+   "text": "hmm, nothing really",
+   "topics": []
+  },
+  {
+   "text": "I don't know",
+   "topics": []
+  },
+  {
+   "text": "maybe later",
+   "topics": []
+  },
+  {
+   "text": "whatever you think is best",
+   "topics": []
+  },
+  {
+   "text": "it depends on the day",
+   "topics": []
+  },
+  {
+   "text": "I'm kind of bored",
+   "topics": []
+  },
+  {
+   "text": "no idea honestly",
+   "topics": []
+  },
+  {
+   "text": "the weather is weird today",
+   "topics": []
+  },
+  {
+   "text": "I like sleeping in",
+   "topics": []
+  },
+  {
+   "text": "just checking out the app",
+   "topics": []
+  },
+  {
+   "text": "can you repeat that?",
+   "topics": []
+  },
+  {
+   "text": "politics and the economy are stressing me out",
+   "topics": []
+  },
+  {
+   "text": "I'm tired",
+   "topics": []
+  },
+  {
+   "text": "ask me something else please",
+   "topics": []
+  },
+  {
+   "text": "mathematics and physics homework",
+   "topics": []
+  },
+  {
+   "text": "I'm learning for fun, nothing specific",
+   "topics": []
+  }
+ ]
+}

@@ -1,0 +1,381 @@
+{
+ "description": "Held-out English interest utterances written separately from the training set (after the model design was fixed) and evaluated once. Authored by the project team (AI-assisted); NOT collected from real learners.",
+ "topics": [
+  "animals",
+  "food",
+  "home",
+  "clothing",
+  "people",
+  "travel_objects"
+ ],
+ "utterances": [
+  {
+   "text": "My little sister and I play video games every night.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I dream of seeing gorillas in the jungle.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Honestly I just want to order tapas without pointing at the menu.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm redecorating my studio flat right now.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Sneakers are my obsession, I own forty pairs.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "Next summer I'm backpacking through Peru.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I grow herbs and tomatoes on my balcony and cook with them.",
+   "topics": [
+    "food",
+    "home"
+   ]
+  },
+  {
+   "text": "I'm a nurse, so I talk to patients all day.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like trains and old railway stations.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "My grandma taught me to knit scarves.",
+   "topics": [
+    "people",
+    "clothing"
+   ]
+  },
+  {
+   "text": "Horses are the most beautiful creatures.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I can't live without my morning espresso.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I collect vintage cameras.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like to keep my kitchen spotless.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I want to buy a leather jacket in Madrid.",
+   "topics": [
+    "clothing",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I teach kids at a primary school.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "Hamsters and guinea pigs are so cute.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I enjoy trying street food when I travel.",
+   "topics": [
+    "food",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love reading mystery novels in bed.",
+   "topics": [
+    "travel_objects",
+    "home"
+   ]
+  },
+  {
+   "text": "My husband's family is from Colombia.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I play football with my friends on Saturdays.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm vegetarian and love experimenting with lentils.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "My dog and I walk in the park every morning.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I like to shop for hats and sunglasses.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I really enjoy math and solving puzzles.",
+   "topics": []
+  },
+  {
+   "text": "Our living room needs a new rug and some plants.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm learning to bake sourdough.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Whales and dolphins fascinate me.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'm interested in what people wear at weddings.",
+   "topics": [
+    "clothing",
+    "people"
+   ]
+  },
+  {
+   "text": "I take the subway to work and listen to podcasts.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "My favorite thing is spending time with my nephews.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I want to visit museums in Mexico City.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I always notice people's shoes.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like a quiet evening at home with tea.",
+   "topics": [
+    "home",
+    "food"
+   ]
+  },
+  {
+   "text": "I love horror movies.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I raise chickens in my backyard.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I want to talk to my Spanish neighbours.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I love fruit smoothies after the gym.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "We just bought our first home together and need everything.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Fashion week is my favourite time of year.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I'm into astronomy and stargazing.",
+   "topics": []
+  },
+  {
+   "text": "My job is to fly planes around the world.",
+   "topics": [
+    "travel_objects",
+    "people"
+   ]
+  },
+  {
+   "text": "I volunteer at an animal shelter.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Pastries from little bakeries make my day.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm a doctor and want to speak with Spanish patients.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like matching my belt with my boots.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "Rainy days are for blankets and hot soup.",
+   "topics": [
+    "home",
+    "food"
+   ]
+  },
+  {
+   "text": "I love the smell of coffee in the morning.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Road trips with my best friend are my favorite.",
+   "topics": [
+    "travel_objects",
+    "people"
+   ]
+  },
+  {
+   "text": "I want to understand the Spanish news on TV.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I knit sweaters for my whole family.",
+   "topics": [
+    "clothing",
+    "people"
+   ]
+  },
+  {
+   "text": "I keep tropical fish in a big tank.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I love to arrange flowers and furniture.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Running marathons is my passion.",
+   "topics": []
+  },
+  {
+   "text": "Grilling meat with my dad is our weekend ritual.",
+   "topics": [
+    "food",
+    "people"
+   ]
+  },
+  {
+   "text": "I want to buy a dress for a party.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "My cat knocks everything off the table.",
+   "topics": [
+    "animals",
+    "home"
+   ]
+  },
+  {
+   "text": "I enjoy chatting with strangers on the train.",
+   "topics": [
+    "people",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love the ocean and swimming.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'm a programmer, I mostly care about my laptop.",
+   "topics": [
+    "travel_objects"
+   ]
+  }
+ ]
+}

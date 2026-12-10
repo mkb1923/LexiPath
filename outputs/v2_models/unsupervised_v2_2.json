@@ -1,0 +1,938 @@
+{
+  "version": "unsupervised6d-v2.2",
+  "based_on": "unsupervised_v2_1.joblib (same K-Means groups, titles and centres; same priors, scaler, PCA-2D, IsolationForest)",
+  "groups_kmeans": "v2.1 K-Means k=3 kept (RobustScaler -> PCA3 on TRAIN snapshots >= 36 answers)",
+  "groups_kmeans_reason": "std6 refit is not more stable (bootstrap ARI) and moves ~10% of snapshots; runtime assignment no longer happens in the K-Means space, so the PCA3 space only defines the group labels",
+  "k": 3,
+  "silhouette_std6": 0.2615058467086703,
+  "gaussian_null_silhouette_std6_k3": 0.18581653360582845,
+  "quality_vs_gaussian_null": {
+    "space": "StandardScaler 6-D of the shrunk profile, TRAIN snapshots with >= 36 answers",
+    "n": 1399,
+    "null": "one Gaussian with the data covariance, same n, standardized, K-Means k, 5 draws",
+    "kmeans_refit_std6_by_k": {
+      "2": {
+        "silhouette_std6": 0.31739458357290373,
+        "gaussian_null_mean": 0.2683161024927122,
+        "gaussian_null_sd": 0.004807883765763266,
+        "gap_vs_null": 0.04907848108019153
+      },
+      "3": {
+        "silhouette_std6": 0.24923166995522208,
+        "gaussian_null_mean": 0.18581653360582845,
+        "gaussian_null_sd": 0.00811350542385621,
+        "gap_vs_null": 0.06341513634939364
+      },
+      "4": {
+        "silhouette_std6": 0.20404479462278202,
+        "gaussian_null_mean": 0.17765723714035844,
+        "gaussian_null_sd": 0.0033125485896538394,
+        "gap_vs_null": 0.02638755748242358
+      },
+      "5": {
+        "silhouette_std6": 0.1846934291274234,
+        "gaussian_null_mean": 0.15531489966664475,
+        "gaussian_null_sd": 0.001621994032052427,
+        "gap_vs_null": 0.029378529460778652
+      },
+      "6": {
+        "silhouette_std6": 0.18066425876532197,
+        "gaussian_null_mean": 0.15225745219600423,
+        "gaussian_null_sd": 0.0027268848854368677,
+        "gap_vs_null": 0.02840680656931774
+      }
+    },
+    "v2_1_groups_silhouette_std6": 0.2615058467086703,
+    "v2_1_groups_gap_vs_null_k3": 0.07568931310284183,
+    "std6_refit_silhouette_std6": 0.24923166995522208,
+    "bootstrap_ari": {
+      "v2_1_pca3": {
+        "mean": 0.8497717048450019,
+        "min": 0.6575279859714153
+      },
+      "std6_refit": {
+        "mean": 0.8253808672253304,
+        "min": 0.6307952222477118
+      }
+    },
+    "std6_refit_vs_v2_1_labels": {
+      "ari": 0.7287751156647181,
+      "same_group_share": 0.902072909220872
+    }
+  },
+  "group_assignment": "MAP of P(group | raw evidence), profiles_v2.group_posterior_v2 (rule evidence_posterior_tempered)",
+  "noise_var_s2": {
+    "text_accuracy": 0.23229655849883613,
+    "listen_accuracy": 0.24955592924977582,
+    "repeat_improvement": 0.2821855642632249,
+    "temporal_retention": 0.12164219822045336,
+    "hard_word_accuracy": 0.3002231680239861,
+    "session_stability": 0.05913578402295646
+  },
+  "temperature_T": 2.5,
+  "temperature_fitted_on_train": 2.5,
+  "all_guards_passed": true,
+  "group_prior_pi": [
+    0.12524850894632206,
+    0.4095427435387674,
+    0.46520874751491054
+  ],
+  "end_of_train_map_vs_kmeans_agreement": 0.93,
+  "confidence_rule": "total_evidence: confidence = (1/6) * sum_j e_j/(e_j+m_j); e_text/e_listen = all such answers, e_stab = floor(attempts/6) - 1, other e_j = n_j; m = 6 (3 for stability)",
+  "confidence_by_attempts_train": {
+    "12": {
+      "window": {
+        "mean": 0.27213279437664745,
+        "max": 0.3587459959200952,
+        "n": 500
+      },
+      "total_evidence": {
+        "mean": 0.27213279437664745,
+        "max": 0.3587459959200952,
+        "n": 500
+      }
+    },
+    "36": {
+      "window": {
+        "mean": 0.5527459451935036,
+        "max": 0.6896453179049394,
+        "n": 498
+      },
+      "total_evidence": {
+        "mean": 0.5530793950082546,
+        "max": 0.6896453179049394,
+        "n": 498
+      }
+    },
+    "100": {
+      "window": {
+        "mean": 0.7625189061520904,
+        "max": 0.8139506807726157,
+        "n": 405
+      },
+      "total_evidence": {
+        "mean": 0.814005480346828,
+        "max": 0.8685027807194524,
+        "n": 405
+      }
+    },
+    "300": {
+      "window": {
+        "mean": 0.85523436859042,
+        "max": 0.8620351082421712,
+        "n": 71
+      },
+      "total_evidence": {
+        "mean": 0.9487205515057158,
+        "max": 0.95577647315935,
+        "n": 71
+      }
+    },
+    "1000": {
+      "window": {
+        "mean": 0.8757460640959455,
+        "max": 0.8757625858345198,
+        "n": 3
+      },
+      "total_evidence": {
+        "mean": 0.9868130706103965,
+        "max": 0.9868893817439245,
+        "n": 3
+      }
+    }
+  },
+  "evaluation": {
+    "criterion": "primary: mean DEV log-loss of the end group at 12 & 36 answers (DEV-only sequences, 5-fold cross-fitted); guards: DEV weak-group recall and macro-recall >= v2.1 rule (kmeans_shrunk), and (added after the first run showed miscalibration) TRAIN-prefix log-loss <= v2.1 rule",
+    "dev_learners_with_12": 419,
+    "dev_learners_with_36": 116,
+    "rule_choice": {
+      "evidence_posterior": {
+        "dev_mean_log_loss": 0.701572939930395,
+        "guard_recall_ok": true,
+        "guard_train_prefix_log_loss_ok": false
+      },
+      "evidence_likelihood": {
+        "dev_mean_log_loss": 0.7535063453554065,
+        "guard_recall_ok": true,
+        "guard_train_prefix_log_loss_ok": false
+      },
+      "evidence_posterior_tempered": {
+        "dev_mean_log_loss": 0.6757519727597474,
+        "guard_recall_ok": true,
+        "guard_train_prefix_log_loss_ok": true
+      },
+      "evidence_likelihood_tempered": {
+        "dev_mean_log_loss": 0.7563083217223248,
+        "guard_recall_ok": true,
+        "guard_train_prefix_log_loss_ok": false
+      }
+    },
+    "chosen_rule": "evidence_posterior_tempered",
+    "std6_refit_groups": {
+      "dev": {
+        "kmeans_shrunk": {
+          "12": {
+            "n": 419,
+            "agreement": 0.5823389021479713,
+            "weak_recall": 0.3380281690140845,
+            "macro_recall": 0.5343701050196145,
+            "log_loss": 0.8963804670562036,
+            "assigned_weak_share": 0.08353221957040573,
+            "end_weak_share": 0.16945107398568018,
+            "plan_weak_weight_if_end_weak": 0.3380281690140845,
+            "plan_weak_weight_if_not_weak": 0.031609195402298854
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.7155172413793104,
+            "weak_recall": 0.5294117647058824,
+            "macro_recall": 0.6749739895958383,
+            "log_loss": 0.7508338660642703,
+            "assigned_weak_share": 0.08620689655172414,
+            "end_weak_share": 0.14655172413793102,
+            "plan_weak_weight_if_end_weak": 0.5294117647058824,
+            "plan_weak_weight_if_not_weak": 0.010101010101010102
+          }
+        },
+        "kmeans_raw": {
+          "12": {
+            "n": 419,
+            "agreement": 0.5560859188544153,
+            "weak_recall": 0.6338028169014085,
+            "macro_recall": 0.567531310414912,
+            "log_loss": 0.927790623481264,
+            "assigned_weak_share": 0.22195704057279236,
+            "end_weak_share": 0.16945107398568018,
+            "plan_weak_weight_if_end_weak": 0.6338028169014085,
+            "plan_weak_weight_if_not_weak": 0.13793103448275862
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.6551724137931034,
+            "weak_recall": 0.5882352941176471,
+            "macro_recall": 0.6401600640256102,
+            "log_loss": 0.8133565129813163,
+            "assigned_weak_share": 0.1810344827586207,
+            "end_weak_share": 0.14655172413793102,
+            "plan_weak_weight_if_end_weak": 0.5882352941176471,
+            "plan_weak_weight_if_not_weak": 0.1111111111111111
+          }
+        },
+        "count_adjusted_centres": {
+          "12": {
+            "n": 419,
+            "agreement": 0.5894988066825776,
+            "weak_recall": 0.7746478873239436,
+            "macro_recall": 0.6218182675992708,
+            "log_loss": 0.841456260318098,
+            "assigned_weak_share": 0.24821002386634844,
+            "end_weak_share": 0.16945107398568018,
+            "plan_weak_weight_if_end_weak": 0.7746478873239436,
+            "plan_weak_weight_if_not_weak": 0.14080459770114942
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.6896551724137931,
+            "weak_recall": 0.7058823529411765,
+            "macro_recall": 0.6923009203681473,
+            "log_loss": 0.7334247576941043,
+            "assigned_weak_share": 0.1724137931034483,
+            "end_weak_share": 0.14655172413793102,
+            "plan_weak_weight_if_end_weak": 0.7058823529411765,
+            "plan_weak_weight_if_not_weak": 0.08080808080808081
+          }
+        },
+        "evidence_posterior": {
+          "12": {
+            "n": 419,
+            "agreement": 0.6252983293556086,
+            "weak_recall": 0.5070422535211268,
+            "macro_recall": 0.5997877228440669,
+            "log_loss": 0.8150253042714501,
+            "assigned_weak_share": 0.11933174224343675,
+            "end_weak_share": 0.16945107398568018,
+            "plan_weak_weight_if_end_weak": 0.5124035606380236,
+            "plan_weak_weight_if_not_weak": 0.08130802652436606
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.7155172413793104,
+            "weak_recall": 0.47058823529411764,
+            "macro_recall": 0.661624649859944,
+            "log_loss": 0.6198276094449183,
+            "assigned_weak_share": 0.08620689655172414,
+            "end_weak_share": 0.14655172413793102,
+            "plan_weak_weight_if_end_weak": 0.5950570314259478,
+            "plan_weak_weight_if_not_weak": 0.03884087181308207
+          }
+        },
+        "evidence_likelihood": {
+          "12": {
+            "n": 419,
+            "agreement": 0.6085918854415274,
+            "weak_recall": 0.704225352112676,
+            "macro_recall": 0.6240953040313881,
+            "log_loss": 0.838964023113054,
+            "assigned_weak_share": 0.20047732696897375,
+            "end_weak_share": 0.16945107398568018,
+            "plan_weak_weight_if_end_weak": 0.6606734767303599,
+            "plan_weak_weight_if_not_weak": 0.14933051246511822
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.7327586206896551,
+            "weak_recall": 0.7058823529411765,
+            "macro_recall": 0.7264505802320929,
+            "log_loss": 0.6144796584509744,
+            "assigned_weak_share": 0.13793103448275862,
+            "end_weak_share": 0.14655172413793102,
+            "plan_weak_weight_if_end_weak": 0.7076898675370209,
+            "plan_weak_weight_if_not_weak": 0.07836544472839982
+          }
+        },
+        "evidence_posterior_tempered": {
+          "12": {
+            "n": 419,
+            "agreement": 0.594272076372315,
+            "weak_recall": 0.28169014084507044,
+            "macro_recall": 0.5310282684947519,
+            "log_loss": 0.8048357826785785,
+            "assigned_weak_share": 0.06682577565632458,
+            "end_weak_share": 0.16945107398568018,
+            "plan_weak_weight_if_end_weak": 0.35547691909328766,
+            "plan_weak_weight_if_not_weak": 0.08912004282787596
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.7327586206896551,
+            "weak_recall": 0.47058823529411764,
+            "macro_recall": 0.6752300920368146,
+            "log_loss": 0.5817381838348097,
+            "assigned_weak_share": 0.06896551724137931,
+            "end_weak_share": 0.14655172413793102,
+            "plan_weak_weight_if_end_weak": 0.5529579498375028,
+            "plan_weak_weight_if_not_weak": 0.0578352721836494
+          }
+        },
+        "evidence_likelihood_tempered": {
+          "12": {
+            "n": 419,
+            "agreement": 0.6085918854415274,
+            "weak_recall": 0.704225352112676,
+            "macro_recall": 0.6240953040313881,
+            "log_loss": 0.8300652991793676,
+            "assigned_weak_share": 0.20047732696897375,
+            "end_weak_share": 0.16945107398568018,
+            "plan_weak_weight_if_end_weak": 0.567919380818101,
+            "plan_weak_weight_if_not_weak": 0.20856479417073293
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.7327586206896551,
+            "weak_recall": 0.7058823529411765,
+            "macro_recall": 0.7264505802320929,
+            "log_loss": 0.6079862368184392,
+            "assigned_weak_share": 0.13793103448275862,
+            "end_weak_share": 0.14655172413793102,
+            "plan_weak_weight_if_end_weak": 0.6976695080303874,
+            "plan_weak_weight_if_not_weak": 0.13988458878655807
+          }
+        }
+      },
+      "train_prefix": {
+        "kmeans_shrunk": {
+          "12": {
+            "n": 500,
+            "agreement": 0.518,
+            "weak_recall": 0.06329113924050633,
+            "macro_recall": 0.42363406338713877,
+            "log_loss": 0.9931205511072105,
+            "assigned_weak_share": 0.026,
+            "end_weak_share": 0.158,
+            "plan_weak_weight_if_end_weak": 0.06329113924050633,
+            "plan_weak_weight_if_not_weak": 0.019002375296912115
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6365461847389559,
+            "weak_recall": 0.2948717948717949,
+            "macro_recall": 0.5656950491856152,
+            "log_loss": 0.8393401487673376,
+            "assigned_weak_share": 0.07429718875502007,
+            "end_weak_share": 0.1566265060240964,
+            "plan_weak_weight_if_end_weak": 0.2948717948717949,
+            "plan_weak_weight_if_not_weak": 0.03333333333333333
+          }
+        },
+        "kmeans_raw": {
+          "12": {
+            "n": 500,
+            "agreement": 0.526,
+            "weak_recall": 0.35443037974683544,
+            "macro_recall": 0.492300797101118,
+            "log_loss": 0.9631127071398072,
+            "assigned_weak_share": 0.152,
+            "end_weak_share": 0.158,
+            "plan_weak_weight_if_end_weak": 0.35443037974683544,
+            "plan_weak_weight_if_not_weak": 0.11401425178147269
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.5943775100401606,
+            "weak_recall": 0.44871794871794873,
+            "macro_recall": 0.5653624415416868,
+            "log_loss": 0.8661225525806152,
+            "assigned_weak_share": 0.1566265060240964,
+            "end_weak_share": 0.1566265060240964,
+            "plan_weak_weight_if_end_weak": 0.44871794871794873,
+            "plan_weak_weight_if_not_weak": 0.10238095238095238
+          }
+        },
+        "count_adjusted_centres": {
+          "12": {
+            "n": 500,
+            "agreement": 0.514,
+            "weak_recall": 0.4050632911392405,
+            "macro_recall": 0.49352898196274914,
+            "log_loss": 0.9599460117524495,
+            "assigned_weak_share": 0.146,
+            "end_weak_share": 0.158,
+            "plan_weak_weight_if_end_weak": 0.4050632911392405,
+            "plan_weak_weight_if_not_weak": 0.09738717339667459
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6285140562248996,
+            "weak_recall": 0.5256410256410257,
+            "macro_recall": 0.608389775842606,
+            "log_loss": 0.8229339316468539,
+            "assigned_weak_share": 0.14056224899598393,
+            "end_weak_share": 0.1566265060240964,
+            "plan_weak_weight_if_end_weak": 0.5256410256410257,
+            "plan_weak_weight_if_not_weak": 0.06904761904761905
+          }
+        },
+        "evidence_posterior": {
+          "12": {
+            "n": 500,
+            "agreement": 0.524,
+            "weak_recall": 0.189873417721519,
+            "macro_recall": 0.45626543802466424,
+            "log_loss": 1.1327526935555647,
+            "assigned_weak_share": 0.06,
+            "end_weak_share": 0.158,
+            "plan_weak_weight_if_end_weak": 0.22822013151861678,
+            "plan_weak_weight_if_not_weak": 0.0676631896955658
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6285140562248996,
+            "weak_recall": 0.32051282051282054,
+            "macro_recall": 0.5650802289953234,
+            "log_loss": 1.210571408827876,
+            "assigned_weak_share": 0.08032128514056225,
+            "end_weak_share": 0.1566265060240964,
+            "plan_weak_weight_if_end_weak": 0.33683742293593416,
+            "plan_weak_weight_if_not_weak": 0.04632694684465796
+          }
+        },
+        "evidence_likelihood": {
+          "12": {
+            "n": 500,
+            "agreement": 0.528,
+            "weak_recall": 0.3924050632911392,
+            "macro_recall": 0.5018667533710323,
+            "log_loss": 1.09506093223174,
+            "assigned_weak_share": 0.13,
+            "end_weak_share": 0.158,
+            "plan_weak_weight_if_end_weak": 0.36361551475875814,
+            "plan_weak_weight_if_not_weak": 0.1218637123087796
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6265060240963856,
+            "weak_recall": 0.41025641025641024,
+            "macro_recall": 0.5824161425576521,
+            "log_loss": 1.1567969053928395,
+            "assigned_weak_share": 0.10642570281124498,
+            "end_weak_share": 0.1566265060240964,
+            "plan_weak_weight_if_end_weak": 0.43638813927956194,
+            "plan_weak_weight_if_not_weak": 0.07274914787412076
+          }
+        },
+        "evidence_posterior_tempered": {
+          "12": {
+            "n": 500,
+            "agreement": 0.514,
+            "weak_recall": 0.06329113924050633,
+            "macro_recall": 0.42182083358095124,
+            "log_loss": 0.9617908620924318,
+            "assigned_weak_share": 0.028,
+            "end_weak_share": 0.158,
+            "plan_weak_weight_if_end_weak": 0.16922732189241535,
+            "plan_weak_weight_if_not_weak": 0.0817720299099739
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6265060240963856,
+            "weak_recall": 0.21794871794871795,
+            "macro_recall": 0.5418984841154653,
+            "log_loss": 0.8502215809672079,
+            "assigned_weak_share": 0.050200803212851405,
+            "end_weak_share": 0.1566265060240964,
+            "plan_weak_weight_if_end_weak": 0.2733907290586901,
+            "plan_weak_weight_if_not_weak": 0.059214415546369775
+          }
+        },
+        "evidence_likelihood_tempered": {
+          "12": {
+            "n": 500,
+            "agreement": 0.528,
+            "weak_recall": 0.3924050632911392,
+            "macro_recall": 0.5018667533710323,
+            "log_loss": 0.9499101746365,
+            "assigned_weak_share": 0.13,
+            "end_weak_share": 0.158,
+            "plan_weak_weight_if_end_weak": 0.3494468318601767,
+            "plan_weak_weight_if_not_weak": 0.19222744925343926
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6265060240963856,
+            "weak_recall": 0.41025641025641024,
+            "macro_recall": 0.5824161425576521,
+            "log_loss": 0.8182406479472152,
+            "assigned_weak_share": 0.10642570281124498,
+            "end_weak_share": 0.1566265060240964,
+            "plan_weak_weight_if_end_weak": 0.4425126386272347,
+            "plan_weak_weight_if_not_weak": 0.12567155223176898
+          }
+        }
+      },
+      "fold_temperatures": [
+        2.5,
+        2.5,
+        2.5,
+        2.5,
+        2.5
+      ]
+    },
+    "v2_1_groups": {
+      "dev": {
+        "kmeans_shrunk": {
+          "12": {
+            "n": 419,
+            "agreement": 0.6157517899761337,
+            "weak_recall": 0.18181818181818182,
+            "macro_recall": 0.5177071924059876,
+            "log_loss": 0.8665089525248278,
+            "assigned_weak_share": 0.028639618138424822,
+            "end_weak_share": 0.13126491646778043,
+            "plan_weak_weight_if_end_weak": 0.18181818181818182,
+            "plan_weak_weight_if_not_weak": 0.005494505494505495
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.6724137931034483,
+            "weak_recall": 0.5384615384615384,
+            "macro_recall": 0.6363007559816071,
+            "log_loss": 0.7770050121252481,
+            "assigned_weak_share": 0.11206896551724138,
+            "end_weak_share": 0.11206896551724138,
+            "plan_weak_weight_if_end_weak": 0.5384615384615384,
+            "plan_weak_weight_if_not_weak": 0.05825242718446602
+          }
+        },
+        "kmeans_raw": {
+          "12": {
+            "n": 419,
+            "agreement": 0.6085918854415274,
+            "weak_recall": 0.4727272727272727,
+            "macro_recall": 0.5703582004786824,
+            "log_loss": 0.9050844147052818,
+            "assigned_weak_share": 0.12171837708830549,
+            "end_weak_share": 0.13126491646778043,
+            "plan_weak_weight_if_end_weak": 0.4727272727272727,
+            "plan_weak_weight_if_not_weak": 0.06868131868131869
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.6293103448275862,
+            "weak_recall": 0.5384615384615384,
+            "macro_recall": 0.595140674927909,
+            "log_loss": 0.8013540807290787,
+            "assigned_weak_share": 0.20689655172413793,
+            "end_weak_share": 0.11206896551724138,
+            "plan_weak_weight_if_end_weak": 0.5384615384615384,
+            "plan_weak_weight_if_not_weak": 0.1650485436893204
+          }
+        },
+        "count_adjusted_centres": {
+          "12": {
+            "n": 419,
+            "agreement": 0.60381861575179,
+            "weak_recall": 0.7272727272727273,
+            "macro_recall": 0.6201573972658311,
+            "log_loss": 0.8323815056055043,
+            "assigned_weak_share": 0.2386634844868735,
+            "end_weak_share": 0.13126491646778043,
+            "plan_weak_weight_if_end_weak": 0.7272727272727273,
+            "plan_weak_weight_if_not_weak": 0.16483516483516483
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.6379310344827587,
+            "weak_recall": 0.6923076923076923,
+            "macro_recall": 0.6438897981451173,
+            "log_loss": 0.7956710199698107,
+            "assigned_weak_share": 0.1810344827586207,
+            "end_weak_share": 0.11206896551724138,
+            "plan_weak_weight_if_end_weak": 0.6923076923076923,
+            "plan_weak_weight_if_not_weak": 0.11650485436893204
+          }
+        },
+        "evidence_posterior": {
+          "12": {
+            "n": 419,
+            "agreement": 0.665871121718377,
+            "weak_recall": 0.43636363636363634,
+            "macro_recall": 0.6049288061336254,
+            "log_loss": 0.7504643551031042,
+            "assigned_weak_share": 0.10023866348448687,
+            "end_weak_share": 0.13126491646778043,
+            "plan_weak_weight_if_end_weak": 0.5050609660514255,
+            "plan_weak_weight_if_not_weak": 0.0875041531368336
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.75,
+            "weak_recall": 0.5384615384615384,
+            "macro_recall": 0.6932916374405736,
+            "log_loss": 0.6526815247576859,
+            "assigned_weak_share": 0.07758620689655173,
+            "end_weak_share": 0.11206896551724138,
+            "plan_weak_weight_if_end_weak": 0.6175663339877275,
+            "plan_weak_weight_if_not_weak": 0.05767190107184138
+          }
+        },
+        "evidence_likelihood": {
+          "12": {
+            "n": 419,
+            "agreement": 0.6252983293556086,
+            "weak_recall": 0.6909090909090909,
+            "macro_recall": 0.6298000081132612,
+            "log_loss": 0.8103436658934385,
+            "assigned_weak_share": 0.1957040572792363,
+            "end_weak_share": 0.13126491646778043,
+            "plan_weak_weight_if_end_weak": 0.6709735865414471,
+            "plan_weak_weight_if_not_weak": 0.17048908091206963
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.7155172413793104,
+            "weak_recall": 0.6923076923076923,
+            "macro_recall": 0.7031603148624425,
+            "log_loss": 0.6966690248173746,
+            "assigned_weak_share": 0.13793103448275862,
+            "end_weak_share": 0.11206896551724138,
+            "plan_weak_weight_if_end_weak": 0.7005926746531053,
+            "plan_weak_weight_if_not_weak": 0.11345637162729702
+          }
+        },
+        "evidence_posterior_tempered": {
+          "12": {
+            "n": 419,
+            "agreement": 0.665871121718377,
+            "weak_recall": 0.2545454545454545,
+            "macro_recall": 0.5621313536976187,
+            "log_loss": 0.7633759179738719,
+            "assigned_weak_share": 0.04295942720763723,
+            "end_weak_share": 0.13126491646778043,
+            "plan_weak_weight_if_end_weak": 0.34639474394047853,
+            "plan_weak_weight_if_not_weak": 0.09224333780387699
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.75,
+            "weak_recall": 0.5384615384615384,
+            "macro_recall": 0.6932916374405736,
+            "log_loss": 0.588128027545623,
+            "assigned_weak_share": 0.06896551724137931,
+            "end_weak_share": 0.11206896551724138,
+            "plan_weak_weight_if_end_weak": 0.571263486430121,
+            "plan_weak_weight_if_not_weak": 0.07437575697417373
+          }
+        },
+        "evidence_likelihood_tempered": {
+          "12": {
+            "n": 419,
+            "agreement": 0.6252983293556086,
+            "weak_recall": 0.6909090909090909,
+            "macro_recall": 0.6298000081132612,
+            "log_loss": 0.8383879729345858,
+            "assigned_weak_share": 0.1957040572792363,
+            "end_weak_share": 0.13126491646778043,
+            "plan_weak_weight_if_end_weak": 0.5757702789407931,
+            "plan_weak_weight_if_not_weak": 0.23371362019156028
+          },
+          "36": {
+            "n": 116,
+            "agreement": 0.7155172413793104,
+            "weak_recall": 0.6923076923076923,
+            "macro_recall": 0.7031603148624425,
+            "log_loss": 0.6742286705100637,
+            "assigned_weak_share": 0.13793103448275862,
+            "end_weak_share": 0.11206896551724138,
+            "plan_weak_weight_if_end_weak": 0.7044176056107815,
+            "plan_weak_weight_if_not_weak": 0.18316104140087072
+          }
+        }
+      },
+      "train_prefix": {
+        "kmeans_shrunk": {
+          "12": {
+            "n": 500,
+            "agreement": 0.564,
+            "weak_recall": 0.03225806451612903,
+            "macro_recall": 0.43433237645761363,
+            "log_loss": 0.931597563591911,
+            "assigned_weak_share": 0.014,
+            "end_weak_share": 0.124,
+            "plan_weak_weight_if_end_weak": 0.03225806451612903,
+            "plan_weak_weight_if_not_weak": 0.01141552511415525
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6465863453815262,
+            "weak_recall": 0.18032786885245902,
+            "macro_recall": 0.5290158619723345,
+            "log_loss": 0.8293022488933806,
+            "assigned_weak_share": 0.04216867469879518,
+            "end_weak_share": 0.12248995983935743,
+            "plan_weak_weight_if_end_weak": 0.18032786885245902,
+            "plan_weak_weight_if_not_weak": 0.02288329519450801
+          }
+        },
+        "kmeans_raw": {
+          "12": {
+            "n": 500,
+            "agreement": 0.522,
+            "weak_recall": 0.1935483870967742,
+            "macro_recall": 0.4317861139493018,
+            "log_loss": 0.9431485747517352,
+            "assigned_weak_share": 0.108,
+            "end_weak_share": 0.124,
+            "plan_weak_weight_if_end_weak": 0.1935483870967742,
+            "plan_weak_weight_if_not_weak": 0.0958904109589041
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.606425702811245,
+            "weak_recall": 0.3770491803278688,
+            "macro_recall": 0.540086664168066,
+            "log_loss": 0.8532453230132645,
+            "assigned_weak_share": 0.14056224899598393,
+            "end_weak_share": 0.12248995983935743,
+            "plan_weak_weight_if_end_weak": 0.3770491803278688,
+            "plan_weak_weight_if_not_weak": 0.10755148741418764
+          }
+        },
+        "count_adjusted_centres": {
+          "12": {
+            "n": 500,
+            "agreement": 0.526,
+            "weak_recall": 0.41935483870967744,
+            "macro_recall": 0.48702811700914167,
+            "log_loss": 0.9303496198086634,
+            "assigned_weak_share": 0.164,
+            "end_weak_share": 0.124,
+            "plan_weak_weight_if_end_weak": 0.41935483870967744,
+            "plan_weak_weight_if_not_weak": 0.1278538812785388
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6305220883534136,
+            "weak_recall": 0.5081967213114754,
+            "macro_recall": 0.5897180515609006,
+            "log_loss": 0.8221118244999827,
+            "assigned_weak_share": 0.142570281124498,
+            "end_weak_share": 0.12248995983935743,
+            "plan_weak_weight_if_end_weak": 0.5081967213114754,
+            "plan_weak_weight_if_not_weak": 0.09153318077803203
+          }
+        },
+        "evidence_posterior": {
+          "12": {
+            "n": 500,
+            "agreement": 0.572,
+            "weak_recall": 0.1774193548387097,
+            "macro_recall": 0.465751147439952,
+            "log_loss": 1.0241941290373728,
+            "assigned_weak_share": 0.052,
+            "end_weak_share": 0.124,
+            "plan_weak_weight_if_end_weak": 0.21748261280044254,
+            "plan_weak_weight_if_not_weak": 0.06833225706598968
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6405622489959839,
+            "weak_recall": 0.29508196721311475,
+            "macro_recall": 0.5484539851413791,
+            "log_loss": 1.0860030454501957,
+            "assigned_weak_share": 0.06827309236947791,
+            "end_weak_share": 0.12248995983935743,
+            "plan_weak_weight_if_end_weak": 0.30631143971795327,
+            "plan_weak_weight_if_not_weak": 0.05381843660004575
+          }
+        },
+        "evidence_likelihood": {
+          "12": {
+            "n": 500,
+            "agreement": 0.568,
+            "weak_recall": 0.3548387096774194,
+            "macro_recall": 0.504906015342448,
+            "log_loss": 1.0043520726855293,
+            "assigned_weak_share": 0.116,
+            "end_weak_share": 0.124,
+            "plan_weak_weight_if_end_weak": 0.3675442153836951,
+            "plan_weak_weight_if_not_weak": 0.1351801007352315
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6365461847389559,
+            "weak_recall": 0.36065573770491804,
+            "macro_recall": 0.5604596918898784,
+            "log_loss": 1.047641011292275,
+            "assigned_weak_share": 0.09437751004016064,
+            "end_weak_share": 0.12248995983935743,
+            "plan_weak_weight_if_end_weak": 0.41350491507740034,
+            "plan_weak_weight_if_not_weak": 0.09134765760536472
+          }
+        },
+        "evidence_posterior_tempered": {
+          "12": {
+            "n": 500,
+            "agreement": 0.564,
+            "weak_recall": 0.04838709677419355,
+            "macro_recall": 0.4278099439389762,
+            "log_loss": 0.9037756929178832,
+            "assigned_weak_share": 0.022,
+            "end_weak_share": 0.124,
+            "plan_weak_weight_if_end_weak": 0.16049892304759802,
+            "plan_weak_weight_if_not_weak": 0.08247546991550593
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6445783132530121,
+            "weak_recall": 0.19672131147540983,
+            "macro_recall": 0.5281507847929555,
+            "log_loss": 0.8060741571230539,
+            "assigned_weak_share": 0.04216867469879518,
+            "end_weak_share": 0.12248995983935743,
+            "plan_weak_weight_if_end_weak": 0.24928412353396875,
+            "plan_weak_weight_if_not_weak": 0.06731717457491566
+          }
+        },
+        "evidence_likelihood_tempered": {
+          "12": {
+            "n": 500,
+            "agreement": 0.568,
+            "weak_recall": 0.3548387096774194,
+            "macro_recall": 0.504906015342448,
+            "log_loss": 0.9318224603994258,
+            "assigned_weak_share": 0.116,
+            "end_weak_share": 0.124,
+            "plan_weak_weight_if_end_weak": 0.35692734927808656,
+            "plan_weak_weight_if_not_weak": 0.2139429358447252
+          },
+          "36": {
+            "n": 498,
+            "agreement": 0.6365461847389559,
+            "weak_recall": 0.36065573770491804,
+            "macro_recall": 0.5604596918898784,
+            "log_loss": 0.8092169366770527,
+            "assigned_weak_share": 0.09437751004016064,
+            "end_weak_share": 0.12248995983935743,
+            "plan_weak_weight_if_end_weak": 0.42890765896332805,
+            "plan_weak_weight_if_not_weak": 0.15877822423769447
+          }
+        }
+      },
+      "fold_temperatures": [
+        2.5,
+        2.5,
+        2.5,
+        2.5,
+        2.5
+      ]
+    }
+  },
+  "groups": [
+    {
+      "number": 1,
+      "title": "Foundation Builders",
+      "description": "Building core recall and recognition across high-frequency words.",
+      "snapshot_count": 125,
+      "snapshot_share": 0.08934953538241601,
+      "gmm_share": 0.2644746247319514,
+      "center_original": {
+        "text_accuracy": 0.6421731863332023,
+        "listen_accuracy": 0.5875537576714619,
+        "repeat_improvement": 0.09659685430875656,
+        "temporal_retention": 0.7041929208363171,
+        "hard_word_accuracy": 0.46892165518870105,
+        "session_stability": 0.5954675438353916
+      },
+      "center_scaled": [
+        -3.226779154066628,
+        -0.5523312683937424,
+        0.26648632692602586
+      ],
+      "end_of_train_learner_share": 0.124
+    },
+    {
+      "number": 2,
+      "title": "Developing Steady Learners",
+      "description": "Consolidating vocabulary with emerging stability across sessions.",
+      "snapshot_count": 561,
+      "snapshot_share": 0.4010007147962831,
+      "gmm_share": 0.7083631165117942,
+      "center_original": {
+        "text_accuracy": 0.7185542061160669,
+        "listen_accuracy": 0.7789134234280377,
+        "repeat_improvement": 0.11770968322984467,
+        "temporal_retention": 0.8456365842981309,
+        "hard_word_accuracy": 0.6168960568317782,
+        "session_stability": 0.6508636680096681
+      },
+      "center_scaled": [
+        -0.6837000009226785,
+        0.39655561611233037,
+        -0.16330932956822597
+      ],
+      "end_of_train_learner_share": 0.41
+    },
+    {
+      "number": 3,
+      "title": "High-Recall Proficient",
+      "description": "Sustaining strong retention across text, listening, and harder items.",
+      "snapshot_count": 713,
+      "snapshot_share": 0.509649749821301,
+      "gmm_share": 0.027162258756254467,
+      "center_original": {
+        "text_accuracy": 0.8386884840999153,
+        "listen_accuracy": 0.8950286768648404,
+        "repeat_improvement": 0.04513157792041017,
+        "temporal_retention": 0.8891593614071924,
+        "hard_word_accuracy": 0.7874694325059797,
+        "session_stability": 0.7428076452311178
+      },
+      "center_scaled": [
+        1.1036509043140976,
+        -0.2151841403784008,
+        0.08177523565500897
+      ],
+      "end_of_train_learner_share": 0.466
+    }
+  ]
+}

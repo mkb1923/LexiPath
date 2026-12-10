@@ -1,0 +1,26 @@
+{
+  "all_DEV": {
+    "records": 42711,
+    "observed_correct": 0.8019479759312589,
+    "log_loss": 0.4025920919748251,
+    "roc_auc_correct_positive": 0.7914908098866869,
+    "calibration_gap_equal_width_10": 0.004375697490731965,
+    "error_recall_at_0_5": 0.26705284312566496
+  },
+  "catalog100_DEV": {
+    "records": 4158,
+    "observed_correct": 0.8133718133718134,
+    "log_loss": 0.40149569940404467,
+    "roc_auc_correct_positive": 0.7720527717997646,
+    "calibration_gap_equal_width_10": 0.01282736332441182,
+    "error_recall_at_0_5": 0.21391752577319587
+  },
+  "accented_catalog_DEV": {
+    "records": 672,
+    "observed_correct": 0.8169642857142857,
+    "log_loss": 0.4046069822494065,
+    "roc_auc_correct_positive": 0.7486634975639374,
+    "calibration_gap_equal_width_10": 0.035196223784107646,
+    "error_recall_at_0_5": 0.1951219512195122
+  }
+}

@@ -1,0 +1,24 @@
+# Sanal ortam ve Python önbelleği
+.venv/
+__pycache__/
+*.py[cod]
+
+# Yerel öğrenci veritabanları, yedekler ve sunucu günlükleri
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.log
+data/prototype/backups/
+data/demo/
+
+# Ham veri arşivi ve geçici çalışma klasörleri
+data/raw/
+!data/raw/slam/download_verification*.json
+data/prepared/slam_es_en_500/*.jsonl
+outputs/v2_models/whisper_cache/
+outputs/v2_models/supervised_7_benchmark_models.joblib
+tmp/
+archive/
+
+# Paketlenmiş teslim ZIP arşivi (kaynak dosyalar ve PDF raporlar zaten depoda)
+output/submission/

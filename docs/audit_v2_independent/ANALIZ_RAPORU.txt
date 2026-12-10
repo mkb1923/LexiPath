@@ -1,0 +1,228 @@
+LEXIPATH V2 — BAĞIMSIZ TEKNİK VE ÖĞRETİM ANALİZİ
+29 Kasım 2026
+
+KARAR: V2 için sorunsuz/tamamlanmış ürün onayı verilmiyor. Kaynak modelleme belirgin gelişmiş; uygulamadaki görev ve veri sözleşmeleri henüz tutarlı değil.
+Hocanın daha fazla algoritma beklentisine karşılık gerçek yöntemler eklenmiş: 7 supervised benchmark, 4 aktif committee ailesi, ek RT ve kelime zorluğu regresörleri; 7 unsupervised karşılaştırma, aktif K-Means/GMM/PCA/IsolationForest ve Apriori. Bu sayı bir kalite/öğretim etkisi puanı değildir.
+Denetim: 80/80 mevcut test geçti (26.270 s), JavaScript sözdizimi geçti. Yeni karşı örnekler gösteriyor ki geçen testler görev geçerliliğini garanti etmiyor.
+Uygulama, model, veri seti ve kişisel öğrenci kayıtları değiştirilmedi. Yeni eğitim veya TEST açılışı yapılmadı. Yalnız bağımsız audit dosyaları üretildi.
+Denetim kapsamı: kod ve gereksinimler; model/deney çıktıları; bellekte ayrı sentetik öğrenciler; gerçek frozen modelle tahminler; DEV kaynak dilimleri; iki yerel diyagramın görsel incelemesi. Gerçek mikrofon, insan telaffuz seti, yeni ortamda kurulum ve tarayıcı tıklama akışı bu denetimde sınanmadı.
+
+DOĞRULANAN OLUMLU KANIT
+Kaynak DEV: HGB log loss=0.402592 ve AUC=0.791491 yeniden üretildi. 100 katalog sözcüğünün kaynak DEV diliminde 4.158 hedef, log loss=0.401496, AUC=0.772053, ECE10=0.012827; aksanlı katalog diliminde 672 hedef, ECE10=0.035196. Bunlar uygulamadaki yeni görevlerin performansı değil, canonical kaynak görevinin dilimleridir.
+Kayıtlı blind TEST raporu: HGB log loss=0.405967, LR12 mimarili İspanyolca baseline=0.419189; AUC HGB=0.783162. Bu denetimde TEST yeniden hesaplanmadı. Depodaki checksum testleri mevcut artifact eşleşmelerini doğruluyor.
+Gerçek score() 100 aday küçük geçmiş medyanı beş ölçümde 43.54 ms; ölçümlerden biri 54.92 ms. Bu sınırlı mikrobenchmark kullanıcı cihazında genel SLA garantisi değildir.
+
+BULGULAR — KANIT / ETKİ / KABUL KOŞULU
+
+F01 [P1] 21 kelimede kaynak anahtarı ile uygulama kimliği karışıyor
+Tür: Tekrarlanan hata
+Kaynak: src/tutor_engine.py:296,313; exercise_from_attempt:44; src/profiles_v2.py:90
+Kanıt: 100 kelimenin 21 aksansız id değeri kaynak lookup içinde yok. raton yok; ratón 719 kayıt/622 doğru. pingüino 494 kaynak hedefi var ama pinguino yok. probes.json tam listeyi içeriyor.
+Etkisi: Kaynakta bilinen kelime yanlışlıkla cold-start işleniyor; HLR kategorileri ve hard-word eşleşmeleri de yanlış anahtarla çalışabiliyor. Katalogdaki TRAIN doğrulaması runtime sözleşmesini doğrulamıyor.
+Öneri: Dosya/URL id ile canonical word_key ayrılmalı. Özellikler, lookup, HLR ve hard-word profili canonical anahtarı kullanmalı; kayıtlar ikisini de açık taşımalı.
+Kapanış koşulu: 100/100 runtime anahtarı katalogdaki canonical TRAIN istatistiğiyle eşleşsin; aksanlı 21 kelime için geçmiş, lookup ve profil entegrasyon testleri geçsin.
+
+F02 [P1] Konuşma ve görsel cevaplar SLAM görevleriymiş gibi ortak geçmişe giriyor
+Tür: Tekrarlanan hata
+Kaynak: src/temporal_features.py:200,310; src/tutor_engine.py:239,860; src/profiles_v2.py:75
+Kanıt: speak → listen; visual → reverse_translate dönüşümü var. Bağımsız görsel doğru sonrası genel hedef 16→17, ilgili metin word-format geçmişi [1,1] oldu. Konuşma ayrıca listen_accuracy penceresine giriyor.
+Etkisi: Dört seçenekli görsel doğru ile yardımsız yazma aynı başarı sinyali sayılıyor. Metin/dinleme verisiyle eğitilmiş tahminlerin anlamı, profiller ve tekrar kararları değişiyor. requirements_v2.md sinyal ayrımı iddiasıyla çelişiyor.
+Öneri: Her görev/aşama için model uygunluk sözleşmesi kur. Doğrudan kaynak göreve eşdeğer olmayan kayıtları ayrı tut; çapraz modalite aktarımı gerekiyorsa ayrı özellik ve yerel doğrulamayla tanımla.
+Kapanış koşulu: Görsel ve konuşma geçmişi değişince eşdeğer olmayan yazma/dinleme sayaçları değişmesin. Bu görevlerin ekranda gösterilen tahmini destek kapsamı açık olsun.
+
+F03 [P1] Yazılı fallback, konuşma başarısı olarak kaydediliyor
+Tür: Tekrarlanan hata
+Kaynak: src/tutor_engine.py:995–1020; web/static/app.js:554
+Kanıt: Speak kartına mikrofon kullanmadan doğru kelime yazıldı: format=speak, correct=1, speak_tries=0, speak_eventually_passed=true, pronunciation=null.
+Etkisi: Konuşma yapılmadan konuşma ve dolaylı dinleme başarısı üretiliyor. Ekranda İspanyolca kelime zaten açık olduğu için bu yazma kopyalama da olabilir.
+Öneri: Fallback olayı ayrı bir görev türü/skip olarak kaydedilsin. Ses kanıtı olmadan pronunciation pass veya speak başarı yazılmasın.
+Kapanış koşulu: Sıfır mikrofon denemesiyle speak başarı üretilemesin; fallback yalnız kendi kanıt türünü güncellesin.
+
+F04 [P2] ASR eşleşmesi akustik başarısızlığı tek başına geçirebiliyor
+Tür: Ölçüm geçerliliği
+Kaynak: src/speech_scoring.py:257–264; src/test_multimodal_assets.py:75
+Kanıt: passed koşulunda transcript_score>=0.80 akustikten bağımsız geçiyor. ASR test dublörüyle hedef transcript zorlanınca acoustic_score=0.1476 iken passed=true ve Great pronunciation döndü. Bu insan-ASR hata oranı ölçümü değildir; karar kuralını izole eden deneydir.
+Etkisi: Sistem anlaşılabilir sözcük tanımayı doğru telaffuz/ustalıkla karıştırabilir. TTS referansını kendisiyle karşılaştırma gerçek öğrenci telaffuzunu doğrulamaz.
+Öneri: ASR anlaşılabilirliği, akustik benzerlik ve telaffuz hedefini ayır. Öğretmen etiketli insan kayıtlarıyla yanlış kabul/ret, gürültü, aksan ve cihaz dilimlerini değerlendir; eşikleri bu kanıta göre belirle.
+Kapanış koşulu: İnsan ses setinde kabul/ret tablosu ve hata analizi raporlansın. ASR doğru diye her akustik durum iyi telaffuz etiketi almasın.
+
+F05 [P1] Gerçek zaman ilerleyişinde monoton unutma garantisi yok
+Tür: Tekrarlanan gereksinim ihlali
+Kaynak: src/temporal_features.py:124–149; src/train_v2_benchmarks.py:1015–1021; docs/requirements_v2.md NFR-03
+Kanıt: 400 sabit-geçmiş eğrisinde 238 yukarı adım yeniden üretildi. hospital/metin, önceki yanlış: 1 saatte 0.6139799 → 6 saatte 0.6268164. Aynı bulgu zaten forgetting_curves_100words.json içinde mevcut.
+Etkisi: Monotonic_cst yalnız diğer alanlar sabitken ilgili koordinatları kısıtlıyor. Gerçek zamanda DAS3H pencereleri de değişiyor. Test ceteris-paribus kontrolünü geçirirken daha güçlü never climbs iddiası karşılanmıyor.
+Öneri: İddia kapsamını dürüstçe ayır. Mutlak zaman monotonluğu ürün gereksinimiyse tüm zaman türevi özellikleri ve tahmin yolunu buna uygun tasarla; yalnız test sonucunu yeniden adlandırmakla çözülmüş sayma.
+Kapanış koşulu: Sabit geçmiş, değişen gerçek zaman, tüm türev alanlar yeniden hesaplanmışken tanımlanan aralıkta yukarı adım olmasın; alternatifse UI/rapor CP sınırını açık yazsın.
+
+F06 [P1] Demo zaman simülasyonu gerçek öğrenciyle izole değil; reset saati geri getirmiyor
+Tür: Tekrarlanan veri bütünlüğü hatası
+Kaynak: src/tutor_engine.py:199–205,762–810,838–851; src/app_server.py:204
+Kanıt: Aynı learner_id üzerinde +14 gün, bir cevap ve reset: offset=0 ama effective_day yaklaşık 14 gün kaldı. time_simulated=true kayıt aynı attempts listesinde kaldı.
+Etkisi: Gerçek ve sentetik zamanlı kanıt, profil ve tekrar geçmişi karışıyor. prior_day tabanı nedeniyle sıfırlama görünürde yapılıp etkisi kalıyor. Isolated demo gereksinimi ihlal ediliyor.
+Öneri: Demo ayrı öğrenci kopyası/DB ve saat sağlayıcısıyla çalışsın; gerçek kaydın özeti/hash’i değişmesin. Gerçek veriye demo kayıt aktarılmasın.
+Kapanış koşulu: Demo başlat/ilerlet/cevapla/reset/çık işlemleri gerçek öğrencinin bytes/kanıt durumunu değiştirmesin; reset yeni izole zaman çizgisini tutarlı kursun.
+
+F07 [P1] Görsel seçeneklerin benzerlik puanı cevabı ele veriyor
+Tür: Tekrarlanan cevap sızıntısı
+Kaynak: src/adaptive_policy.py:pick_visual_distractors; src/tutor_engine.py:1260
+Kanıt: Cevap öncesi public payload’da doğru seçeneğin cosine_similarity değeri 1.0. Denenen kartta en yüksek benzerliği seçmek doğrudan doğru yanıtı buldu. Normal seçenek id’leri opak olsa da puanlar opaklığı bozuyor.
+Etkisi: Tarayıcıya gönderilen veriden cevap deterministik bulunabiliyor. Bu bir ASR/ML başarısı değil, değerlendirme güvenilirliği hatasıdır.
+Öneri: Doğru seçenek ile targeta göre benzerliği yalnız sunucuda tut. Analiz puanlarını cevap sonrasında veya ayrı yetkili inceleme ekranında sun.
+Kapanış koşulu: Cevap öncesi option payload’ı hedefi işaretleyen similarity/target/source/id alanı içermesin; sunucu anahtarıyla grade etsin.
+
+F08 [P1] Baslat.cmd’nin sağlık kontrolü V2’yi reddediyor
+Tür: Tekrarlanan başlatma hatası
+Kaynak: src/launch_tutor.py:19; src/app_server.py:71; Baslat.cmd
+Kanıt: Başlatıcı raw_features==12 bekliyor. Gerçek V2 39 alan bildiriyor. Gerçekçi healthy V2 yanıtıyla ready() false döndü.
+Etkisi: Başlatıcı çalışan sunucuyu hazır saymıyor, gereksiz ikinci süreç başlatabiliyor ve süre sonunda hata gösterip tarayıcıyı açmayabiliyor. Mevcut testler bu giriş yolunu kapsamıyor.
+Öneri: Sağlık sözleşmesini model sürümü ve gerekli yeteneklerle kur; eski sabit alan sayısına bağımlılığı kaldır.
+Kapanış koşulu: Boş porttan ve zaten çalışan V2 sunucudan çift tıklamayla doğru açılış; tek sunucu ve sürüm doğrulaması testi geçsin.
+
+F09 [P1] Bağımlılık ve ASR ağırlığı dağıtımı V2 için tamamlanmamış
+Tür: Statik kurulum açığı
+Kaynak: requirements-lock.txt; src/speech_scoring.py:198–208; .gitignore
+Kanıt: Aktif ortamda faster-whisper, av, ctranslate2 vb. var; requirements-lock.txt bunları içermiyor. whisper_cache Git dışında. Cache yoksa ensure_model_loaded varsayılanı internetten indirmeye izin veriyor.
+Etkisi: Geliştirici ortamında çalışan konuşma, temiz kurulumda import veya ağırlık eksikliğiyle durabilir. Sıfır zorunlu ağ iddiası ön hazırlık koşulları belirtilmeden geçerli değil.
+Öneri: V2 bağımlılık kilidini ve ağırlık edinme/yerel doğrulama sürecini yayınla. Offline çalışma ön koşulunu ve ilk kurulumu ayır; inference sırasında sessiz indirme yerine açık readiness bildir.
+Kapanış koşulu: Yeni ortam + belgelenmiş provisioning sonrası ağ kapalıyken metin, ses, konuşma ve görsel tamamlanabilsin. Bu denetimde temiz internet kurulumu yapılmadı.
+
+F10 [P2] Tanılamada konu ile görev biçimi birbirine karışıyor
+Tür: Tekrarlanan ölçüm tasarımı hatası
+Kaynak: src/adaptive_policy.py:build_diagnostic_plan
+Kanıt: Altı konu seçilince animals/home/people yalnız metin, food/clothing/travel_objects yalnız listen oluyor. Her konu iki sorusunu da aynı biçimde alıyor.
+Etkisi: Konu farkı ile metin/dinleme farkını başlangıçta ayıramıyorsun; topic×format karşılaştırması eksik. Toplam 6+6 dengesi bu karışmayı çözmüyor.
+Öneri: Konu×biçim çapraz dengeli plan kur; az sayıda konu için de kapsam ve farklı kelime gereksinimini açıkla.
+Kapanış koşulu: Altı konu için 12 soruda her konu hem metin hem dinleme örneğiyle temsil edilsin; 1–6 konu kombinasyonları denetlensin.
+
+F11 [P2] İpucuyla doğru cevap otomatik yanlış etiketine dönüşüyor
+Tür: Tekrarlanan etiket anlamı sorunu
+Kaynak: src/tutor_engine.py:982,1001,860; src/test_ux_pedagogy.py:53–65
+Kanıt: Henüz yardımsız cevap vermeden ipucu istendi; doğru yanıt correct=0, assisted_correct=true oldu ve model geçmişine bir yanlış olarak girdi.
+Etkisi: Yardımsız başarı kanıtı yok ile gözlenmiş yanlış aynı olay değil. Öğrenci desteği istemenin etkisi, kaynak doğru/yanlış hedefinden farklı etiket anlamı yaratıyor. Mevcut test bu davranışı doğru kabul ediyor.
+Öneri: raw_correct, assistance ve bağımsız kontrol sonucu ayrı taşınsın. Uygun ilk yardımsız kanıt yoksa bunu uydurma yanlış diye eğitilmiş modele verme.
+Kapanış koşulu: İpucu öncesi cevap yokken sırf destek kullanımı yüzünden gerçek yanlış sayacı artmasın; sonraki bağımsız kontrol ayrı kaydedilsin.
+
+F12 [P2] Gerçek V1 daily öğrencisi V2’de yeni tura geçemiyor
+Tür: Tekrarlanan geçiş hatası
+Kaynak: src/tutor_engine.py:402,488; src/test_tutor12_integration.py
+Kanıt: Dondurulmuş ZIP’teki gerçek V1 koduyla daily profili oluşturulup tanılaması tamamlandı. V2 upgrade_state sonrası yeni tur No eligible words remain hatası verdi. Testteki migration ise V2 durumuna eski model_version yazarak simüle ediliyor.
+Etkisi: Lossless kayıt saklama, kullanılabilir çapraz dil geçişi anlamına gelmiyor. Eski İngilizce geçmişi yeni İspanyolca modelin genel başarısına da karışabiliyor.
+Öneri: V1’i salt okunur arşiv ve ayrı dil/profil bağlamı olarak ayır veya açık, test edilmiş geçiş sözleşmesi kur; kelime/konu kimliklerini sessizce yeniden yorumlama.
+Kapanış koşulu: Gerçek frozen V1 export örnekleriyle get/feedback/next/round/export senaryoları denetlensin. Eski İngilizce kanıt yeni İspanyolca profili sayılmasın.
+
+F13 [P2] Cognitive Load etiketi gerçek hedefin ötesine geçiyor
+Tür: Ölçüm geçerliliği
+Kaynak: src/train_kademe2_models.py:69–99; src/kademe2_models.py:predict_cognitive_load
+Kanıt: Hedef kaynak alıştırmanın toplam response time’ı; özellik için bir hedef sözcük seçiliyor. Kaynak çok kelimeli, yerel görev tek kelimeli. DEV R²_log=0.1669, TEST raporundaki MAE yaklaşık 8.01 saniye. Cognitive load veya hesitation için insan etiketi yok.
+Etkisi: Alıştırma süresini tek kelime düşünme süresi, ardından psikolojik yük/tereddüt olarak sunmak doğrulanmamış aktarım. Sabit 6/10/14/24 saniye eşikleri ayrıca deneysel olarak desteklenmemiş.
+Öneri: İlk aşamada source exercise time proxy olarak adlandır. Yerel görev süresini yardım/öğretim/teknik gecikmeden ayır, basit medyan ve biçim/uzunluk baseline’larıyla yerelde değerlendir.
+Kapanış koşulu: Yanıt süresi hedefi görev düzeyinde eşleşsin; cognitive load iddiası kullanılacaksa bağımsız etiketli geçerlilik çalışması bulunsun.
+
+F14 [P2] Outer CV tamamen bağımsız nested değerlendirme değil
+Tür: Değerlendirme protokolü sorunu
+Kaynak: src/train_v2_benchmarks.py:959–976
+Kanıt: Hyperparametreler tüm TRAIN öğrencileri üzerinde tune edildikten sonra outer 5-fold skorları aynı tuning nesnesiyle hesaplanıyor. Outer valid öğrenciler daha önce parametre seçimine katılmış oluyor. Fold-local difficulty dönüşümü ayrıca doğru uygulanmış.
+Etkisi: Strict30 GroupKFold verileri görülmemiş öğrenci tahminleri üretse de parametre seçimine göre tamamen görülmemiş nested skorlar değildir; iyimser seçim etkisi olabilir. Ayrı DEV/TEST sonuçlarının otomatik geçersiz olduğu anlamına gelmez.
+Öneri: Outer fold içinde tuning’i yalnız outer-train üzerinde yap veya sonucu tuning sonrası OOF olarak dürüstçe isimlendir; bağımsız dış değerlendirmeyi ayır.
+Kapanış koşulu: Outer validation öğrenci kimliklerinin hiçbir inner tuning çağrısında bulunmadığı provenansla gösterilsin.
+
+F15 [P2] Repeat improvement ilk ve tekrar örneklerini farklı ağırlıklandırıyor
+Tür: Tekrarlanan özellik tanımı sorunu
+Kaynak: src/profiles_v2.py:120–128
+Kanıt: A kelimesi [0,1×9], B kelimesi [1,0] iken code_result=0.4. Eşit kelime ağırlıklı önce-sonra değişim 0.0. İlk cevaplar kelime başına bir, tekrarlar cevap başına çok kez ağırlık alıyor.
+Etkisi: Paired repeat improvement adı altında farklı karışımlar karşılaştırılıyor. Çok tekrar edilen kelime profili ve güveni orantısız etkileyebilir.
+Öneri: Amaç kelime düzeyi kazanımsa kelime başına paired farkları eşit/önceden tanımlanmış ağırlıkla ortala. Amaç başka ölçüyse formül, ad ve yorum uyumlu olsun.
+Kapanış koşulu: Eşit ve eşit olmayan tekrar sayılarında, ters yönlü kelime değişimlerini kapsayan el hesabı testleri geçsin.
+
+F16 [P2] Yanıt süresi öğretim kartını okuma süresini içeriyor
+Tür: Tekrarlanan zaman ölçümü sorunu
+Kaynak: src/tutor_engine.py:612,657–669,851
+Kanıt: started_at, Introduction Card açılmadan atanıyor; complete_intro zamanlayıcıyı yenilemiyor. Probe intro_timer_reset=false.
+Etkisi: Öğretim süresi ile yardımsız yanıt süresi aynı alan oluyor; RT karşılaştırması ve sonraki veri analizi kirleniyor. Şimdilik bu ölçüm log-only; canlı RT regresyonuna yeniden eğitimde kullanılmadı.
+Öneri: intro_started_at, question_shown_at ve response_submitted_at ayrı kaydedilsin; ses dinleme/izin/gecikme politikası tanımlansın.
+Kapanış koşulu: Kartı 60 saniye okumak ardından 2 saniyede cevaplamak için yardımsız yanıt süresi yaklaşık 2 saniye olarak raporlansın.
+
+F17 [P2] V2 ana akışında öğrenme kazanımı ve hedefe özel gecikmeli kanıt tamamlanmamış
+Tür: Bilimsel kanıt eksikliği
+Kaynak: src/tutor_engine.py:start_session/prepare_question; src/learning_evidence.py:attempt_summary
+Kanıt: V2’de intro → anlık yanıt → tekrar turu var. Ayrı bağımsız/gecikmeli hedef kanıt döngüsü eski İngilizce pilotta bulunuyor; yeni İspanyolca ana akışta aynı sözleşme yok. 3/3 recent correct için Consistent mastery yazılıyor.
+Etkisi: Anlık ipucu sonrası doğru, gecikmeli hatırlama ve gerçek öğrenme artışı karışabilir. Kaynak tahmin iyileşmesi öğretim etkililiğini kanıtlamıyor.
+Öneri: V2 için hedef bazlı öğretim, ipucusuz ve gecikmeli kontrol şemasını tanımla; mastery dilini operasyonel ölçütle sınırla. Sabit/random tekrar baseline’ına karşı önceden tanımlı öğrenci çalışması yap.
+Kapanış koşulu: Ön ölçüm, öğretim, bağımsız kontrol ve gecikmeli sonuçlar ayrılmış olsun. Etkililik iddiası için gerçek öğrenci çalışması ve sınırları raporlansın.
+
+F18 [P2] İspanyolca ve görsel eşleşmeler için anlamsal kalite kapısı yok
+Tür: İçerik/puanlama geçerliliği
+Kaynak: src/speech_scoring.py:normalize_spanish_text/strip_spanish_article; src/adaptive_policy.py:evaluate_spanish_text_answer; src/generate_spanish_visuals.py:VISUAL_SPECS
+Kanıt: el mesa, hedef la mesa için doğru kabul ediliyor; papá, hedef potato/papa için doğru kabul ediliyor. Tío görseli yalnız sakallı kişi emojisi; akrabalık bağını tek başına göstermiyor. Bunların otomatik dosya varlığı testleri geçebilir.
+Etkisi: Aksan toleransı ile anlam değiştiren ayrımlar karışabilir. Yanlış artikel için accent_hint mesajı da teşhisi yanlış yapıyor. Bazı resimler tek anlamlı cevaba yeterli kanıt sunmuyor.
+Öneri: Yazım, diakritik, ñ ve anlam ayrımlarını görev hedefine göre açık rubrikle yönet. Artikel hedeflenmiyorsa ayrı uyar; hedefleniyorsa yanlışını gizleme. 100 içerik için insan dil/semantik incelemesi yap; ilişkisel kavramlara bağlam ekle.
+Kapanış koşulu: Aksan/ñ/minimal çiftler, yanlış artikel, eşanlamlılar ve resim belirsizliği için onaylı örnekler bulunsun. Her yanlış geri bildirim gerçekten ilgili hatayı anlatsın.
+
+F19 [P2] Aktif UI ve raporlar güncel deney durumunu aynı anlatmıyor
+Tür: Doğrulanmış belge çelişkisi
+Kaynak: web/static/app.js:256; README.md; docs/requirements_v2.md; outputs/v2_diagrams/01_system_architecture_and_requirements.png
+Kanıt: UI Blind Duolingo test partition untouched diyor; blind TEST sonuçları mevcut. README halen LR12/k=4/48 kelime/İngilizce öğretimi ve 56 test anlatıyor. RTM 71 test ve 5 diyagram metinleri mevcutken şu anda 80 test, 6 diyagram var.
+Etkisi: Hoca aynı projeden farklı kapsam/deney iddiaları okuyor. Sıfır çelişki veya tüm gereksinimler Verified tablosu gerçek hata kanıtlarıyla uyuşmuyor.
+Öneri: V1’i tarihsel olarak ayır; V2 sürüm manifestinden dil, model, test, diyagram ve TEST durumunu tek kaynaktan üret. Verified durumunu hangi kanıtla ve hangi tarihte olduğu ile sınırla.
+Kapanış koşulu: README, kurulum, API, diyagram, UI ve rapor aynı V2 manifestini kullansın. TEST evaluated/frozen ile never opened ayrımı doğru anlatılsın.
+
+F20 [P2] Mevcut paketleme betiği V2 teslimi üretmiyor
+Tür: Statik teslim riski
+Kaynak: src/build_submission.py:13–30,46
+Kanıt: Betik güncel src/web’i kopyalarken yalnız eski data/prototype, slam200 ve V1 model klasörlerini ekliyor. data/v2 ve outputs/v2_models yok; aynı LexiPath_Midterm.zip hedefini açıp yazıyor. Bu denetimde betik çalıştırılmadı, dondurulmuş ZIP korundu.
+Etkisi: Betik V2 için çalıştırılırsa eksik bağımlılıklı karma sürüm arşiv oluşur ve frozen V1 ZIP üzerine yazma riski vardır.
+Öneri: V1 üreticisini açık tarihsel konuma al veya kilitle; sürümlü, çalışma bağımlılıklarını doğrulayan ayrı V2 paket üreticisi yap.
+Kapanış koşulu: V2 paketi temiz konumda çalışsın; V1 ZIP hash’i aynı kalsın; V2 veri/model/ağırlık/kurulum dosyaları manifestte bulunsun.
+
+F21 [P2] Learning Zone ve ek bonusların öğretime katkısı ölçülmemiş
+Tür: Bilimsel kanıt eksikliği
+Kaynak: src/adaptive_policy.py:compute_round_plan/compute_word_utility; src/tutor_engine.py:557
+Kanıt: p*=0.70, farklı sigma, +0.35 görsel, tereddüt ve ortak hata bonusları elle tanımlanmış. UI optimal difficulty diyor. Karşılaştırmalı öğrenci öğrenme etkisi veya modül ablation raporu görülmedi.
+Etkisi: Daha çok modele bağlı politika, otomatik daha iyi öğretim demek değil. Tahmin başarısı ile politika faydası ayrılmalı; bileşenler birbirini bastırabilir.
+Öneri: Bu değerleri tasarım tercihleri olarak isimlendir; önce replay/ablation ile karar etkisini, sonra öğrenci deneyinde öğrenme çıktısını karşılaştır.
+Kapanış koşulu: Her bonus aç/kapa ile hangi soruların ve öğrenme sonuçlarının değiştiği ölçülsün. Optimal iddiası karşılaştırma kapsamıyla sınırlı olsun.
+
+F22 [P2] Committee spread epistemik kalibrasyon veya görüntü/ses eğitimi diye sunulmamalı
+Tür: Yorum/provenans sorunu
+Kaynak: src/kademe2_models.py:predict_committee/summarize_committee_item; src/app_server.py:model_provenance
+Kanıt: Dört farklı model olasılığının standart sapması epistemic_std diye adlandırılıyor. Hata korelasyonu destekleyici ama belirsizlik ayrıştırma/kalibrasyon kanıtı değil. API, 359D görsel tanımlayıcıyı trained_from_scratch_on_slam listesine koyuyor; gerçek görsel pipeline yerel resimlerden tanımlayıcı/ölçekleme/k-NN çıkarıyor. MFCC-DTW bir SLAM üzerinde öğrenilmiş telaffuz modeli değil.
+Etkisi: Algoritma, eğitilmiş model, çıkarılan özellik, önceden eğitilmiş ASR ve elle tanımlı kural aynı provenans başlığı altında karışabiliyor.
+Öneri: Her bileşene görev, öğrenilen parametre, kaynak veri, etiket, fit işlemi, çalışma çağrısı ve değerlendirme sütunları koy. Spread’i doğrulanan kapsamda model disagreement olarak anlat.
+Kapanış koşulu: Hoca her kutu için hangi parametre nerede öğrenildi diye sorduğunda kod ve veriyle tek anlamlı cevap verilebilsin.
+
+F23 [P2] Cognitive RT GroupKFold içinde difficulty lookup fold-local değil
+Tür: Değerlendirme protokolü sorunu
+Kaynak: src/train_kademe2_models.py:86,132–155
+Kanıt: Cognitive özellikleri bütün TRAIN’den fit edilen difficulty_lookup ile önceden çıkarılıyor. Fold içinde regresör fit edilse de lookup yeniden çıkarılmıyor. Replace with fold-OOF yorumu var fakat işlem uygulanmamış.
+Etkisi: Held-out öğrencilerin cevap doğruluğu istatistikleri CV özelliklerinde dolaylı bulunabiliyor. Bu RT hedefinin doğrudan satır etiketi sızıntısı değildir; yeni öğrenci CV bağımsızlığını bozan veri bağımlılığıdır. Ayrı DEV/TEST sonuçları bundan otomatik geçersiz olmaz.
+Öneri: Her fold için lookup yalnız fold-train’den öğrenilsin; fold-valid dönüşümü bununla yapılsın. Kullanılan hedef türlerini açıkça ayır.
+Kapanış koşulu: CV held-out öğrenciler lookup.fit girdilerinde yer almasın; eski ve düzeltilmiş skorlar ayrı raporlansın.
+
+F24 [P2] Uzun ses isteği için süre sınırı ve DB kilit süresi kontrolü yetersiz
+Tür: Statik operasyon riski
+Kaynak: src/app_server.py:MAX_CONTENT_LENGTH ve speak route; src/speech_scoring.py:214; src/tutor_store.py:44
+Kanıt: 6 MB byte sınırı var, fakat decode edilmiş ses süresine üst sınır veya inference zaman aşımı görünmüyor. ASR ve DTW, store.change içindeki BEGIN IMMEDIATE işlemi sürerken yapılıyor. Bu durum uzun sesle stres test edilmedi.
+Etkisi: Sıkıştırılmış uzun ses CPU/bellek ve SQLite yazma kilidini uzun süre tutabilir; diğer öğrenci istekleri bekleyip timeout verebilir. Bounded request handling gereksinimi sadece boyut sınırıyla doğrulanmış olmuyor.
+Öneri: Decode öncesi/sonrası makul süre ve örnek sınırı koy; pahalı inference’ı DB yazma kilidi dışında yapıp task-id/version ile atomik commit et; teknik hata ile bilgi yanlışını ayır.
+Kapanış koşulu: Uzun/sessiz/bozuk ses, iki eşzamanlı öğrenci ve geç gelen eski görev sonucunda bounded latency ve tutarlı commit testleri geçsin.
+
+DOĞAL DÜZELTME SIRASI
+1. Kimlik/word_key ve görev/etiket/yardım sözleşmesini düzelt (F01,F02,F03,F11). Bunlar düzelmeden görünen başarı oranlarını esas alma.
+2. Cevap sızıntısını, demo izolasyonunu ve gerçek V1 geçişini düzelt (F07,F06,F12). Gerçek öğrenci kayıtlarını silme veya sessizce başka dile taşıma.
+3. Başlatma/temiz kurulum/ağırlık ve V2 teslim yolunu tamamla (F08,F09,F20,F24). V1 arşivini overwrite etme.
+4. Zaman davranışı, profil formülleri, CV ve kaynak-yerel ölçüm karşılığını düzelt (F05,F10,F13,F14,F15,F16,F23). Önce DEV ve yeni kilitli doğrulama planı; mevcut TEST’i yeni tuning ekranı yapma.
+5. İnsan dil/görsel/ses kalite kontrolü ve V2 öğretim-sonrası/gecikmeli kanıtı kur (F04,F17,F18). Ardından politikayı ablation ve uygun öğrenci çalışmasıyla değerlendir (F21).
+6. Gerçek son davranışa göre provenans, UI, diyagram, rapor ve RTM durumlarını eşitle (F19,F22). Sadece Verified kelimesi veya test sayısı yeterli değildir.
+
+ONAY ÖLÇÜTÜ
+Sıfır hata veya bütün tutoring sistemlerinden üstünlük garantisi verilemez. Ölçülebilir hedef: açık görev kapsamı; açık veri/etiket sözleşmesi; her P1 karşı örneğinin kapanması; temiz ortamda çalışma; ayrı gerçek/sentetik kanıt; görev bazlı değerlendirme; açıklanabilir öğrenci akışı. Bu koşullar sağlandığında tanımlı kapsam içinde onay verilebilir.
+
+KANIT DOSYALARI
+probes.json: ana senaryo karşı örnekleri ve frozen HGB zaman kontrolü.
+source_dev_slices.json: yeniden hesaplanan DEV ve katalog dilimleri.
+measurement_probes.json: repeat-improvement, artikel ve diakritik örnekleri.
+legacy_probe.json: gerçek frozen V1 state ile yeni tur başarısızlığı.
+v2_independent_tests.log: mevcut 80 test sonucu.
+findings.json: tüm bulgular, kaynakları ve kabul koşulları.
+
+Not: Önceki V1 sunumundaki iki algoritma yaklaşımını bugün yeterli saymıyoruz; öğretmenin yeni geri bildirimi V2 kapsamına dahil edilmiştir. Buna rağmen yeni algoritma sayısı, yanlış görev eşlemesini veya öğrenme etkisi kanıtını kendiliğinden düzeltmez.

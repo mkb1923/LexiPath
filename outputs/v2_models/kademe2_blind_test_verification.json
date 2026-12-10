@@ -1,0 +1,74 @@
+{
+  "generated_at_utc": "2026-11-28T16:12:28.466153+00:00",
+  "kademe": 2,
+  "single_shot": true,
+  "no_retraining_after_test": true,
+  "runtime_seconds": 5.01,
+  "frozen_all_sha256": {
+    "v1_lr12_joblib": "e70888379ad7de867bb965718309caab4326a2f384f60ee13757129d7c7653d7",
+    "v1_kmeans_joblib": "3170768cbcc80872c9533b681a8abf4c93eea761b22090c10f026d2ac147b83d",
+    "k1_supervised_joblib": "3dc0c5ccfea416941f29228bebfcfa6d9d613b82a8dfe2916bfca981e2077ade",
+    "k1_unsupervised_joblib": "199eb8317c627d2bf07ed1dba41444b59630f329b5037c1500f1ef2c6823f600",
+    "k1_vision_joblib": "d039892ef3fed5e966477f6a59f1494b61b873519a10cfdfa24317641b2d8c71",
+    "k2_cognitive_load_joblib": "1948993f30848ad44e71dc62d7ab98b2bdeccd05fc0ce7005cb436c26e700980",
+    "k2_linguistic_difficulty_joblib": "5762058569cd20ba4579a1d04d5e3e69685283e2e6dcc457d5b7e81c20865ad0",
+    "k2_ensemble_committee_joblib": "9a10d5753784c8184c256aaa72a4a3c91ecb287657edf352f5f0a1f037957ade"
+  },
+  "frozen_unchanged": true,
+  "cognitive_load_test": {
+    "records": 13681,
+    "rmse_log": 0.6359310713922524,
+    "mae_log": 0.4978291805980393,
+    "r2_log": 0.14053931722464308,
+    "mae_seconds": 8.009558090313627,
+    "spearman_r": 0.36765131112456856
+  },
+  "ensemble_uncertainty_test": {
+    "spearman_std_vs_error": 0.27719805088997124,
+    "quintiles": [
+      {
+        "quintile": 1,
+        "std_mean": 0.00629,
+        "count": 8626,
+        "observed_error_rate": 0.0685
+      },
+      {
+        "quintile": 2,
+        "std_mean": 0.01266,
+        "count": 8626,
+        "observed_error_rate": 0.1145
+      },
+      {
+        "quintile": 3,
+        "std_mean": 0.02055,
+        "count": 8626,
+        "observed_error_rate": 0.1761
+      },
+      {
+        "quintile": 4,
+        "std_mean": 0.03268,
+        "count": 8626,
+        "observed_error_rate": 0.2424
+      },
+      {
+        "quintile": 5,
+        "std_mean": 0.06445,
+        "count": 8626,
+        "observed_error_rate": 0.3831
+      }
+    ]
+  },
+  "apriori_co_error_blind_test": {
+    "flagged_targets": 1715,
+    "flagged_error_rate": 0.2006,
+    "unflagged_targets": 2388,
+    "unflagged_error_rate": 0.1688,
+    "empirical_risk_ratio": 1.189
+  },
+  "gates": {
+    "cognitive_load_test_spearman_ok": true,
+    "committee_test_uncertainty_slope_ok": true,
+    "apriori_blind_test_risk_ratio_gt_1": true,
+    "frozen_unchanged": true
+  }
+}

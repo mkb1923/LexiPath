@@ -1,0 +1,80 @@
+{
+  "runtime_seconds": 16.36,
+  "train_valid_exercises": 93458,
+  "dev_valid_exercises": 13642,
+  "model_order": [
+    "ridge",
+    "decision_tree_reg",
+    "random_forest_reg",
+    "hist_gbdt_reg"
+  ],
+  "winner": "hist_gbdt_reg",
+  "groupkfold5_metrics": {
+    "ridge": {
+      "records": 93458,
+      "rmse_log": 0.6496447909821443,
+      "mae_log": 0.5092137738415061,
+      "r2_log": 0.03348610258601903,
+      "mae_seconds": 7.808256099891965,
+      "spearman_r": 0.211840407940848
+    },
+    "decision_tree_reg": {
+      "records": 93458,
+      "rmse_log": 0.6344992263093876,
+      "mae_log": 0.49623216357465033,
+      "r2_log": 0.07802663300700785,
+      "mae_seconds": 7.670101003082954,
+      "spearman_r": 0.2888156875429807
+    },
+    "random_forest_reg": {
+      "records": 93458,
+      "rmse_log": 0.6210879845272215,
+      "mae_log": 0.4845538277752023,
+      "r2_log": 0.11658974358007013,
+      "mae_seconds": 7.515899548498792,
+      "spearman_r": 0.35977025277963226
+    },
+    "hist_gbdt_reg": {
+      "records": 93458,
+      "rmse_log": 0.6071928235188284,
+      "mae_log": 0.47166177088541666,
+      "r2_log": 0.15567540193422613,
+      "mae_seconds": 7.362327469897087,
+      "spearman_r": 0.40959598851242646
+    }
+  },
+  "dev_metrics": {
+    "ridge": {
+      "records": 13642,
+      "rmse_log": 0.6545182179620671,
+      "mae_log": 0.5143587154418899,
+      "r2_log": 0.03930015699180722,
+      "mae_seconds": 7.9377914330418635,
+      "spearman_r": 0.22278814001973957
+    },
+    "decision_tree_reg": {
+      "records": 13642,
+      "rmse_log": 0.6392245522456463,
+      "mae_log": 0.5012719400291027,
+      "r2_log": 0.08367162223715541,
+      "mae_seconds": 7.799598975296194,
+      "spearman_r": 0.28689559599476383
+    },
+    "random_forest_reg": {
+      "records": 13642,
+      "rmse_log": 0.6259454332917155,
+      "mae_log": 0.4910726539879507,
+      "r2_log": 0.12134741356259915,
+      "mae_seconds": 7.652553741957701,
+      "spearman_r": 0.3671735939727375
+    },
+    "hist_gbdt_reg": {
+      "records": 13642,
+      "rmse_log": 0.6095170740589103,
+      "mae_log": 0.4766683395446532,
+      "r2_log": 0.16686382373254915,
+      "mae_seconds": 7.490279782612791,
+      "spearman_r": 0.411428032307788
+    }
+  }
+}

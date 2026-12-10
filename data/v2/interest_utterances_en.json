@@ -1,0 +1,1789 @@
+{
+ "description": "Hand-written English learner utterances answering \"what are you interested in?\", multi-labelled with the 6 catalog topics. Authored by the project team (AI-assisted) for the interest-discovery classifier; NOT collected from real learners.",
+ "topics": [
+  "animals",
+  "food",
+  "home",
+  "clothing",
+  "people",
+  "travel_objects"
+ ],
+ "utterances": [
+  {
+   "text": "I love spending time with my dog at the park.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "My cat sleeps on my lap every evening.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I watch nature documentaries about lions and elephants.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I volunteer at an animal shelter on weekends.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Birds fascinate me, I go birdwatching in spring.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I want to work as a vet one day.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "We have two rabbits and a turtle at home.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I enjoy visiting the zoo with my little brother.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Horse riding is my favorite hobby.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I follow wildlife photographers online.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Penguins are the cutest animals in the world.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I grew up on a farm with pigs, ducks and chickens.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I like reading about how bees and spiders live.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Taking care of pets makes me happy.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I go fishing with my grandfather sometimes, mostly to watch the fish.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Safari trips to see wild animals are my dream.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I adopted a puppy last month and I train him every day.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'm really into marine life like dolphins and sea turtles.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "My favorite videos are funny cat clips.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I study biology because I love animals.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I feed the stray cats in my neighborhood.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "We visit the aquarium whenever we can.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I draw animals in my sketchbook.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Monkeys are so smart, I like learning about them.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I like walking dogs for my neighbors.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I would love to see a real bear in the mountains.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "My hamster is my best friend.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I enjoy horseback rides in the countryside.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I collect pictures of wild cats like tigers and leopards.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I'm interested in protecting endangered species.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I spend hours at the pet store looking at the parrots.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Animals and nature are what I care about most.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I like going to the farm to see cows and bulls.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I have an aquarium full of colorful fish.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "My kids love the petting zoo.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I want to talk about my pets in Spanish.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "Insects and reptiles are really interesting to me.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I go to the countryside to watch wild birds.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "My family breeds horses.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I love animal stories and cartoons.",
+   "topics": [
+    "animals"
+   ]
+  },
+  {
+   "text": "I love cooking new recipes on the weekend.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Trying food from different countries is my passion.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I bake bread and cakes almost every Sunday.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "My favorite thing is going to new restaurants.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I drink way too much coffee every morning.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I watch cooking shows all the time.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Fresh fruit like strawberries and apples is my favorite snack.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm learning to make Italian pasta from scratch.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I enjoy shopping at the farmers market for vegetables.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I like to try street food when I go out.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Tea time with cookies is my favorite part of the day.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I am a big fan of cheese and wine tastings.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I want to order food in Spanish without help.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I follow food bloggers on Instagram.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "My mom taught me to make soup and rice dishes.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I like making smoothies and fresh juice.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm trying to eat healthier with more vegetables.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Breakfast with eggs and toast is the best meal.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I love tacos, paella and churros.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I take photos of everything I eat.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Grilling meat in the summer is my thing.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I collect cookbooks from around the world.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I enjoy tasting different kinds of chocolate.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Making pizza at home is fun for me.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I like comparing coffee shops in my city.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "My hobby is baking desserts for my friends.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I drink milk tea every afternoon.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm a vegetarian and love trying new vegetable dishes.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I go to food festivals whenever I can.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Spicy food is my favorite.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I love snacks, especially chips and lemonade.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I want to learn the names of fruits and vegetables.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I work in a bakery.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Lunch with my coworkers at the cafe is the highlight of my day.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I like experimenting with sauces and spices.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Potatoes in any form make me happy.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I'm interested in nutrition and healthy eating.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Dinner parties are my favorite way to relax.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I love fresh seafood by the sea.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "Tomato salad with onions is my simple favorite.",
+   "topics": [
+    "food"
+   ]
+  },
+  {
+   "text": "I love decorating my apartment.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I spend a lot of time redesigning my bedroom.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Interior design is my hobby.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I just bought a new sofa and lamp for my living room.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I like keeping my house clean and organized.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I enjoy DIY projects like building a desk or a chair.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Watching home makeover shows relaxes me.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm planning to renovate my kitchen.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I like arranging furniture in new ways.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "My favorite place is my cozy room with a big window.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I collect nice plates and cups for the table.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I work from home at my desk all day.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm moving into a new house next month.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I like buying small things for my home, like mirrors and lamps.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Gardening around the house is relaxing for me.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I spend my weekends fixing things around the house.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I enjoy making my bathroom look like a spa.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I love staying at home on rainy days.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Setting a beautiful dinner table makes me happy.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I like looking at houses for sale online.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "My dream is to build my own house.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I am a homebody, I rarely go out.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I'm interested in architecture and home design.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I like reorganizing my kitchen drawers and shelves.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Painting the walls and doors of my house was fun.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I want to describe my apartment in Spanish.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I enjoy minimalism and simple furniture.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "My grandmother's house with its old oven is my favorite place.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I like candles, pillows and blankets on the couch.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I spend hours choosing curtains and rugs.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Building furniture from wood is my weekend project.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I like cleaning and tidying, it calms me down.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "My favorite room in the house is the kitchen.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I share a flat with roommates and we keep it nice together.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "Making my home comfortable is important to me.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I watch videos about tiny houses.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I like to design rooms in video games like The Sims.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I rent a small studio and I love it.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I fix broken chairs and tables as a hobby.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I want words for things around my house.",
+   "topics": [
+    "home"
+   ]
+  },
+  {
+   "text": "I love fashion and following new trends.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "Shopping for clothes is my favorite weekend activity.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I design my own t-shirts.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I collect sneakers and boots.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like vintage clothes from second-hand shops.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I always plan my outfit the night before.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "Hats and scarves are my favorite accessories.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I sew dresses and skirts for my sister.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I follow fashion influencers on social media.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I work in a clothing store.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I love watches and nice wallets.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I enjoy dressing up in suits and ties for events.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "My style is casual with jeans and sweaters.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I go to fashion shows whenever I can.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like knitting sweaters in winter.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I care a lot about what I wear.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I want to describe what people are wearing in Spanish.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like matching my shoes with my belt.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "Online shopping for clothes is a little addiction of mine.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I'm studying fashion design.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I love colorful umbrellas and raincoats.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like organizing my closet by color.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I enjoy finding the perfect coat for winter.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like trying on outfits with my friends.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "Jewelry and accessories are my thing.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like to customize my jackets with patches.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "Fashion history is really interesting to me.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I buy a new pair of shoes every season.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like taking outfit photos for Instagram.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I enjoy picking clothes for my kids.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I make my own costumes for parties.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I follow sneaker releases closely.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I love the clothes in old movies.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "My favorite store sells shirts and pants for work.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like elegant dresses and high heels.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "Choosing what to wear is the fun part of my morning.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I like sportswear and running clothes.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I am a model for a local clothing brand.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I collect caps from different cities.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I love wearing comfortable clothes like hoodies.",
+   "topics": [
+    "clothing"
+   ]
+  },
+  {
+   "text": "I spend most of my free time with my family.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I love chatting with my grandparents about the old days.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "My brother and sister are my best friends.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like meeting new people and making friends.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a teacher and I love working with kids.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I work as a nurse in a hospital and care for patients.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "Family gatherings on holidays are the best.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like hearing stories about different jobs.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I babysit my nephew and niece every week.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I am interested in psychology and how people think.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I want to talk about my family in Spanish.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "My aunt and uncle live in Spain and I want to visit them.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I love history, especially kings and queens.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like volunteering to help elderly people.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I enjoy people-watching in cafes.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a police officer and I like my job.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I spend weekends with my cousins.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like reading biographies of famous people.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a new parent and my baby is my world.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "Talking with my friends for hours is my favorite thing.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I work in human resources and meet many people.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I love organizing parties for my friends and family.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm curious about what doctors and chefs do every day.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "My grandmother is the most important person in my life.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I enjoy team activities where I can meet others.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like learning about royal families.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I coach a children's football team.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "My job is all about talking with customers.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I want to describe my coworkers in Spanish.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I care for my younger siblings after school.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I love family photos and family trees.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "Social life is very important to me.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I work at a school with many teachers and students.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like interviewing people for my podcast.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "My mom and dad are retired and I visit them often.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I like learning names for different professions.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I'm a social person and I love conversations.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "My boyfriend's family speaks Spanish.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I enjoy mentoring young people.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "Weddings and birthdays with relatives are my favorite events.",
+   "topics": [
+    "people"
+   ]
+  },
+  {
+   "text": "I love traveling to new countries.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I take the train to work every day.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "My dream is to fly around the world by plane.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I enjoy road trips by car with friends.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I visit museums in every city I go to.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like staying in nice hotels with a swimming pool.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I read a lot of books and newspapers.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'm always on my phone, I love technology.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I want to backpack across Spain and Mexico.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like writing letters to my pen pal.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I watch a lot of TV series in the evening.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "Exploring city streets and train stations is fun for me.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I work at an airport.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like planning trips and comparing hotel prices.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I collect postcards and maps from my travels.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I want to ask for directions in Spanish.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love swimming at the city pool.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like saving money for my next vacation.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'm a big reader, I always carry a book.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like visiting art museums and galleries.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "Driving my car on the highway relaxes me.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I travel for business every month.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I always lose my keys when I'm in a hurry.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like going to the cinema and watching movies.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "Studying abroad in Madrid is my plan.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I enjoy city breaks in Europe.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like taking the subway and buses to explore.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love airports and watching airplanes.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I read the news every morning.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like visiting historical places and old towns.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'm interested in gadgets and smartphones.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I want to survive my holiday in Barcelona.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I go camping and hiking around the country.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "My hobby is photography during my trips.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I want to talk to people at the hotel in Spanish.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like going to the hospital to visit friends and help.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I enjoy long train journeys looking out the window.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I watch travel vlogs on YouTube.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I'm a taxi driver in my city.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "Learning about different cities around the world is my hobby.",
+   "topics": [
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love cooking chicken and fish dishes and I also have a pet duck.",
+   "topics": [
+    "animals",
+    "food"
+   ]
+  },
+  {
+   "text": "I take my kids to the zoo every weekend.",
+   "topics": [
+    "animals",
+    "people"
+   ]
+  },
+  {
+   "text": "I travel to Africa to see elephants and lions.",
+   "topics": [
+    "animals",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "My dog sleeps on the sofa in our living room.",
+   "topics": [
+    "animals",
+    "home"
+   ]
+  },
+  {
+   "text": "I knit sweaters for my dog.",
+   "topics": [
+    "animals",
+    "clothing"
+   ]
+  },
+  {
+   "text": "Cooking dinner for my family is my favorite thing.",
+   "topics": [
+    "food",
+    "people"
+   ]
+  },
+  {
+   "text": "I spend most of my time in my kitchen baking.",
+   "topics": [
+    "food",
+    "home"
+   ]
+  },
+  {
+   "text": "When I travel I always try the local food.",
+   "topics": [
+    "food",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like dressing up nicely to go to fancy restaurants.",
+   "topics": [
+    "food",
+    "clothing"
+   ]
+  },
+  {
+   "text": "I love having friends over at my house.",
+   "topics": [
+    "home",
+    "people"
+   ]
+  },
+  {
+   "text": "I organize my closet and decorate my bedroom.",
+   "topics": [
+    "home",
+    "clothing"
+   ]
+  },
+  {
+   "text": "I read books in my cozy armchair by the window.",
+   "topics": [
+    "home",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I like shopping for clothes with my sister.",
+   "topics": [
+    "clothing",
+    "people"
+   ]
+  },
+  {
+   "text": "I always pack too many clothes when I travel.",
+   "topics": [
+    "clothing",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I travel to visit my relatives in other countries.",
+   "topics": [
+    "people",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "My grandmother taught me all her recipes.",
+   "topics": [
+    "people",
+    "food"
+   ]
+  },
+  {
+   "text": "I collect souvenirs from my trips to decorate my home.",
+   "topics": [
+    "travel_objects",
+    "home"
+   ]
+  },
+  {
+   "text": "On our family farm we raise chickens and grow vegetables together.",
+   "topics": [
+    "animals",
+    "food",
+    "people"
+   ]
+  },
+  {
+   "text": "Sunday lunch at my parents' house with the whole family is sacred.",
+   "topics": [
+    "food",
+    "people",
+    "home"
+   ]
+  },
+  {
+   "text": "I go shopping with friends and then we have coffee.",
+   "topics": [
+    "clothing",
+    "people",
+    "food"
+   ]
+  },
+  {
+   "text": "My best trips combine local food and wildlife tours.",
+   "topics": [
+    "travel_objects",
+    "food",
+    "animals"
+   ]
+  },
+  {
+   "text": "My grandfather and I go horse riding together.",
+   "topics": [
+    "animals",
+    "people"
+   ]
+  },
+  {
+   "text": "I want to order coffee and croissants at a cafe in Madrid.",
+   "topics": [
+    "food",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I built a little house in the garden for my cat.",
+   "topics": [
+    "home",
+    "animals"
+   ]
+  },
+  {
+   "text": "I buy hats and umbrellas as souvenirs on trips.",
+   "topics": [
+    "clothing",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I live with my parents and siblings in a big house.",
+   "topics": [
+    "people",
+    "home"
+   ]
+  },
+  {
+   "text": "I want new plates and cups for my kitchen because I love cooking.",
+   "topics": [
+    "food",
+    "home"
+   ]
+  },
+  {
+   "text": "I help my mother choose dresses for weddings.",
+   "topics": [
+    "people",
+    "clothing"
+   ]
+  },
+  {
+   "text": "I meet new people at hostels when I travel.",
+   "topics": [
+    "travel_objects",
+    "people"
+   ]
+  },
+  {
+   "text": "I like reading books about animals.",
+   "topics": [
+    "animals",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I love feeding my rabbits fresh vegetables from the market.",
+   "topics": [
+    "food",
+    "animals"
+   ]
+  },
+  {
+   "text": "I sew curtains and clothes at home.",
+   "topics": [
+    "home",
+    "clothing"
+   ]
+  },
+  {
+   "text": "I always wear comfortable shoes and a backpack for city trips.",
+   "topics": [
+    "travel_objects",
+    "clothing"
+   ]
+  },
+  {
+   "text": "My little sister is crazy about her kitten.",
+   "topics": [
+    "people",
+    "animals"
+   ]
+  },
+  {
+   "text": "I'm a chef and I cook for many people every day.",
+   "topics": [
+    "food",
+    "people"
+   ]
+  },
+  {
+   "text": "I am a doctor and I work at the city hospital.",
+   "topics": [
+    "people",
+    "travel_objects"
+   ]
+  },
+  {
+   "text": "I don't know.",
+   "topics": []
+  },
+  {
+   "text": "Nothing special.",
+   "topics": []
+  },
+  {
+   "text": "Hmm, let me think.",
+   "topics": []
+  },
+  {
+   "text": "I'm not sure what to say.",
+   "topics": []
+  },
+  {
+   "text": "Hello!",
+   "topics": []
+  },
+  {
+   "text": "Hi, how are you?",
+   "topics": []
+  },
+  {
+   "text": "Yes.",
+   "topics": []
+  },
+  {
+   "text": "No.",
+   "topics": []
+  },
+  {
+   "text": "Maybe later.",
+   "topics": []
+  },
+  {
+   "text": "I just want to learn Spanish.",
+   "topics": []
+  },
+  {
+   "text": "Can we start?",
+   "topics": []
+  },
+  {
+   "text": "I have no idea.",
+   "topics": []
+  },
+  {
+   "text": "Whatever you think is best.",
+   "topics": []
+  },
+  {
+   "text": "I like a bit of everything.",
+   "topics": []
+  },
+  {
+   "text": "Okay.",
+   "topics": []
+  },
+  {
+   "text": "Thank you.",
+   "topics": []
+  },
+  {
+   "text": "I'm tired today.",
+   "topics": []
+  },
+  {
+   "text": "Sorry, what was the question?",
+   "topics": []
+  },
+  {
+   "text": "Not really anything.",
+   "topics": []
+  },
+  {
+   "text": "I prefer not to say.",
+   "topics": []
+  }
+ ]
+}

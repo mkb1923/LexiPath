@@ -1,0 +1,74 @@
+{
+  "runtime_seconds": 1.14,
+  "train_vocab_words": 785,
+  "model_order": [
+    "ridge",
+    "elastic_net",
+    "rf_reg",
+    "gbdt_reg"
+  ],
+  "winner": "elastic_net",
+  "cv5_metrics": {
+    "ridge": {
+      "n_words": 785,
+      "mae": 0.08937982814614961,
+      "rmse": 0.11848784642266508,
+      "r2": 0.08552444234016432,
+      "spearman_r": 0.363987532441745
+    },
+    "elastic_net": {
+      "n_words": 785,
+      "mae": 0.08918930503291894,
+      "rmse": 0.11815046275979392,
+      "r2": 0.09072480453544907,
+      "spearman_r": 0.3644760450171595
+    },
+    "rf_reg": {
+      "n_words": 785,
+      "mae": 0.08994859956177027,
+      "rmse": 0.11861200207836244,
+      "r2": 0.08360700017089873,
+      "spearman_r": 0.33499866997021127
+    },
+    "gbdt_reg": {
+      "n_words": 785,
+      "mae": 0.09006208546935739,
+      "rmse": 0.11882544323927756,
+      "r2": 0.08030595189823742,
+      "spearman_r": 0.33683362671748934
+    }
+  },
+  "catalog_100_oof_metrics": {
+    "ridge": {
+      "n_catalog_words": 100,
+      "mae": 0.0753910347747123,
+      "spearman_r": 0.5853365092307962
+    },
+    "elastic_net": {
+      "n_catalog_words": 100,
+      "mae": 0.07570349598054875,
+      "spearman_r": 0.5975886804258965
+    },
+    "rf_reg": {
+      "n_catalog_words": 100,
+      "mae": 0.07448042320524945,
+      "spearman_r": 0.5592026726339117
+    },
+    "gbdt_reg": {
+      "n_catalog_words": 100,
+      "mae": 0.07537473076133094,
+      "spearman_r": 0.5624853751513992
+    }
+  },
+  "feature_importances_gbdt": {
+    "len_chars": 0.6589973279208614,
+    "syllable_est": 0.013773901561829746,
+    "vowel_ratio": 0.0817703986231906,
+    "consonant_cluster_max": 0.07162659377570631,
+    "diacritic_count": 0.08493268259322838,
+    "has_tilde_n": 0.005370377287010907,
+    "has_digraph": 0.029571630085239234,
+    "starts_with_vowel": 0.026255586084730425,
+    "ends_with_ao": 0.02770150206820288
+  }
+}

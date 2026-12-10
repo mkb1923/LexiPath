@@ -1,0 +1,42 @@
+{
+  "what": "Do Apriori co-error rules (mined on TRAIN) predict extra errors for the SAME learner on DEV? Blind TEST not used.",
+  "metric": "Mantel-Haenszel risk ratio stratified by learner (flagged = learner already missed a rule antecedent before this target), 95% CI by learner bootstrap; control = random antecedents with the same consequents.",
+  "raw_learner_level_v2_rules_on_dev": {
+    "raw_risk_ratio": 1.05,
+    "random_rules_raw_risk_ratio": 1.098,
+    "within_learner_mh_rr": 0.858
+  },
+  "variants_tried": {
+    "learner_mc15_winNone": {
+      "n_rules": 534,
+      "flagged": 1754,
+      "mh_rr": 0.868,
+      "mh_ci95": [
+        0.753,
+        0.998
+      ],
+      "random_rules_mh_rr": 0.875
+    },
+    "learner_day_mc10_winNone": {
+      "n_rules": 178,
+      "flagged": 1163,
+      "mh_rr": 0.96,
+      "mh_ci95": [
+        0.807,
+        1.142
+      ],
+      "random_rules_mh_rr": 0.874
+    },
+    "learner_day_mc10_win3.0": {
+      "n_rules": 178,
+      "flagged": 506,
+      "mh_rr": 0.954,
+      "mh_ci95": [
+        0.803,
+        1.115
+      ],
+      "random_rules_mh_rr": 0.78
+    }
+  },
+  "verdict": "No variant shows within-learner predictive value (all CIs include or sit below 1). Rules are kept as a descriptive data-mining result and shown as a population pattern, but get zero weight in word selection (APRIORI_SELECTION_WEIGHT = 0.0 in src/tutor_engine.py)."
+}

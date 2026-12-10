@@ -1,0 +1,38 @@
+{
+  "generated_at_utc": "2026-11-28T13:23:17.004065+00:00",
+  "environment": {
+    "python": "3.13.2",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "dataset": {
+    "name": "slam_es_en_500",
+    "test_opened": false,
+    "train_sha256": "a3850f4b9d023e6f1f24fc7dd2b32fe17fa87a7c6feb71972d1be36ee3ef768b",
+    "dev_sha256": "c9f0af3983f4c526e4f3fdf98d2e77c93ad3540310c3eaf8d2109431d6c600ce",
+    "catalog_sha256": "db67b8b9fd0015d0c367aaf920d42c3d2dcdbe397073d40137aad9608fb2f98f"
+  },
+  "v2_artifacts_sha256": {
+    "supervised_v2.joblib": "3dc0c5ccfea416941f29228bebfcfa6d9d613b82a8dfe2916bfca981e2077ade",
+    "supervised_benchmark_v2.json": "cc60a56dab74fb5a326dfd1c2fde84f8d520aed842b8ba6eda87a6fab72b3cbf",
+    "forgetting_curves_100words.json": "e757cc99f1dfb8e12ed6673cfa28865ba111cc59c8f307f70da8581f097e93d7",
+    "unsupervised_v2.joblib": "199eb8317c627d2bf07ed1dba41444b59630f329b5037c1500f1ef2c6823f600",
+    "unsupervised_benchmark_v2.json": "65abee7fbad96e0f488f42581366db9c92535e511ed8781a811201d02d8ce7d5"
+  },
+  "frozen_v1_artifacts_sha256": {
+    "v1_lr12_joblib": "e70888379ad7de867bb965718309caab4326a2f384f60ee13757129d7c7653d7",
+    "v1_kmeans_joblib": "3170768cbcc80872c9533b681a8abf4c93eea761b22090c10f026d2ac147b83d"
+  },
+  "frozen_v1_unchanged": true,
+  "gates": {
+    "extended_hlr_grad_ok": true,
+    "supervised_ceteris_paribus_monotonicity_ok": true,
+    "extended_hlr_full_causal_monotonicity_ok": true,
+    "supervised_beats_v1_lr12": true,
+    "hist_gbdt_latency_lt_50ms": true,
+    "kmeans_gates_passed": true,
+    "test_opened": false
+  },
+  "total_runtime_seconds": 628.13
+}

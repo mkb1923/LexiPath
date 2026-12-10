@@ -1,0 +1,53 @@
+{
+  "source_doi": "https://doi.org/10.7910/DVN/8SWHNO",
+  "source_track": "es_en",
+  "archive_file": "data_es_en.tar.gz",
+  "archive_md5_verified": true,
+  "archive_md5": "3c0bc0019ef772050482c570e0626447",
+  "seed": 42,
+  "selected_learners": 500,
+  "formats_kept": [
+    "listen",
+    "reverse_translate"
+  ],
+  "official_partitions_preserved": true,
+  "chronology_violations": [],
+  "exercise_overlap_between_partitions": false,
+  "duration_is_log_only_not_a_model_feature": true,
+  "test_performance_withheld_until_final_verification": true,
+  "model_trained": false,
+  "summary": {
+    "train": {
+      "learners": 500,
+      "exercises": 97542,
+      "targets": 273308,
+      "formats": {
+        "reverse_translate": 35757,
+        "listen": 61785
+      },
+      "errors": 50759,
+      "accuracy": 0.814279128309453
+    },
+    "dev": {
+      "learners": 499,
+      "exercises": 13791,
+      "targets": 42711,
+      "formats": {
+        "reverse_translate": 5385,
+        "listen": 8406
+      },
+      "errors": 8459,
+      "accuracy": 0.8019479759312589
+    },
+    "test": {
+      "learners": 498,
+      "exercises": 13806,
+      "targets": 43130,
+      "formats": {
+        "reverse_translate": 5496,
+        "listen": 8310
+      },
+      "labels_verified": true
+    }
+  }
+}
