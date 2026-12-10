@@ -54,3 +54,16 @@ node --check web/static/app.js
 - [docs/hoca_gereksinim_takibi.md](docs/hoca_gereksinim_takibi.md) — Hocanın 30 maddelik isterleri + ara sınav sonrası geri bildirimlerinin güncel V2 karşılık ve kalan işler tablosu
 - `outputs/v2_diagrams/01..06_*.{svg,png}` — 6 adet mimari ve ML diyagramı
 - `src/build_v2_submission.py` — V2 temiz teslim arşivi (`output/submission/LexiPath_v2_Final.zip`) oluşturucu
+
+## Project Authors & Contributors
+
+LexiPath was collaboratively designed and developed
+as a university course project by the following team:
+
+- Mustafa Kemal Bozkurt
+- Mehmet Ertugrul Ünal
+- Eren Katırcıoglu
+- Hasan Yunus Zengin
+
+This repository showcases the collaborative work
+of the project team.
