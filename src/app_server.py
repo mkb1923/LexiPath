@@ -232,8 +232,13 @@ def create_app(db_path=None):
 
     @app.post('/api/learners/<learner_id>/round')
     def new_round(learner_id):
-        state = _change_active_state(learner_id, lambda s: engine.start_session(s, diagnostic=False))
+        no_new = bool((request.get_json(silent=True) or {}).get('no_new_words'))
+        state = _change_active_state(learner_id, lambda s: engine.start_session(s, diagnostic=False, no_new_words=no_new))
         return jsonify(engine.payload(state))
+
+    @app.get('/api/learners/<learner_id>/dictionary')
+    def dictionary(learner_id):
+        return jsonify(engine.dictionary(_get_active_state(learner_id)))
 
     @app.get('/api/learners/<learner_id>/export')
     def export(learner_id):

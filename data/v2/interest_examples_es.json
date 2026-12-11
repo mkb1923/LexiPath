@@ -1,0 +1,2605 @@
+{
+ "what": "Example sentence per catalog word and interest topic (A1, written offline with AI help and checked: exact target spelling, 4-10 words; a few reviewed by hand). Shown when the learner has a clear favourite topic.",
+ "examples": {
+  "gato": {
+   "animals": {
+    "es": "El gato juega con el perro.",
+    "en": "The cat plays with the dog."
+   },
+   "food": {
+    "es": "El gato bebe leche en la cocina.",
+    "en": "The cat drinks milk in the kitchen."
+   },
+   "home": {
+    "es": "Mi gato duerme en el sofá.",
+    "en": "My cat sleeps on the sofa."
+   },
+   "clothing": {
+    "es": "El gato duerme en mi suéter.",
+    "en": "The cat sleeps on my sweater."
+   },
+   "people": {
+    "es": "La niña tiene un gato blanco.",
+    "en": "The girl has a white cat."
+   },
+   "travel_objects": {
+    "es": "El gato está en el coche.",
+    "en": "The cat is in the car."
+   }
+  },
+  "perro": {
+   "animals": {
+    "es": "El perro juega con el gato.",
+    "en": "The dog plays with the cat."
+   },
+   "food": {
+    "es": "El perro come carne en la cocina.",
+    "en": "The dog eats meat in the kitchen."
+   },
+   "home": {
+    "es": "El perro duerme en la cama.",
+    "en": "The dog sleeps on the bed."
+   },
+   "clothing": {
+    "es": "Mi perro lleva un suéter rojo.",
+    "en": "My dog wears a red sweater."
+   },
+   "people": {
+    "es": "El abuelo camina con su perro.",
+    "en": "Grandpa walks with his dog."
+   },
+   "travel_objects": {
+    "es": "Mi perro viaja en el coche.",
+    "en": "My dog travels in the car."
+   }
+  },
+  "oso": {
+   "animals": {
+    "es": "El oso come pescado en el río.",
+    "en": "The bear eats fish in the river."
+   },
+   "food": {
+    "es": "El oso come una manzana roja.",
+    "en": "The bear eats a red apple."
+   },
+   "home": {
+    "es": "Hay un oso de peluche en la cama.",
+    "en": "There is a teddy bear on the bed."
+   },
+   "clothing": {
+    "es": "El oso de peluche lleva un sombrero.",
+    "en": "The teddy bear wears a hat."
+   },
+   "people": {
+    "es": "El niño tiene un oso de peluche.",
+    "en": "The boy has a teddy bear."
+   },
+   "travel_objects": {
+    "es": "Vemos un oso en el museo.",
+    "en": "We see a bear in the museum."
+   }
+  },
+  "mono": {
+   "animals": {
+    "es": "El mono juega con el elefante.",
+    "en": "The monkey plays with the elephant."
+   },
+   "food": {
+    "es": "El mono come una fresa.",
+    "en": "The monkey eats a strawberry."
+   },
+   "home": {
+    "es": "El mono está en la ventana.",
+    "en": "The monkey is at the window."
+   },
+   "clothing": {
+    "es": "El mono lleva un sombrero rojo.",
+    "en": "The monkey wears a red hat."
+   },
+   "people": {
+    "es": "La niña ve un mono en el zoológico.",
+    "en": "The girl sees a monkey at the zoo."
+   },
+   "travel_objects": {
+    "es": "Vemos un mono desde el coche.",
+    "en": "We see a monkey from the car."
+   }
+  },
+  "raton": {
+   "animals": {
+    "es": "El gato mira al ratón.",
+    "en": "The cat looks at the mouse."
+   },
+   "food": {
+    "es": "El ratón come queso.",
+    "en": "The mouse eats cheese."
+   },
+   "home": {
+    "es": "Hay un ratón en la cocina.",
+    "en": "There is a mouse in the kitchen."
+   },
+   "clothing": {
+    "es": "El ratón duerme en mi zapato.",
+    "en": "The mouse sleeps in my shoe."
+   },
+   "people": {
+    "es": "Mi hermana tiene un ratón blanco.",
+    "en": "My sister has a white mouse."
+   },
+   "travel_objects": {
+    "es": "Hay un ratón en la estación.",
+    "en": "There is a mouse at the station."
+   }
+  },
+  "caballo": {
+   "animals": {
+    "es": "El caballo vive con el toro en el campo.",
+    "en": "The horse lives with the bull in the countryside."
+   },
+   "food": {
+    "es": "El caballo come una manzana.",
+    "en": "The horse eats an apple."
+   },
+   "home": {
+    "es": "El caballo está cerca de la casa.",
+    "en": "The horse is near the house."
+   },
+   "clothing": {
+    "es": "El hombre del sombrero tiene un caballo.",
+    "en": "The man with the hat has a horse."
+   },
+   "people": {
+    "es": "Mi abuelo tiene un caballo blanco.",
+    "en": "My grandfather has a white horse."
+   },
+   "travel_objects": {
+    "es": "Hay un caballo cerca del hotel.",
+    "en": "There is a horse near the hotel."
+   }
+  },
+  "pollo": {
+   "animals": {
+    "es": "El pollo vive con el pato.",
+    "en": "The chicken lives with the duck."
+   },
+   "food": {
+    "es": "Cocino el pollo con tomate.",
+    "en": "I cook the chicken with tomato."
+   },
+   "home": {
+    "es": "El pollo está en el horno.",
+    "en": "The chicken is in the oven."
+   },
+   "clothing": {
+    "es": "Mi camisa tiene un pollo amarillo.",
+    "en": "My shirt has a yellow chicken on it."
+   },
+   "people": {
+    "es": "El cocinero prepara el pollo.",
+    "en": "The cook prepares the chicken."
+   },
+   "travel_objects": {
+    "es": "Comemos pollo en el hotel.",
+    "en": "We eat chicken at the hotel."
+   }
+  },
+  "pescado": {
+   "animals": {
+    "es": "El pingüino come pescado.",
+    "en": "The penguin eats fish."
+   },
+   "food": {
+    "es": "El pescado con limón es rico.",
+    "en": "Fish with lemon is tasty."
+   },
+   "home": {
+    "es": "El pescado está en el plato.",
+    "en": "The fish is on the plate."
+   },
+   "clothing": {
+    "es": "Mi camisa huele a pescado.",
+    "en": "My shirt smells like fish."
+   },
+   "people": {
+    "es": "El cocinero compra pescado fresco.",
+    "en": "The cook buys fresh fish."
+   },
+   "travel_objects": {
+    "es": "Comemos pescado cerca del hotel.",
+    "en": "We eat fish near the hotel."
+   }
+  },
+  "pato": {
+   "animals": {
+    "es": "El pato nada con la tortuga.",
+    "en": "The duck swims with the turtle."
+   },
+   "food": {
+    "es": "El pato come pan en el lago.",
+    "en": "The duck eats bread at the lake."
+   },
+   "home": {
+    "es": "Hay un pato de juguete en el baño.",
+    "en": "There is a toy duck in the bathroom."
+   },
+   "clothing": {
+    "es": "El pato lleva un sombrero pequeño.",
+    "en": "The duck wears a small hat."
+   },
+   "people": {
+    "es": "La abuela da pan al pato.",
+    "en": "Grandma gives bread to the duck."
+   },
+   "travel_objects": {
+    "es": "Vemos un pato cerca de la piscina.",
+    "en": "We see a duck near the pool."
+   }
+  },
+  "toro": {
+   "animals": {
+    "es": "El toro es más grande que el perro.",
+    "en": "The bull is bigger than the dog."
+   },
+   "food": {
+    "es": "El toro bebe agua en el campo.",
+    "en": "The bull drinks water in the field."
+   },
+   "home": {
+    "es": "Hay un toro cerca de la casa.",
+    "en": "There is a bull near the house."
+   },
+   "clothing": {
+    "es": "El toro mira mi camisa roja.",
+    "en": "The bull looks at my red shirt."
+   },
+   "people": {
+    "es": "Mi tío tiene un toro grande.",
+    "en": "My uncle has a big bull."
+   },
+   "travel_objects": {
+    "es": "Vemos un toro desde el tren.",
+    "en": "We see a bull from the train."
+   }
+  },
+  "leon": {
+   "animals": {
+    "es": "El león duerme cerca del elefante.",
+    "en": "The lion sleeps near the elephant."
+   },
+   "food": {
+    "es": "El león come carne.",
+    "en": "The lion eats meat."
+   },
+   "home": {
+    "es": "Hay un león de juguete en la mesa.",
+    "en": "There is a toy lion on the table."
+   },
+   "clothing": {
+    "es": "Mi camisa tiene un león grande.",
+    "en": "My shirt has a big lion on it."
+   },
+   "people": {
+    "es": "El niño ve un león en el zoológico.",
+    "en": "The boy sees a lion at the zoo."
+   },
+   "travel_objects": {
+    "es": "Hay un león en mi libro.",
+    "en": "There is a lion in my book."
+   }
+  },
+  "pinguino": {
+   "animals": {
+    "es": "El pingüino es blanco y negro.",
+    "en": "The penguin is black and white."
+   },
+   "food": {
+    "es": "El pingüino come pescado en el agua.",
+    "en": "The penguin eats fish in the water."
+   },
+   "home": {
+    "es": "Tengo un pingüino de juguete en la cama.",
+    "en": "I have a toy penguin on the bed."
+   },
+   "clothing": {
+    "es": "El pingüino lleva un traje negro.",
+    "en": "The penguin wears a black suit."
+   },
+   "people": {
+    "es": "Mi hermana tiene un pingüino de peluche.",
+    "en": "My sister has a stuffed penguin."
+   },
+   "travel_objects": {
+    "es": "Hay un pingüino en la piscina del hotel.",
+    "en": "There is a penguin in the hotel pool."
+   }
+  },
+  "tortuga": {
+   "animals": {
+    "es": "La tortuga camina con el conejo.",
+    "en": "The turtle walks with the rabbit."
+   },
+   "food": {
+    "es": "La tortuga come un tomate.",
+    "en": "The turtle eats a tomato."
+   },
+   "home": {
+    "es": "La tortuga duerme debajo de la mesa.",
+    "en": "The turtle sleeps under the table."
+   },
+   "clothing": {
+    "es": "La niña lleva una falda con una tortuga.",
+    "en": "The girl wears a skirt with a turtle on it."
+   },
+   "people": {
+    "es": "Mi abuelo tiene una tortuga vieja.",
+    "en": "My grandfather has an old turtle."
+   },
+   "travel_objects": {
+    "es": "Llevo mi tortuga en el coche.",
+    "en": "I take my turtle in the car."
+   }
+  },
+  "cerdo": {
+   "animals": {
+    "es": "El cerdo vive con el caballo.",
+    "en": "The pig lives with the horse."
+   },
+   "food": {
+    "es": "El cerdo come una papa.",
+    "en": "The pig eats a potato."
+   },
+   "home": {
+    "es": "El cerdo duerme cerca de la casa.",
+    "en": "The pig sleeps near the house."
+   },
+   "clothing": {
+    "es": "El cerdo tiene botas amarillas.",
+    "en": "The pig has yellow boots."
+   },
+   "people": {
+    "es": "El niño da agua al cerdo.",
+    "en": "The boy gives water to the pig."
+   },
+   "travel_objects": {
+    "es": "Hay un cerdo en la estación.",
+    "en": "There is a pig at the station."
+   }
+  },
+  "conejo": {
+   "animals": {
+    "es": "El conejo juega con el gato.",
+    "en": "The rabbit plays with the cat."
+   },
+   "food": {
+    "es": "El conejo come una manzana pequeña.",
+    "en": "The rabbit eats a small apple."
+   },
+   "home": {
+    "es": "El conejo duerme en el sofá.",
+    "en": "The rabbit sleeps on the sofa."
+   },
+   "clothing": {
+    "es": "Hay un conejo en mi sombrero.",
+    "en": "There is a rabbit in my hat."
+   },
+   "people": {
+    "es": "Mi hermano tiene un conejo gris.",
+    "en": "My brother has a grey rabbit."
+   },
+   "travel_objects": {
+    "es": "El conejo viaja en avión con mi tía.",
+    "en": "The rabbit travels by plane with my aunt."
+   }
+  },
+  "pajaro": {
+   "animals": {
+    "es": "El pájaro mira al gato.",
+    "en": "The bird looks at the cat."
+   },
+   "food": {
+    "es": "El pájaro come pan en el parque.",
+    "en": "The bird eats bread in the park."
+   },
+   "home": {
+    "es": "Hay un pájaro en la ventana.",
+    "en": "There is a bird at the window."
+   },
+   "clothing": {
+    "es": "Mi vestido tiene un pájaro azul.",
+    "en": "My dress has a blue bird on it."
+   },
+   "people": {
+    "es": "La abuela escucha al pájaro.",
+    "en": "Grandma listens to the bird."
+   },
+   "travel_objects": {
+    "es": "El pájaro vuela cerca del avión.",
+    "en": "The bird flies near the plane."
+   }
+  },
+  "elefante": {
+   "animals": {
+    "es": "El elefante es más grande que el caballo.",
+    "en": "The elephant is bigger than the horse."
+   },
+   "food": {
+    "es": "El elefante bebe mucha agua.",
+    "en": "The elephant drinks a lot of water."
+   },
+   "home": {
+    "es": "El elefante no entra por la puerta.",
+    "en": "The elephant does not fit through the door."
+   },
+   "clothing": {
+    "es": "Mi corbata tiene un elefante gris.",
+    "en": "My tie has a grey elephant on it."
+   },
+   "people": {
+    "es": "El niño mira al elefante.",
+    "en": "The boy looks at the elephant."
+   },
+   "travel_objects": {
+    "es": "Vemos un elefante en el museo.",
+    "en": "We see an elephant in the museum."
+   }
+  },
+  "arana": {
+   "animals": {
+    "es": "La araña está cerca del ratón.",
+    "en": "The spider is near the mouse."
+   },
+   "food": {
+    "es": "Hay una araña en la manzana.",
+    "en": "There is a spider on the apple."
+   },
+   "home": {
+    "es": "Hay una araña en la lámpara.",
+    "en": "There is a spider on the lamp."
+   },
+   "clothing": {
+    "es": "Hay una araña en mi zapato.",
+    "en": "There is a spider in my shoe."
+   },
+   "people": {
+    "es": "Mi tía no tiene miedo de la araña.",
+    "en": "My aunt is not afraid of the spider."
+   },
+   "travel_objects": {
+    "es": "Hay una araña en la botella.",
+    "en": "There is a spider in the bottle."
+   }
+  },
+  "agua": {
+   "animals": {
+    "es": "El pato nada en el agua.",
+    "en": "The duck swims in the water."
+   },
+   "food": {
+    "es": "Bebo agua con limón.",
+    "en": "I drink water with lemon."
+   },
+   "home": {
+    "es": "El agua del baño está caliente.",
+    "en": "The bathroom water is hot."
+   },
+   "clothing": {
+    "es": "Hay agua en mis botas.",
+    "en": "There is water in my boots."
+   },
+   "people": {
+    "es": "El doctor bebe agua fría.",
+    "en": "The doctor drinks cold water."
+   },
+   "travel_objects": {
+    "es": "Compro una botella de agua en la estación.",
+    "en": "I buy a bottle of water at the station."
+   }
+  },
+  "pan": {
+   "animals": {
+    "es": "Mi perro come pan.",
+    "en": "My dog eats bread."
+   },
+   "food": {
+    "es": "Como pan con queso y tomate.",
+    "en": "I eat bread with cheese and tomato."
+   },
+   "home": {
+    "es": "El pan está en la mesa.",
+    "en": "The bread is on the table."
+   },
+   "clothing": {
+    "es": "Tengo pan en el bolsillo del abrigo.",
+    "en": "I have bread in my coat pocket."
+   },
+   "people": {
+    "es": "El cocinero hace pan.",
+    "en": "The cook makes bread."
+   },
+   "travel_objects": {
+    "es": "Compro pan en la estación.",
+    "en": "I buy bread at the station."
+   }
+  },
+  "pasta": {
+   "animals": {
+    "es": "El gato mira la pasta.",
+    "en": "The cat looks at the pasta."
+   },
+   "food": {
+    "es": "La pasta con tomate es rica.",
+    "en": "Pasta with tomato is tasty."
+   },
+   "home": {
+    "es": "La pasta está en el plato.",
+    "en": "The pasta is on the plate."
+   },
+   "clothing": {
+    "es": "Hay pasta en mi corbata.",
+    "en": "There is pasta on my tie."
+   },
+   "people": {
+    "es": "Mi abuela cocina pasta.",
+    "en": "My grandmother cooks pasta."
+   },
+   "travel_objects": {
+    "es": "Comemos pasta en el hotel.",
+    "en": "We eat pasta at the hotel."
+   }
+  },
+  "leche": {
+   "animals": {
+    "es": "El gato bebe leche.",
+    "en": "The cat drinks milk."
+   },
+   "food": {
+    "es": "Me gusta la leche con fresa.",
+    "en": "I like milk with strawberry."
+   },
+   "home": {
+    "es": "La leche está en la cocina.",
+    "en": "The milk is in the kitchen."
+   },
+   "clothing": {
+    "es": "Hay leche en mi camisa.",
+    "en": "There is milk on my shirt."
+   },
+   "people": {
+    "es": "El abuelo bebe leche caliente.",
+    "en": "Grandpa drinks hot milk."
+   },
+   "travel_objects": {
+    "es": "Hay una botella de leche en el coche.",
+    "en": "There is a bottle of milk in the car."
+   }
+  },
+  "queso": {
+   "animals": {
+    "es": "El perro quiere el queso.",
+    "en": "The dog wants the cheese."
+   },
+   "food": {
+    "es": "Me gusta el queso con manzana.",
+    "en": "I like cheese with apple."
+   },
+   "home": {
+    "es": "El queso está en el plato.",
+    "en": "The cheese is on the plate."
+   },
+   "clothing": {
+    "es": "Hay queso en mi suéter.",
+    "en": "There is cheese on my sweater."
+   },
+   "people": {
+    "es": "El cocinero corta el queso.",
+    "en": "The cook cuts the cheese."
+   },
+   "travel_objects": {
+    "es": "Llevo queso en el avión.",
+    "en": "I carry cheese on the plane."
+   }
+  },
+  "manzana": {
+   "animals": {
+    "es": "El mono come una manzana roja.",
+    "en": "The monkey eats a red apple."
+   },
+   "food": {
+    "es": "La manzana y la fresa son dulces.",
+    "en": "The apple and the strawberry are sweet."
+   },
+   "home": {
+    "es": "La manzana está en la mesa.",
+    "en": "The apple is on the table."
+   },
+   "clothing": {
+    "es": "Tengo una manzana en la cartera.",
+    "en": "I have an apple in my bag."
+   },
+   "people": {
+    "es": "El maestro tiene una manzana.",
+    "en": "The teacher has an apple."
+   },
+   "travel_objects": {
+    "es": "Como una manzana en el avión.",
+    "en": "I eat an apple on the plane."
+   }
+  },
+  "carne": {
+   "animals": {
+    "es": "El león come carne.",
+    "en": "The lion eats meat."
+   },
+   "food": {
+    "es": "La carne con papa es rica.",
+    "en": "Meat with potato is tasty."
+   },
+   "home": {
+    "es": "La carne está en el horno.",
+    "en": "The meat is in the oven."
+   },
+   "clothing": {
+    "es": "Hay carne en mi vestido nuevo.",
+    "en": "There is meat on my new dress."
+   },
+   "people": {
+    "es": "Mi tío cocina la carne.",
+    "en": "My uncle cooks the meat."
+   },
+   "travel_objects": {
+    "es": "Compro carne con mi dinero.",
+    "en": "I buy meat with my money."
+   }
+  },
+  "sopa": {
+   "animals": {
+    "es": "El perro quiere la sopa.",
+    "en": "The dog wants the soup."
+   },
+   "food": {
+    "es": "La sopa de tomate es rica.",
+    "en": "Tomato soup is tasty."
+   },
+   "home": {
+    "es": "Como la sopa con una cuchara.",
+    "en": "I eat the soup with a spoon."
+   },
+   "clothing": {
+    "es": "Hay sopa en mi falda.",
+    "en": "There is soup on my skirt."
+   },
+   "people": {
+    "es": "Mi abuela hace una sopa rica.",
+    "en": "My grandmother makes a tasty soup."
+   },
+   "travel_objects": {
+    "es": "Comemos sopa en el hotel.",
+    "en": "We eat soup at the hotel."
+   }
+  },
+  "arroz": {
+   "animals": {
+    "es": "El pato come arroz.",
+    "en": "The duck eats rice."
+   },
+   "food": {
+    "es": "Como arroz con huevo.",
+    "en": "I eat rice with egg."
+   },
+   "home": {
+    "es": "El arroz está en la cocina.",
+    "en": "The rice is in the kitchen."
+   },
+   "clothing": {
+    "es": "Hay arroz en mis pantalones.",
+    "en": "There is rice on my trousers."
+   },
+   "people": {
+    "es": "El cocinero prepara el arroz.",
+    "en": "The cook prepares the rice."
+   },
+   "travel_objects": {
+    "es": "Comemos arroz en el avión.",
+    "en": "We eat rice on the plane."
+   }
+  },
+  "papa": {
+   "animals": {
+    "es": "El conejo come una papa.",
+    "en": "The rabbit eats a potato."
+   },
+   "food": {
+    "es": "Como la papa con queso.",
+    "en": "I eat the potato with cheese."
+   },
+   "home": {
+    "es": "La papa está en el horno.",
+    "en": "The potato is in the oven."
+   },
+   "clothing": {
+    "es": "Hay una papa en mi sombrero.",
+    "en": "There is a potato in my hat."
+   },
+   "people": {
+    "es": "Mi hermano come una papa grande.",
+    "en": "My brother eats a big potato."
+   },
+   "travel_objects": {
+    "es": "Como una papa en la estación.",
+    "en": "I eat a potato at the station."
+   }
+  },
+  "limon": {
+   "animals": {
+    "es": "El perro no come el limón.",
+    "en": "The dog does not eat the lemon."
+   },
+   "food": {
+    "es": "Bebo té con limón.",
+    "en": "I drink tea with lemon."
+   },
+   "home": {
+    "es": "El limón está en la mesa.",
+    "en": "The lemon is on the table."
+   },
+   "clothing": {
+    "es": "Mi vestido tiene un limón amarillo.",
+    "en": "My dress has a yellow lemon on it."
+   },
+   "people": {
+    "es": "La niña come un limón.",
+    "en": "The girl eats a lemon."
+   },
+   "travel_objects": {
+    "es": "Hay un limón en mi vaso.",
+    "en": "There is a lemon in my glass."
+   }
+  },
+  "tomate": {
+   "animals": {
+    "es": "La tortuga come un tomate rojo.",
+    "en": "The turtle eats a red tomato."
+   },
+   "food": {
+    "es": "Como el tomate con queso.",
+    "en": "I eat the tomato with cheese."
+   },
+   "home": {
+    "es": "El tomate está en el plato.",
+    "en": "The tomato is on the plate."
+   },
+   "clothing": {
+    "es": "Mi camisa es roja como un tomate.",
+    "en": "My shirt is red like a tomato."
+   },
+   "people": {
+    "es": "El cocinero corta el tomate.",
+    "en": "The cook cuts the tomato."
+   },
+   "travel_objects": {
+    "es": "Compro un tomate con mi dinero.",
+    "en": "I buy a tomato with my money."
+   }
+  },
+  "huevo": {
+   "animals": {
+    "es": "El pollo está cerca del huevo.",
+    "en": "The chicken is near the egg."
+   },
+   "food": {
+    "es": "Como un huevo con pan.",
+    "en": "I eat an egg with bread."
+   },
+   "home": {
+    "es": "Cocino el huevo en la cocina.",
+    "en": "I cook the egg in the kitchen."
+   },
+   "clothing": {
+    "es": "Hay huevo en mi camisa.",
+    "en": "There is egg on my shirt."
+   },
+   "people": {
+    "es": "Mi hermana come un huevo.",
+    "en": "My sister eats an egg."
+   },
+   "travel_objects": {
+    "es": "Como un huevo en el hotel.",
+    "en": "I eat an egg at the hotel."
+   }
+  },
+  "cebolla": {
+   "animals": {
+    "es": "El conejo no come la cebolla.",
+    "en": "The rabbit does not eat the onion."
+   },
+   "food": {
+    "es": "La sopa tiene cebolla.",
+    "en": "The soup has onion in it."
+   },
+   "home": {
+    "es": "Corto la cebolla con un cuchillo.",
+    "en": "I cut the onion with a knife."
+   },
+   "clothing": {
+    "es": "Mi ropa huele a cebolla.",
+    "en": "My clothes smell of onion."
+   },
+   "people": {
+    "es": "El cocinero corta la cebolla.",
+    "en": "The cook cuts the onion."
+   },
+   "travel_objects": {
+    "es": "Hay una cebolla en el coche.",
+    "en": "There is an onion in the car."
+   }
+  },
+  "fresa": {
+   "animals": {
+    "es": "El pájaro come una fresa.",
+    "en": "The bird eats a strawberry."
+   },
+   "food": {
+    "es": "La fresa y la manzana son frutas.",
+    "en": "The strawberry and the apple are fruits."
+   },
+   "home": {
+    "es": "La fresa está en el plato.",
+    "en": "The strawberry is on the plate."
+   },
+   "clothing": {
+    "es": "Mi falda tiene una fresa roja.",
+    "en": "My skirt has a red strawberry on it."
+   },
+   "people": {
+    "es": "La niña come una fresa.",
+    "en": "The girl eats a strawberry."
+   },
+   "travel_objects": {
+    "es": "Como una fresa en el avión.",
+    "en": "I eat a strawberry on the plane."
+   }
+  },
+  "jugo": {
+   "animals": {
+    "es": "El mono bebe jugo.",
+    "en": "The monkey drinks juice."
+   },
+   "food": {
+    "es": "Bebo jugo de manzana.",
+    "en": "I drink apple juice."
+   },
+   "home": {
+    "es": "El jugo está en la mesa.",
+    "en": "The juice is on the table."
+   },
+   "clothing": {
+    "es": "Hay jugo en mi vestido.",
+    "en": "There is juice on my dress."
+   },
+   "people": {
+    "es": "El niño bebe jugo de fresa.",
+    "en": "The boy drinks strawberry juice."
+   },
+   "travel_objects": {
+    "es": "Compro un jugo en la estación.",
+    "en": "I buy a juice at the station."
+   }
+  },
+  "te": {
+   "animals": {
+    "es": "El gato duerme cerca del té.",
+    "en": "The cat sleeps near the tea."
+   },
+   "food": {
+    "es": "Bebo té con leche.",
+    "en": "I drink tea with milk."
+   },
+   "home": {
+    "es": "Pongo el té en la mesa.",
+    "en": "I put the tea on the table."
+   },
+   "clothing": {
+    "es": "Hay té en mi camisa.",
+    "en": "There is tea on my shirt."
+   },
+   "people": {
+    "es": "Mi abuela bebe té.",
+    "en": "My grandmother drinks tea."
+   },
+   "travel_objects": {
+    "es": "Bebo té en el hotel.",
+    "en": "I drink tea at the hotel."
+   }
+  },
+  "cafe": {
+   "animals": {
+    "es": "El gato mira mi café.",
+    "en": "The cat looks at my coffee."
+   },
+   "food": {
+    "es": "Bebo café sin leche.",
+    "en": "I drink coffee without milk."
+   },
+   "home": {
+    "es": "El café está en la cocina.",
+    "en": "The coffee is in the kitchen."
+   },
+   "clothing": {
+    "es": "Hay café en mi corbata.",
+    "en": "There is coffee on my tie."
+   },
+   "people": {
+    "es": "El doctor bebe café.",
+    "en": "The doctor drinks coffee."
+   },
+   "travel_objects": {
+    "es": "Bebo café en la estación.",
+    "en": "I drink coffee at the station."
+   }
+  },
+  "casa": {
+   "animals": {
+    "es": "El perro duerme en la casa.",
+    "en": "The dog sleeps in the house."
+   },
+   "food": {
+    "es": "Cocino arroz en mi casa.",
+    "en": "I cook rice at my house."
+   },
+   "home": {
+    "es": "La casa tiene una cocina grande.",
+    "en": "The house has a big kitchen."
+   },
+   "clothing": {
+    "es": "Mi ropa está en la casa.",
+    "en": "My clothes are in the house."
+   },
+   "people": {
+    "es": "Mi abuela vive en una casa grande.",
+    "en": "My grandmother lives in a big house."
+   },
+   "travel_objects": {
+    "es": "La casa está cerca de la estación.",
+    "en": "The house is near the station."
+   }
+  },
+  "puerta": {
+   "animals": {
+    "es": "El perro está en la puerta.",
+    "en": "The dog is at the door."
+   },
+   "food": {
+    "es": "La leche está en la puerta del refrigerador.",
+    "en": "The milk is in the fridge door."
+   },
+   "home": {
+    "es": "La puerta del baño es blanca.",
+    "en": "The bathroom door is white."
+   },
+   "clothing": {
+    "es": "Mi abrigo está en la puerta.",
+    "en": "My coat is on the door."
+   },
+   "people": {
+    "es": "Mi tío abre la puerta.",
+    "en": "My uncle opens the door."
+   },
+   "travel_objects": {
+    "es": "La puerta del hotel es grande.",
+    "en": "The hotel door is big."
+   }
+  },
+  "ventana": {
+   "animals": {
+    "es": "El gato mira por la ventana.",
+    "en": "The cat looks out of the window."
+   },
+   "food": {
+    "es": "El pan está cerca de la ventana.",
+    "en": "The bread is near the window."
+   },
+   "home": {
+    "es": "La ventana de la cocina es pequeña.",
+    "en": "The kitchen window is small."
+   },
+   "clothing": {
+    "es": "Veo un vestido en la ventana de la tienda.",
+    "en": "I see a dress in the shop window."
+   },
+   "people": {
+    "es": "La niña abre la ventana.",
+    "en": "The girl opens the window."
+   },
+   "travel_objects": {
+    "es": "Miro por la ventana del avión.",
+    "en": "I look out of the plane window."
+   }
+  },
+  "cama": {
+   "animals": {
+    "es": "El gato está en mi cama.",
+    "en": "The cat is on my bed."
+   },
+   "food": {
+    "es": "No como pan en la cama.",
+    "en": "I do not eat bread in bed."
+   },
+   "home": {
+    "es": "La cama está cerca de la ventana.",
+    "en": "The bed is near the window."
+   },
+   "clothing": {
+    "es": "Mi ropa está en la cama.",
+    "en": "My clothes are on the bed."
+   },
+   "people": {
+    "es": "El abuelo lee en la cama.",
+    "en": "Grandpa reads in bed."
+   },
+   "travel_objects": {
+    "es": "La cama del hotel es grande.",
+    "en": "The hotel bed is big."
+   }
+  },
+  "mesa": {
+   "animals": {
+    "es": "El gato está en la mesa.",
+    "en": "The cat is on the table."
+   },
+   "food": {
+    "es": "La sopa está en la mesa.",
+    "en": "The soup is on the table."
+   },
+   "home": {
+    "es": "La mesa de la cocina es grande.",
+    "en": "The kitchen table is big."
+   },
+   "clothing": {
+    "es": "El sombrero está en la mesa.",
+    "en": "The hat is on the table."
+   },
+   "people": {
+    "es": "Mi abuelo come en la mesa.",
+    "en": "My grandfather eats at the table."
+   },
+   "travel_objects": {
+    "es": "Mis llaves están en la mesa.",
+    "en": "My keys are on the table."
+   }
+  },
+  "silla": {
+   "animals": {
+    "es": "El gato duerme en la silla.",
+    "en": "The cat sleeps on the chair."
+   },
+   "food": {
+    "es": "Hay una manzana en la silla.",
+    "en": "There is an apple on the chair."
+   },
+   "home": {
+    "es": "La silla está cerca de la mesa.",
+    "en": "The chair is near the table."
+   },
+   "clothing": {
+    "es": "Mi abrigo está en la silla.",
+    "en": "My coat is on the chair."
+   },
+   "people": {
+    "es": "El maestro está en su silla.",
+    "en": "The teacher is in his chair."
+   },
+   "travel_objects": {
+    "es": "Hay una silla en la estación.",
+    "en": "There is a chair at the station."
+   }
+  },
+  "sofa": {
+   "animals": {
+    "es": "El perro duerme en el sofá.",
+    "en": "The dog sleeps on the sofa."
+   },
+   "food": {
+    "es": "Bebo café en el sofá.",
+    "en": "I drink coffee on the sofa."
+   },
+   "home": {
+    "es": "El sofá está cerca de la lámpara.",
+    "en": "The sofa is near the lamp."
+   },
+   "clothing": {
+    "es": "Mi suéter está en el sofá.",
+    "en": "My sweater is on the sofa."
+   },
+   "people": {
+    "es": "Mi abuelo lee en el sofá.",
+    "en": "My grandfather reads on the sofa."
+   },
+   "travel_objects": {
+    "es": "Veo la televisión en el sofá.",
+    "en": "I watch television on the sofa."
+   }
+  },
+  "lampara": {
+   "animals": {
+    "es": "El gato está cerca de la lámpara.",
+    "en": "The cat is near the lamp."
+   },
+   "food": {
+    "es": "Hay pan debajo de la lámpara.",
+    "en": "There is bread under the lamp."
+   },
+   "home": {
+    "es": "La lámpara está en el escritorio.",
+    "en": "The lamp is on the desk."
+   },
+   "clothing": {
+    "es": "Mi sombrero está en la lámpara.",
+    "en": "My hat is on the lamp."
+   },
+   "people": {
+    "es": "Mi hermano usa la lámpara para leer.",
+    "en": "My brother uses the lamp to read."
+   },
+   "travel_objects": {
+    "es": "La lámpara del hotel es bonita.",
+    "en": "The hotel lamp is pretty."
+   }
+  },
+  "cocina": {
+   "animals": {
+    "es": "El gato come en la cocina.",
+    "en": "The cat eats in the kitchen."
+   },
+   "food": {
+    "es": "Hay pan y queso en la cocina.",
+    "en": "There is bread and cheese in the kitchen."
+   },
+   "home": {
+    "es": "La cocina tiene un horno nuevo.",
+    "en": "The kitchen has a new oven."
+   },
+   "clothing": {
+    "es": "Mis botas están en la cocina.",
+    "en": "My boots are in the kitchen."
+   },
+   "people": {
+    "es": "El cocinero trabaja en la cocina.",
+    "en": "The cook works in the kitchen."
+   },
+   "travel_objects": {
+    "es": "El hotel tiene una cocina grande.",
+    "en": "The hotel has a big kitchen."
+   }
+  },
+  "bano": {
+   "animals": {
+    "es": "El perro está en el baño.",
+    "en": "The dog is in the bathroom."
+   },
+   "food": {
+    "es": "Hay agua caliente en el baño.",
+    "en": "There is hot water in the bathroom."
+   },
+   "home": {
+    "es": "El baño tiene un espejo grande.",
+    "en": "The bathroom has a big mirror."
+   },
+   "clothing": {
+    "es": "Mi ropa está en el baño.",
+    "en": "My clothes are in the bathroom."
+   },
+   "people": {
+    "es": "Mi hermana está en el baño.",
+    "en": "My sister is in the bathroom."
+   },
+   "travel_objects": {
+    "es": "El baño del hotel es pequeño.",
+    "en": "The hotel bathroom is small."
+   }
+  },
+  "horno": {
+   "animals": {
+    "es": "El gato duerme cerca del horno.",
+    "en": "The cat sleeps near the oven."
+   },
+   "food": {
+    "es": "La pasta está en el horno.",
+    "en": "The pasta is in the oven."
+   },
+   "home": {
+    "es": "El horno está en la cocina.",
+    "en": "The oven is in the kitchen."
+   },
+   "clothing": {
+    "es": "Mi suéter está lejos del horno.",
+    "en": "My sweater is far from the oven."
+   },
+   "people": {
+    "es": "El cocinero usa el horno.",
+    "en": "The cook uses the oven."
+   },
+   "travel_objects": {
+    "es": "El hotel tiene un horno grande.",
+    "en": "The hotel has a big oven."
+   }
+  },
+  "escritorio": {
+   "animals": {
+    "es": "El gato duerme en el escritorio.",
+    "en": "The cat sleeps on the desk."
+   },
+   "food": {
+    "es": "Mi café está en el escritorio.",
+    "en": "My coffee is on the desk."
+   },
+   "home": {
+    "es": "El escritorio está cerca de la ventana.",
+    "en": "The desk is near the window."
+   },
+   "clothing": {
+    "es": "Mi reloj está en el escritorio.",
+    "en": "My watch is on the desk."
+   },
+   "people": {
+    "es": "El maestro tiene un escritorio grande.",
+    "en": "The teacher has a big desk."
+   },
+   "travel_objects": {
+    "es": "El teléfono está en el escritorio.",
+    "en": "The phone is on the desk."
+   }
+  },
+  "espejo": {
+   "animals": {
+    "es": "El perro mira el espejo.",
+    "en": "The dog looks at the mirror."
+   },
+   "food": {
+    "es": "Como una manzana frente al espejo.",
+    "en": "I eat an apple in front of the mirror."
+   },
+   "home": {
+    "es": "El espejo está en el baño.",
+    "en": "The mirror is in the bathroom."
+   },
+   "clothing": {
+    "es": "Veo mi vestido nuevo en el espejo.",
+    "en": "I see my new dress in the mirror."
+   },
+   "people": {
+    "es": "La reina tiene un espejo mágico.",
+    "en": "The queen has a magic mirror."
+   },
+   "travel_objects": {
+    "es": "El hotel tiene un espejo grande.",
+    "en": "The hotel has a big mirror."
+   }
+  },
+  "plato": {
+   "animals": {
+    "es": "El perro come en su plato.",
+    "en": "The dog eats from its plate."
+   },
+   "food": {
+    "es": "Hay arroz en el plato.",
+    "en": "There is rice on the plate."
+   },
+   "home": {
+    "es": "El plato está en la mesa.",
+    "en": "The plate is on the table."
+   },
+   "clothing": {
+    "es": "El plato y mi camisa son azules.",
+    "en": "The plate and my shirt are blue."
+   },
+   "people": {
+    "es": "El cocinero lava el plato.",
+    "en": "The cook washes the plate."
+   },
+   "travel_objects": {
+    "es": "Compro un plato en el museo.",
+    "en": "I buy a plate at the museum."
+   }
+  },
+  "cuchara": {
+   "animals": {
+    "es": "El gato juega con la cuchara.",
+    "en": "The cat plays with the spoon."
+   },
+   "food": {
+    "es": "Como el arroz con la cuchara.",
+    "en": "I eat the rice with the spoon."
+   },
+   "home": {
+    "es": "La cuchara está en la mesa.",
+    "en": "The spoon is on the table."
+   },
+   "clothing": {
+    "es": "La cuchara cae sobre mi vestido.",
+    "en": "The spoon falls on my dress."
+   },
+   "people": {
+    "es": "La abuela usa una cuchara de madera.",
+    "en": "Grandma uses a wooden spoon."
+   },
+   "travel_objects": {
+    "es": "En el hotel, uso una cuchara para el café.",
+    "en": "At the hotel, I use a spoon for the coffee."
+   }
+  },
+  "cuchillo": {
+   "animals": {
+    "es": "Corto el pollo con el cuchillo.",
+    "en": "I cut the chicken with the knife."
+   },
+   "food": {
+    "es": "Corto el pan con un cuchillo.",
+    "en": "I cut the bread with a knife."
+   },
+   "home": {
+    "es": "El cuchillo está junto al plato.",
+    "en": "The knife is next to the plate."
+   },
+   "clothing": {
+    "es": "Corto el cinturón viejo con el cuchillo.",
+    "en": "I cut the old belt with the knife."
+   },
+   "people": {
+    "es": "El cocinero usa un cuchillo grande.",
+    "en": "The chef uses a big knife."
+   },
+   "travel_objects": {
+    "es": "Hay un cuchillo en la mesa del hotel.",
+    "en": "There is a knife on the hotel table."
+   }
+  },
+  "camisa": {
+   "animals": {
+    "es": "Mi camisa tiene un gato dibujado.",
+    "en": "My shirt has a cat drawn on it."
+   },
+   "food": {
+    "es": "Hay café en mi camisa.",
+    "en": "There is coffee on my shirt."
+   },
+   "home": {
+    "es": "La camisa está en la cama.",
+    "en": "The shirt is on the bed."
+   },
+   "clothing": {
+    "es": "Llevo una camisa con corbata.",
+    "en": "I wear a shirt with a tie."
+   },
+   "people": {
+    "es": "Mi hermano lleva una camisa azul.",
+    "en": "My brother wears a blue shirt."
+   },
+   "travel_objects": {
+    "es": "Llevo mi camisa favorita en el avión.",
+    "en": "I wear my favorite shirt on the plane."
+   }
+  },
+  "zapato": {
+   "animals": {
+    "es": "El perro juega con mi zapato.",
+    "en": "The dog plays with my shoe."
+   },
+   "food": {
+    "es": "Hay jugo en mi zapato.",
+    "en": "There is juice on my shoe."
+   },
+   "home": {
+    "es": "El zapato está debajo de la cama.",
+    "en": "The shoe is under the bed."
+   },
+   "clothing": {
+    "es": "El zapato negro va con mi traje.",
+    "en": "The black shoe goes with my suit."
+   },
+   "people": {
+    "es": "El niño no encuentra su zapato.",
+    "en": "The boy can't find his shoe."
+   },
+   "travel_objects": {
+    "es": "Mi zapato está en el coche.",
+    "en": "My shoe is in the car."
+   }
+  },
+  "abrigo": {
+   "animals": {
+    "es": "El gato duerme sobre mi abrigo.",
+    "en": "The cat sleeps on my coat."
+   },
+   "food": {
+    "es": "Llevo el abrigo al restaurante.",
+    "en": "I wear my coat to the restaurant."
+   },
+   "home": {
+    "es": "El abrigo está detrás de la puerta.",
+    "en": "The coat is behind the door."
+   },
+   "clothing": {
+    "es": "Mi abrigo es largo y negro.",
+    "en": "My coat is long and black."
+   },
+   "people": {
+    "es": "La abuela lleva un abrigo rojo.",
+    "en": "Grandma wears a red coat."
+   },
+   "travel_objects": {
+    "es": "Dejo el abrigo en el hotel.",
+    "en": "I leave the coat at the hotel."
+   }
+  },
+  "sombrero": {
+   "animals": {
+    "es": "El mono lleva un sombrero.",
+    "en": "The monkey wears a hat."
+   },
+   "food": {
+    "es": "Mi sombrero tiene una fresa.",
+    "en": "My hat has a strawberry on it."
+   },
+   "home": {
+    "es": "El sombrero está en la silla.",
+    "en": "The hat is on the chair."
+   },
+   "clothing": {
+    "es": "El sombrero va con mi vestido.",
+    "en": "The hat goes with my dress."
+   },
+   "people": {
+    "es": "El abuelo lleva un sombrero viejo.",
+    "en": "Grandpa wears an old hat."
+   },
+   "travel_objects": {
+    "es": "Compro un sombrero en el museo.",
+    "en": "I buy a hat at the museum."
+   }
+  },
+  "corbata": {
+   "animals": {
+    "es": "Mi corbata tiene pingüinos.",
+    "en": "My tie has penguins on it."
+   },
+   "food": {
+    "es": "Hay sopa en mi corbata.",
+    "en": "There is soup on my tie."
+   },
+   "home": {
+    "es": "La corbata está sobre la cama.",
+    "en": "The tie is on the bed."
+   },
+   "clothing": {
+    "es": "Llevo una corbata con mi traje.",
+    "en": "I wear a tie with my suit."
+   },
+   "people": {
+    "es": "El maestro lleva una corbata verde.",
+    "en": "The teacher wears a green tie."
+   },
+   "travel_objects": {
+    "es": "Olvido la corbata en el hotel.",
+    "en": "I forget the tie at the hotel."
+   }
+  },
+  "traje": {
+   "animals": {
+    "es": "Hay pelo de gato en mi traje.",
+    "en": "There is cat hair on my suit."
+   },
+   "food": {
+    "es": "No como pasta con mi traje nuevo.",
+    "en": "I don't eat pasta in my new suit."
+   },
+   "home": {
+    "es": "Veo mi traje en el espejo.",
+    "en": "I see my suit in the mirror."
+   },
+   "clothing": {
+    "es": "Llevo un traje y una corbata.",
+    "en": "I wear a suit and a tie."
+   },
+   "people": {
+    "es": "El rey lleva un traje elegante.",
+    "en": "The king wears an elegant suit."
+   },
+   "travel_objects": {
+    "es": "Mi traje está en el coche.",
+    "en": "My suit is in the car."
+   }
+  },
+  "falda": {
+   "animals": {
+    "es": "La falda tiene gatos blancos.",
+    "en": "The skirt has white cats on it."
+   },
+   "food": {
+    "es": "Hay jugo en mi falda.",
+    "en": "There is juice on my skirt."
+   },
+   "home": {
+    "es": "La falda está sobre el sofá.",
+    "en": "The skirt is on the sofa."
+   },
+   "clothing": {
+    "es": "Llevo una falda con botas.",
+    "en": "I wear a skirt with boots."
+   },
+   "people": {
+    "es": "Mi hermana compra una falda nueva.",
+    "en": "My sister buys a new skirt."
+   },
+   "travel_objects": {
+    "es": "Compro una falda cerca del hotel.",
+    "en": "I buy a skirt near the hotel."
+   }
+  },
+  "botas": {
+   "animals": {
+    "es": "Llevo botas para montar a caballo.",
+    "en": "I wear boots to ride a horse."
+   },
+   "food": {
+    "es": "Hay agua en mis botas.",
+    "en": "There is water in my boots."
+   },
+   "home": {
+    "es": "Las botas están junto a la puerta.",
+    "en": "The boots are next to the door."
+   },
+   "clothing": {
+    "es": "Las botas van con mis pantalones.",
+    "en": "The boots go with my pants."
+   },
+   "people": {
+    "es": "El policía lleva botas negras.",
+    "en": "The police officer wears black boots."
+   },
+   "travel_objects": {
+    "es": "Camino a la estación con mis botas.",
+    "en": "I walk to the station in my boots."
+   }
+  },
+  "ropa": {
+   "animals": {
+    "es": "El gato duerme en mi ropa.",
+    "en": "The cat sleeps on my clothes."
+   },
+   "food": {
+    "es": "Hay tomate en mi ropa.",
+    "en": "There is tomato on my clothes."
+   },
+   "home": {
+    "es": "La ropa está en la cama.",
+    "en": "The clothes are on the bed."
+   },
+   "clothing": {
+    "es": "Compro ropa nueva para el invierno.",
+    "en": "I buy new clothes for the winter."
+   },
+   "people": {
+    "es": "Mi abuela lava la ropa.",
+    "en": "My grandmother washes the clothes."
+   },
+   "travel_objects": {
+    "es": "Llevo mi ropa al hotel.",
+    "en": "I take my clothes to the hotel."
+   }
+  },
+  "vestido": {
+   "animals": {
+    "es": "Mi vestido tiene flores y pájaros.",
+    "en": "My dress has flowers and birds on it."
+   },
+   "food": {
+    "es": "No como fresas con mi vestido blanco.",
+    "en": "I don't eat strawberries in my white dress."
+   },
+   "home": {
+    "es": "El vestido está en el sofá.",
+    "en": "The dress is on the sofa."
+   },
+   "clothing": {
+    "es": "Llevo un vestido con sombrero.",
+    "en": "I wear a dress with a hat."
+   },
+   "people": {
+    "es": "La reina lleva un vestido largo.",
+    "en": "The queen wears a long dress."
+   },
+   "travel_objects": {
+    "es": "Llevo mi vestido nuevo al museo.",
+    "en": "I wear my new dress to the museum."
+   }
+  },
+  "pantalones": {
+   "animals": {
+    "es": "El perro juega con mis pantalones.",
+    "en": "The dog plays with my pants."
+   },
+   "food": {
+    "es": "Hay leche en mis pantalones.",
+    "en": "There is milk on my pants."
+   },
+   "home": {
+    "es": "Los pantalones están en la silla.",
+    "en": "The pants are on the chair."
+   },
+   "clothing": {
+    "es": "Mis pantalones necesitan un cinturón.",
+    "en": "My pants need a belt."
+   },
+   "people": {
+    "es": "El niño lleva pantalones cortos.",
+    "en": "The boy wears shorts."
+   },
+   "travel_objects": {
+    "es": "Llevo pantalones cómodos en el avión.",
+    "en": "I wear comfortable pants on the plane."
+   }
+  },
+  "sueter": {
+   "animals": {
+    "es": "Mi suéter tiene un oso.",
+    "en": "My sweater has a bear on it."
+   },
+   "food": {
+    "es": "Hay sopa en mi suéter.",
+    "en": "There is soup on my sweater."
+   },
+   "home": {
+    "es": "El suéter está en la mesa.",
+    "en": "The sweater is on the table."
+   },
+   "clothing": {
+    "es": "Llevo el suéter con una falda.",
+    "en": "I wear the sweater with a skirt."
+   },
+   "people": {
+    "es": "Mi abuela tiene un suéter rojo.",
+    "en": "My grandmother has a red sweater."
+   },
+   "travel_objects": {
+    "es": "Uso mi suéter en el hotel.",
+    "en": "I wear my sweater at the hotel."
+   }
+  },
+  "cinturon": {
+   "animals": {
+    "es": "Mi cinturón tiene un caballo pequeño.",
+    "en": "My belt has a small horse on it."
+   },
+   "food": {
+    "es": "Compro un cinturón y un café.",
+    "en": "I buy a belt and a coffee."
+   },
+   "home": {
+    "es": "El cinturón está en la mesa.",
+    "en": "The belt is on the table."
+   },
+   "clothing": {
+    "es": "El cinturón va con mis botas.",
+    "en": "The belt goes with my boots."
+   },
+   "people": {
+    "es": "Mi tío lleva un cinturón marrón.",
+    "en": "My uncle wears a brown belt."
+   },
+   "travel_objects": {
+    "es": "Dejo el cinturón en el hotel.",
+    "en": "I leave the belt at the hotel."
+   }
+  },
+  "cartera": {
+   "animals": {
+    "es": "El perro tiene mi cartera.",
+    "en": "The dog has my wallet."
+   },
+   "food": {
+    "es": "Tengo dinero en mi cartera para el pan.",
+    "en": "I have money in my wallet for the bread."
+   },
+   "home": {
+    "es": "La cartera está en la mesa.",
+    "en": "The wallet is on the table."
+   },
+   "clothing": {
+    "es": "Llevo la cartera en mis pantalones.",
+    "en": "I carry the wallet in my pants."
+   },
+   "people": {
+    "es": "Mi abuelo busca su cartera.",
+    "en": "My grandfather looks for his wallet."
+   },
+   "travel_objects": {
+    "es": "Mi cartera está en el hotel.",
+    "en": "My wallet is at the hotel."
+   }
+  },
+  "paraguas": {
+   "animals": {
+    "es": "El pato no necesita un paraguas.",
+    "en": "The duck doesn't need an umbrella."
+   },
+   "food": {
+    "es": "Tomo café bajo el paraguas.",
+    "en": "I drink coffee under the umbrella."
+   },
+   "home": {
+    "es": "El paraguas está junto a la puerta.",
+    "en": "The umbrella is next to the door."
+   },
+   "clothing": {
+    "es": "Mi paraguas va con mis botas.",
+    "en": "My umbrella goes with my boots."
+   },
+   "people": {
+    "es": "La abuela lleva un paraguas negro.",
+    "en": "Grandma carries a black umbrella."
+   },
+   "travel_objects": {
+    "es": "Llevo el paraguas a la estación.",
+    "en": "I take the umbrella to the station."
+   }
+  },
+  "reloj": {
+   "animals": {
+    "es": "El mono juega con mi reloj.",
+    "en": "The monkey plays with my watch."
+   },
+   "food": {
+    "es": "Miro el reloj y cocino el arroz.",
+    "en": "I look at the watch and cook the rice."
+   },
+   "home": {
+    "es": "El reloj está en la cocina.",
+    "en": "The watch is in the kitchen."
+   },
+   "clothing": {
+    "es": "Llevo un reloj con mi traje.",
+    "en": "I wear a watch with my suit."
+   },
+   "people": {
+    "es": "El abuelo tiene un reloj antiguo.",
+    "en": "Grandpa has an old watch."
+   },
+   "travel_objects": {
+    "es": "Miro mi reloj en la estación.",
+    "en": "I look at my watch at the station."
+   }
+  },
+  "hombre": {
+   "animals": {
+    "es": "El hombre tiene un caballo blanco.",
+    "en": "The man has a white horse."
+   },
+   "food": {
+    "es": "El hombre bebe café.",
+    "en": "The man drinks coffee."
+   },
+   "home": {
+    "es": "El hombre abre la puerta.",
+    "en": "The man opens the door."
+   },
+   "clothing": {
+    "es": "El hombre lleva un sombrero.",
+    "en": "The man wears a hat."
+   },
+   "people": {
+    "es": "El hombre habla con su hermano.",
+    "en": "The man talks with his brother."
+   },
+   "travel_objects": {
+    "es": "El hombre espera en la estación.",
+    "en": "The man waits at the station."
+   }
+  },
+  "mujer": {
+   "animals": {
+    "es": "La mujer camina con su perro.",
+    "en": "The woman walks with her dog."
+   },
+   "food": {
+    "es": "La mujer come una manzana.",
+    "en": "The woman eats an apple."
+   },
+   "home": {
+    "es": "La mujer está en el sofá.",
+    "en": "The woman is on the sofa."
+   },
+   "clothing": {
+    "es": "La mujer lleva un vestido azul.",
+    "en": "The woman wears a blue dress."
+   },
+   "people": {
+    "es": "La mujer habla con el maestro.",
+    "en": "The woman talks with the teacher."
+   },
+   "travel_objects": {
+    "es": "La mujer viaja en avión.",
+    "en": "The woman travels by plane."
+   }
+  },
+  "nino": {
+   "animals": {
+    "es": "El niño juega con el gato.",
+    "en": "The boy plays with the cat."
+   },
+   "food": {
+    "es": "El niño bebe leche.",
+    "en": "The boy drinks milk."
+   },
+   "home": {
+    "es": "El niño duerme en su cama.",
+    "en": "The boy sleeps in his bed."
+   },
+   "clothing": {
+    "es": "El niño lleva botas rojas.",
+    "en": "The boy wears red boots."
+   },
+   "people": {
+    "es": "El niño juega con su abuelo.",
+    "en": "The boy plays with his grandfather."
+   },
+   "travel_objects": {
+    "es": "El niño nada en la piscina.",
+    "en": "The boy swims in the pool."
+   }
+  },
+  "nina": {
+   "animals": {
+    "es": "La niña tiene un conejo.",
+    "en": "The girl has a rabbit."
+   },
+   "food": {
+    "es": "La niña come fresas.",
+    "en": "The girl eats strawberries."
+   },
+   "home": {
+    "es": "La niña lee en el sofá.",
+    "en": "The girl reads on the sofa."
+   },
+   "clothing": {
+    "es": "La niña lleva una falda rosa.",
+    "en": "The girl wears a pink skirt."
+   },
+   "people": {
+    "es": "La niña ayuda a su abuela.",
+    "en": "The girl helps her grandmother."
+   },
+   "travel_objects": {
+    "es": "La niña lee un libro en el avión.",
+    "en": "The girl reads a book on the plane."
+   }
+  },
+  "hermano": {
+   "animals": {
+    "es": "Mi hermano tiene un perro grande.",
+    "en": "My brother has a big dog."
+   },
+   "food": {
+    "es": "Mi hermano cocina pasta.",
+    "en": "My brother cooks pasta."
+   },
+   "home": {
+    "es": "Mi hermano está en el baño.",
+    "en": "My brother is in the bathroom."
+   },
+   "clothing": {
+    "es": "Mi hermano lleva una corbata.",
+    "en": "My brother wears a tie."
+   },
+   "people": {
+    "es": "Mi hermano es policía.",
+    "en": "My brother is a police officer."
+   },
+   "travel_objects": {
+    "es": "Mi hermano viaja en coche.",
+    "en": "My brother travels by car."
+   }
+  },
+  "hermana": {
+   "animals": {
+    "es": "Mi hermana tiene una tortuga.",
+    "en": "My sister has a turtle."
+   },
+   "food": {
+    "es": "Mi hermana bebe jugo de naranja.",
+    "en": "My sister drinks orange juice."
+   },
+   "home": {
+    "es": "Mi hermana duerme en el sofá.",
+    "en": "My sister sleeps on the sofa."
+   },
+   "clothing": {
+    "es": "Mi hermana compra un vestido.",
+    "en": "My sister buys a dress."
+   },
+   "people": {
+    "es": "Mi hermana es maestra.",
+    "en": "My sister is a teacher."
+   },
+   "travel_objects": {
+    "es": "Mi hermana trabaja en un hotel.",
+    "en": "My sister works at a hotel."
+   }
+  },
+  "abuelo": {
+   "animals": {
+    "es": "Mi abuelo tiene un caballo.",
+    "en": "My grandfather has a horse."
+   },
+   "food": {
+    "es": "Mi abuelo come pan con queso.",
+    "en": "My grandfather eats bread with cheese."
+   },
+   "home": {
+    "es": "Mi abuelo lee en su silla.",
+    "en": "My grandfather reads in his chair."
+   },
+   "clothing": {
+    "es": "Mi abuelo lleva un sombrero.",
+    "en": "My grandfather wears a hat."
+   },
+   "people": {
+    "es": "Mi abuelo vive con mi tío.",
+    "en": "My grandfather lives with my uncle."
+   },
+   "travel_objects": {
+    "es": "Mi abuelo lee el diario.",
+    "en": "My grandfather reads the newspaper."
+   }
+  },
+  "abuela": {
+   "animals": {
+    "es": "Mi abuela tiene un gato gris.",
+    "en": "My grandmother has a gray cat."
+   },
+   "food": {
+    "es": "Mi abuela cocina sopa.",
+    "en": "My grandmother cooks soup."
+   },
+   "home": {
+    "es": "Mi abuela está en la cocina.",
+    "en": "My grandmother is in the kitchen."
+   },
+   "clothing": {
+    "es": "Mi abuela lleva un suéter azul.",
+    "en": "My grandmother wears a blue sweater."
+   },
+   "people": {
+    "es": "Mi abuela vive con mi abuelo.",
+    "en": "My grandmother lives with my grandfather."
+   },
+   "travel_objects": {
+    "es": "Mi abuela escribe una carta.",
+    "en": "My grandmother writes a letter."
+   }
+  },
+  "tio": {
+   "animals": {
+    "es": "Mi tío tiene un cerdo y un pato.",
+    "en": "My uncle has a pig and a duck."
+   },
+   "food": {
+    "es": "Mi tío bebe café con leche.",
+    "en": "My uncle drinks coffee with milk."
+   },
+   "home": {
+    "es": "Mi tío vive en una casa grande.",
+    "en": "My uncle lives in a big house."
+   },
+   "clothing": {
+    "es": "Mi tío lleva un traje gris.",
+    "en": "My uncle wears a gray suit."
+   },
+   "people": {
+    "es": "Mi tío es cocinero.",
+    "en": "My uncle is a chef."
+   },
+   "travel_objects": {
+    "es": "Mi tío viaja en avión.",
+    "en": "My uncle travels by plane."
+   }
+  },
+  "tia": {
+   "animals": {
+    "es": "Mi tía tiene un pájaro amarillo.",
+    "en": "My aunt has a yellow bird."
+   },
+   "food": {
+    "es": "Mi tía cocina arroz con pollo.",
+    "en": "My aunt cooks rice with chicken."
+   },
+   "home": {
+    "es": "Mi tía tiene una lámpara bonita.",
+    "en": "My aunt has a pretty lamp."
+   },
+   "clothing": {
+    "es": "Mi tía lleva un abrigo largo.",
+    "en": "My aunt wears a long coat."
+   },
+   "people": {
+    "es": "Mi tía vive con mi abuela.",
+    "en": "My aunt lives with my grandmother."
+   },
+   "travel_objects": {
+    "es": "Mi tía trabaja en el museo.",
+    "en": "My aunt works at the museum."
+   }
+  },
+  "doctor": {
+   "animals": {
+    "es": "El doctor tiene un perro pequeño.",
+    "en": "The doctor has a small dog."
+   },
+   "food": {
+    "es": "El doctor come una manzana.",
+    "en": "The doctor eats an apple."
+   },
+   "home": {
+    "es": "El doctor está en mi casa.",
+    "en": "The doctor is at my house."
+   },
+   "clothing": {
+    "es": "El doctor lleva un traje azul.",
+    "en": "The doctor wears a blue suit."
+   },
+   "people": {
+    "es": "El doctor habla con mi abuela.",
+    "en": "The doctor talks with my grandmother."
+   },
+   "travel_objects": {
+    "es": "El doctor trabaja en el hospital.",
+    "en": "The doctor works at the hospital."
+   }
+  },
+  "maestro": {
+   "animals": {
+    "es": "El maestro habla de los elefantes.",
+    "en": "The teacher talks about elephants."
+   },
+   "food": {
+    "es": "El maestro bebe té.",
+    "en": "The teacher drinks tea."
+   },
+   "home": {
+    "es": "El maestro tiene un escritorio grande.",
+    "en": "The teacher has a big desk."
+   },
+   "clothing": {
+    "es": "El maestro lleva una corbata azul.",
+    "en": "The teacher wears a blue tie."
+   },
+   "people": {
+    "es": "El maestro ayuda al niño.",
+    "en": "The teacher helps the boy."
+   },
+   "travel_objects": {
+    "es": "El maestro visita el museo.",
+    "en": "The teacher visits the museum."
+   }
+  },
+  "policia": {
+   "animals": {
+    "es": "El policía tiene un caballo.",
+    "en": "The police officer has a horse."
+   },
+   "food": {
+    "es": "El policía bebe café.",
+    "en": "The police officer drinks coffee."
+   },
+   "home": {
+    "es": "El policía está en la puerta.",
+    "en": "The police officer is at the door."
+   },
+   "clothing": {
+    "es": "El policía lleva un uniforme azul.",
+    "en": "The police officer wears a blue uniform."
+   },
+   "people": {
+    "es": "El policía ayuda a la niña.",
+    "en": "The police officer helps the girl."
+   },
+   "travel_objects": {
+    "es": "El policía está en la estación.",
+    "en": "The police officer is at the station."
+   }
+  },
+  "cocinero": {
+   "animals": {
+    "es": "El cocinero cocina pescado.",
+    "en": "The chef cooks fish."
+   },
+   "food": {
+    "es": "El cocinero corta una cebolla.",
+    "en": "The chef cuts an onion."
+   },
+   "home": {
+    "es": "El cocinero usa el horno.",
+    "en": "The chef uses the oven."
+   },
+   "clothing": {
+    "es": "El cocinero lleva un sombrero blanco.",
+    "en": "The chef wears a white hat."
+   },
+   "people": {
+    "es": "El cocinero trabaja con su hermano.",
+    "en": "The chef works with his brother."
+   },
+   "travel_objects": {
+    "es": "El cocinero trabaja en un hotel.",
+    "en": "The chef works at a hotel."
+   }
+  },
+  "rey": {
+   "animals": {
+    "es": "El rey tiene un caballo blanco.",
+    "en": "The king has a white horse."
+   },
+   "food": {
+    "es": "El rey come pan y queso.",
+    "en": "The king eats bread and cheese."
+   },
+   "home": {
+    "es": "El rey duerme en una cama grande.",
+    "en": "The king sleeps in a big bed."
+   },
+   "clothing": {
+    "es": "El rey lleva un traje rojo.",
+    "en": "The king wears a red suit."
+   },
+   "people": {
+    "es": "El rey vive con la reina.",
+    "en": "The king lives with the queen."
+   },
+   "travel_objects": {
+    "es": "El rey visita el museo.",
+    "en": "The king visits the museum."
+   }
+  },
+  "reina": {
+   "animals": {
+    "es": "La reina tiene un perro pequeño.",
+    "en": "The queen has a small dog."
+   },
+   "food": {
+    "es": "La reina bebe té.",
+    "en": "The queen drinks tea."
+   },
+   "home": {
+    "es": "La reina tiene un espejo de oro.",
+    "en": "The queen has a gold mirror."
+   },
+   "clothing": {
+    "es": "La reina lleva un vestido azul.",
+    "en": "The queen wears a blue dress."
+   },
+   "people": {
+    "es": "La reina habla con el rey.",
+    "en": "The queen talks with the king."
+   },
+   "travel_objects": {
+    "es": "La reina viaja en coche.",
+    "en": "The queen travels by car."
+   }
+  },
+  "libro": {
+   "animals": {
+    "es": "Leo un libro sobre leones.",
+    "en": "I read a book about lions."
+   },
+   "food": {
+    "es": "Leo un libro y bebo café.",
+    "en": "I read a book and drink coffee."
+   },
+   "home": {
+    "es": "El libro está en la mesa.",
+    "en": "The book is on the table."
+   },
+   "clothing": {
+    "es": "El libro está en el bolsillo de mi abrigo.",
+    "en": "The book is in my coat pocket."
+   },
+   "people": {
+    "es": "Mi abuela lee un libro.",
+    "en": "My grandmother reads a book."
+   },
+   "travel_objects": {
+    "es": "Leo un libro en el avión.",
+    "en": "I read a book on the plane."
+   }
+  },
+  "diario": {
+   "animals": {
+    "es": "El perro trae el diario.",
+    "en": "The dog brings the newspaper."
+   },
+   "food": {
+    "es": "Leo el diario con un té.",
+    "en": "I read the newspaper with a tea."
+   },
+   "home": {
+    "es": "El diario está en el sofá.",
+    "en": "The newspaper is on the sofa."
+   },
+   "clothing": {
+    "es": "El diario tiene fotos de ropa.",
+    "en": "The newspaper has photos of clothes."
+   },
+   "people": {
+    "es": "Mi abuelo lee el diario.",
+    "en": "My grandfather reads the newspaper."
+   },
+   "travel_objects": {
+    "es": "Compro el diario en la estación.",
+    "en": "I buy the newspaper at the station."
+   }
+  },
+  "carta": {
+   "animals": {
+    "es": "Escribo una carta sobre mi gato.",
+    "en": "I write a letter about my cat."
+   },
+   "food": {
+    "es": "Escribo una carta y como una manzana.",
+    "en": "I write a letter and eat an apple."
+   },
+   "home": {
+    "es": "La carta está en la mesa.",
+    "en": "The letter is on the table."
+   },
+   "clothing": {
+    "es": "Llevo la carta en mi abrigo.",
+    "en": "I carry the letter in my coat."
+   },
+   "people": {
+    "es": "Mi tía escribe una carta.",
+    "en": "My aunt writes a letter."
+   },
+   "travel_objects": {
+    "es": "Mando una carta desde el hotel.",
+    "en": "I send a letter from the hotel."
+   }
+  },
+  "television": {
+   "animals": {
+    "es": "Veo un león en la televisión.",
+    "en": "I see a lion on the television."
+   },
+   "food": {
+    "es": "Veo la televisión y como pasta.",
+    "en": "I watch television and eat pasta."
+   },
+   "home": {
+    "es": "La televisión está frente al sofá.",
+    "en": "The television is in front of the sofa."
+   },
+   "clothing": {
+    "es": "Veo ropa nueva en la televisión.",
+    "en": "I see new clothes on the television."
+   },
+   "people": {
+    "es": "Mi abuelo ve la televisión.",
+    "en": "My grandfather watches television."
+   },
+   "travel_objects": {
+    "es": "Hay una televisión en el hotel.",
+    "en": "There is a television in the hotel."
+   }
+  },
+  "dinero": {
+   "animals": {
+    "es": "Tengo dinero para la comida del gato.",
+    "en": "I have money for the cat's food."
+   },
+   "food": {
+    "es": "Necesito dinero para comprar pan.",
+    "en": "I need money to buy bread."
+   },
+   "home": {
+    "es": "Guardo el dinero en el escritorio.",
+    "en": "I keep the money in the desk."
+   },
+   "clothing": {
+    "es": "Tengo dinero para un vestido nuevo.",
+    "en": "I have money for a new dress."
+   },
+   "people": {
+    "es": "Mi abuelo me da dinero.",
+    "en": "My grandfather gives me money."
+   },
+   "travel_objects": {
+    "es": "Necesito dinero para el hotel.",
+    "en": "I need money for the hotel."
+   }
+  },
+  "telefono": {
+   "animals": {
+    "es": "Tengo fotos de mi perro en el teléfono.",
+    "en": "I have photos of my dog on the phone."
+   },
+   "food": {
+    "es": "Busco recetas de sopa en el teléfono.",
+    "en": "I look for soup recipes on the phone."
+   },
+   "home": {
+    "es": "El teléfono está en la cama.",
+    "en": "The phone is on the bed."
+   },
+   "clothing": {
+    "es": "Llevo el teléfono en mis pantalones.",
+    "en": "I carry the phone in my pants."
+   },
+   "people": {
+    "es": "Hablo con mi hermana por teléfono.",
+    "en": "I talk with my sister on the phone."
+   },
+   "travel_objects": {
+    "es": "Llamo al hotel con mi teléfono.",
+    "en": "I call the hotel with my phone."
+   }
+  },
+  "llaves": {
+   "animals": {
+    "es": "El gato juega con las llaves.",
+    "en": "The cat plays with the keys."
+   },
+   "food": {
+    "es": "Busco las llaves para comprar pan.",
+    "en": "I look for the keys to go buy bread."
+   },
+   "home": {
+    "es": "Las llaves abren la puerta.",
+    "en": "The keys open the door."
+   },
+   "clothing": {
+    "es": "Las llaves están en mi abrigo.",
+    "en": "The keys are in my coat."
+   },
+   "people": {
+    "es": "Mi tío tiene las llaves.",
+    "en": "My uncle has the keys."
+   },
+   "travel_objects": {
+    "es": "Las llaves del coche están aquí.",
+    "en": "The car keys are here."
+   }
+  },
+  "botella": {
+   "animals": {
+    "es": "El mono tiene una botella de agua.",
+    "en": "The monkey has a bottle of water."
+   },
+   "food": {
+    "es": "Compro una botella de leche.",
+    "en": "I buy a bottle of milk."
+   },
+   "home": {
+    "es": "La botella está en la mesa.",
+    "en": "The bottle is on the table."
+   },
+   "clothing": {
+    "es": "Llevo una botella de agua en el abrigo.",
+    "en": "I carry a bottle of water in my coat."
+   },
+   "people": {
+    "es": "El niño bebe de una botella.",
+    "en": "The boy drinks from a bottle."
+   },
+   "travel_objects": {
+    "es": "Llevo una botella de agua en el avión.",
+    "en": "I take a bottle of water on the plane."
+   }
+  },
+  "vaso": {
+   "animals": {
+    "es": "El gato bebe agua del vaso.",
+    "en": "The cat drinks water from the glass."
+   },
+   "food": {
+    "es": "Bebo un vaso de jugo.",
+    "en": "I drink a glass of juice."
+   },
+   "home": {
+    "es": "El vaso está junto al plato.",
+    "en": "The glass is next to the plate."
+   },
+   "clothing": {
+    "es": "El vaso de agua cae en mi camisa.",
+    "en": "The glass of water falls on my shirt."
+   },
+   "people": {
+    "es": "La abuela me da un vaso de leche.",
+    "en": "Grandma gives me a glass of milk."
+   },
+   "travel_objects": {
+    "es": "Hay un vaso en la mesa del hotel.",
+    "en": "There is a glass on the hotel table."
+   }
+  },
+  "estacion": {
+   "animals": {
+    "es": "Hay un perro en la estación.",
+    "en": "There is a dog at the station."
+   },
+   "food": {
+    "es": "Compro un café en la estación.",
+    "en": "I buy a coffee at the station."
+   },
+   "home": {
+    "es": "Mi casa está cerca de la estación.",
+    "en": "My house is near the station."
+   },
+   "clothing": {
+    "es": "Compro un paraguas en la estación.",
+    "en": "I buy an umbrella at the station."
+   },
+   "people": {
+    "es": "Mi abuela espera en la estación.",
+    "en": "My grandmother waits at the station."
+   },
+   "travel_objects": {
+    "es": "La estación está cerca del hotel.",
+    "en": "The station is near the hotel."
+   }
+  },
+  "piscina": {
+   "animals": {
+    "es": "El pato nada en la piscina.",
+    "en": "The duck swims in the pool."
+   },
+   "food": {
+    "es": "Bebo jugo en la piscina.",
+    "en": "I drink juice at the pool."
+   },
+   "home": {
+    "es": "Mi casa tiene una piscina.",
+    "en": "My house has a pool."
+   },
+   "clothing": {
+    "es": "Llevo un sombrero en la piscina.",
+    "en": "I wear a hat at the pool."
+   },
+   "people": {
+    "es": "Mi hermano nada en la piscina.",
+    "en": "My brother swims in the pool."
+   },
+   "travel_objects": {
+    "es": "El hotel tiene una piscina grande.",
+    "en": "The hotel has a big pool."
+   }
+  },
+  "coche": {
+   "animals": {
+    "es": "Mi perro viaja en el coche.",
+    "en": "My dog travels in the car."
+   },
+   "food": {
+    "es": "Llevo pan y leche en el coche.",
+    "en": "I carry bread and milk in the car."
+   },
+   "home": {
+    "es": "El coche está cerca de la casa.",
+    "en": "The car is near the house."
+   },
+   "clothing": {
+    "es": "Mi abrigo está en el coche.",
+    "en": "My coat is in the car."
+   },
+   "people": {
+    "es": "Mi tío tiene un coche nuevo.",
+    "en": "My uncle has a new car."
+   },
+   "travel_objects": {
+    "es": "Voy al hotel en coche.",
+    "en": "I go to the hotel by car."
+   }
+  },
+  "avion": {
+   "animals": {
+    "es": "Hay un pájaro cerca del avión.",
+    "en": "There is a bird near the airplane."
+   },
+   "food": {
+    "es": "Como pasta en el avión.",
+    "en": "I eat pasta on the airplane."
+   },
+   "home": {
+    "es": "Veo un avión desde mi ventana.",
+    "en": "I see an airplane from my window."
+   },
+   "clothing": {
+    "es": "Llevo un suéter en el avión.",
+    "en": "I wear a sweater on the airplane."
+   },
+   "people": {
+    "es": "Mi abuela viaja en avión.",
+    "en": "My grandmother travels by airplane."
+   },
+   "travel_objects": {
+    "es": "El avión sale a las diez.",
+    "en": "The airplane leaves at ten."
+   }
+  },
+  "hotel": {
+   "animals": {
+    "es": "El hotel tiene un gato.",
+    "en": "The hotel has a cat."
+   },
+   "food": {
+    "es": "Como huevos en el hotel.",
+    "en": "I eat eggs at the hotel."
+   },
+   "home": {
+    "es": "El hotel tiene una cama grande.",
+    "en": "The hotel has a big bed."
+   },
+   "clothing": {
+    "es": "Llevo mi traje al hotel.",
+    "en": "I take my suit to the hotel."
+   },
+   "people": {
+    "es": "Mi tía trabaja en el hotel.",
+    "en": "My aunt works at the hotel."
+   },
+   "travel_objects": {
+    "es": "El hotel está cerca del museo.",
+    "en": "The hotel is near the museum."
+   }
+  },
+  "hospital": {
+   "animals": {
+    "es": "Hay un gato cerca del hospital.",
+    "en": "There is a cat near the hospital."
+   },
+   "food": {
+    "es": "Bebo café en el hospital.",
+    "en": "I drink coffee at the hospital."
+   },
+   "home": {
+    "es": "Mi casa está cerca del hospital.",
+    "en": "My house is near the hospital."
+   },
+   "clothing": {
+    "es": "El doctor lleva ropa blanca en el hospital.",
+    "en": "The doctor wears white clothes at the hospital."
+   },
+   "people": {
+    "es": "El doctor trabaja en el hospital.",
+    "en": "The doctor works at the hospital."
+   },
+   "travel_objects": {
+    "es": "Voy al hospital en coche.",
+    "en": "I go to the hospital by car."
+   }
+  },
+  "museo": {
+   "animals": {
+    "es": "Veo un oso grande en el museo.",
+    "en": "I see a big bear at the museum."
+   },
+   "food": {
+    "es": "Hay un café en el museo.",
+    "en": "There is a café in the museum."
+   },
+   "home": {
+    "es": "El museo tiene una mesa antigua.",
+    "en": "The museum has an antique table."
+   },
+   "clothing": {
+    "es": "El museo tiene vestidos antiguos.",
+    "en": "The museum has old dresses."
+   },
+   "people": {
+    "es": "Mi abuelo visita el museo.",
+    "en": "My grandfather visits the museum."
+   },
+   "travel_objects": {
+    "es": "El museo está cerca de la estación.",
+    "en": "The museum is near the station."
+   }
+  }
+ }
+}

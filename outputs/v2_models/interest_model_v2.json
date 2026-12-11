@@ -1,7 +1,7 @@
 {
   "task": "Supervised multi-label interest classification of onboarding chat utterances (typed text)",
-  "model_version": "interest_tfidf_ovr_lr_calibrated_v2",
-  "created_utc": "2026-12-02T17:58:56Z",
+  "model_version": "interest_tfidf_minilm_ovr_lr_calibrated_v3",
+  "created_utc": "2026-12-03T19:20:01Z",
   "dataset": {
     "paths": [
       "data/v2/interest_utterances_en.json",
@@ -22,35 +22,55 @@
     "multi_topic_utterances": 60,
     "provenance": "Written by the project team with AI assistance; not collected from real learners."
   },
-  "features": "TF-IDF word 1-2 grams + TF-IDF char_wb 2-5 grams + 6 topic-lexicon counts (FeatureUnion)",
+  "features": "TF-IDF word 1-2 grams + TF-IDF char_wb 2-5 grams + 6 topic-lexicon counts + 12 MiniLM meaning similarities (best word-to-lexicon match and sentence-to-topic centroid per topic)",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2, quantized ONNX (model_quint8_avx2.onnx, 23 MB), offline",
   "model": "OneVsRestClassifier(CalibratedClassifierCV(LogisticRegression, sigmoid, cv=3))",
   "threshold": 0.45,
   "cv": {
     "scheme": "5-fold shuffled KFold, seed 42",
-    "C_grid_micro_f1": {
-      "1.0": 0.8163,
-      "2.0": 0.8167,
-      "4.0": 0.8171,
-      "8.0": 0.815,
-      "16.0": 0.8186,
-      "32.0": 0.8151
+    "grid_micro_f1": {
+      "C=1.0,semantic=1.0": 0.8195,
+      "C=1.0,semantic=2.0": 0.8435,
+      "C=1.0,semantic=4.0": 0.862,
+      "C=1.0,semantic=8.0": 0.8849,
+      "C=2.0,semantic=1.0": 0.8293,
+      "C=2.0,semantic=2.0": 0.8508,
+      "C=2.0,semantic=4.0": 0.8688,
+      "C=2.0,semantic=8.0": 0.8902,
+      "C=4.0,semantic=1.0": 0.8269,
+      "C=4.0,semantic=2.0": 0.8586,
+      "C=4.0,semantic=4.0": 0.8714,
+      "C=4.0,semantic=8.0": 0.8921,
+      "C=8.0,semantic=1.0": 0.8259,
+      "C=8.0,semantic=2.0": 0.8613,
+      "C=8.0,semantic=4.0": 0.8789,
+      "C=8.0,semantic=8.0": 0.8921,
+      "C=16.0,semantic=1.0": 0.8287,
+      "C=16.0,semantic=2.0": 0.8642,
+      "C=16.0,semantic=4.0": 0.8782,
+      "C=16.0,semantic=8.0": 0.8928,
+      "C=32.0,semantic=1.0": 0.8311,
+      "C=32.0,semantic=2.0": 0.8659,
+      "C=32.0,semantic=4.0": 0.8831,
+      "C=32.0,semantic=8.0": 0.8962
     },
-    "selected_C": 16.0
+    "selected_C": 32.0,
+    "selected_semantic_weight": 8.0
   },
   "model_oof_scores": {
-    "micro_f1": 0.8186,
-    "macro_f1": 0.8197,
-    "micro_precision": 0.8911,
-    "micro_recall": 0.757,
-    "subset_accuracy": 0.6869,
-    "hamming_loss": 0.0585,
+    "micro_f1": 0.8962,
+    "macro_f1": 0.8968,
+    "micro_precision": 0.9155,
+    "micro_recall": 0.8777,
+    "subset_accuracy": 0.8166,
+    "hamming_loss": 0.0355,
     "per_topic_f1": {
-      "animals": 0.8324,
-      "food": 0.8586,
-      "home": 0.8197,
-      "clothing": 0.8571,
-      "people": 0.761,
-      "travel_objects": 0.7892
+      "animals": 0.9381,
+      "food": 0.9372,
+      "home": 0.8677,
+      "clothing": 0.9474,
+      "people": 0.8302,
+      "travel_objects": 0.8601
     }
   },
   "model_oof_reliability": [
@@ -59,56 +79,112 @@
         0.0,
         0.2
       ],
-      "n": 2862,
-      "mean_p": 0.047,
-      "observed": 0.041
+      "n": 2788,
+      "mean_p": 0.024,
+      "observed": 0.011
     },
     {
       "bin": [
         0.2,
         0.45
       ],
-      "n": 92,
-      "mean_p": 0.296,
-      "observed": 0.315
+      "n": 100,
+      "mean_p": 0.306,
+      "observed": 0.43
     },
     {
       "bin": [
         0.45,
         0.7
       ],
-      "n": 86,
-      "mean_p": 0.588,
-      "observed": 0.651
+      "n": 105,
+      "mean_p": 0.587,
+      "observed": 0.676
     },
     {
       "bin": [
         0.7,
         1.0
       ],
-      "n": 428,
-      "mean_p": 0.909,
-      "observed": 0.939
+      "n": 475,
+      "mean_p": 0.921,
+      "observed": 0.968
     }
   ],
   "ablation_no_lexicon": {
     "selected_C": 32.0,
     "scores": {
-      "micro_f1": 0.6583,
-      "macro_f1": 0.6573,
-      "micro_precision": 0.7151,
-      "micro_recall": 0.6099,
-      "subset_accuracy": 0.5104,
-      "hamming_loss": 0.1104,
+      "micro_f1": 0.8943,
+      "macro_f1": 0.8949,
+      "micro_precision": 0.9152,
+      "micro_recall": 0.8744,
+      "subset_accuracy": 0.8149,
+      "hamming_loss": 0.036,
       "per_topic_f1": {
-        "animals": 0.5604,
-        "food": 0.6322,
-        "home": 0.7938,
-        "clothing": 0.6885,
-        "people": 0.62,
-        "travel_objects": 0.6489
+        "animals": 0.9381,
+        "food": 0.9372,
+        "home": 0.8737,
+        "clothing": 0.9424,
+        "people": 0.819,
+        "travel_objects": 0.8586
       }
     }
+  },
+  "fallback_no_semantic": {
+    "selected_C": 16.0,
+    "oof_scores": {
+      "micro_f1": 0.8186,
+      "macro_f1": 0.8197,
+      "micro_precision": 0.8911,
+      "micro_recall": 0.757,
+      "subset_accuracy": 0.6869,
+      "hamming_loss": 0.0585,
+      "per_topic_f1": {
+        "animals": 0.8324,
+        "food": 0.8586,
+        "home": 0.8197,
+        "clothing": 0.8571,
+        "people": 0.761,
+        "travel_objects": 0.7892
+      }
+    },
+    "holdout_scores": {
+      "micro_f1": 0.8872,
+      "macro_f1": 0.8882,
+      "micro_precision": 0.9516,
+      "micro_recall": 0.831,
+      "subset_accuracy": 0.7667,
+      "hamming_loss": 0.0417,
+      "per_topic_f1": {
+        "animals": 0.8889,
+        "food": 0.8571,
+        "home": 0.9474,
+        "clothing": 0.9524,
+        "people": 0.75,
+        "travel_objects": 0.9333
+      }
+    },
+    "unseen_scores": {
+      "micro_f1": 0.1795,
+      "macro_f1": 0.1695,
+      "micro_precision": 1.0,
+      "micro_recall": 0.0986,
+      "subset_accuracy": 0.125,
+      "hamming_loss": 0.1481,
+      "per_topic_f1": {
+        "animals": 0.4,
+        "food": 0.0,
+        "home": 0.1429,
+        "clothing": 0.0,
+        "people": 0.3077,
+        "travel_objects": 0.1667
+      }
+    },
+    "unseen_ci95": [
+      0.078,
+      0.295
+    ],
+    "note": "Used at runtime only when the embedding model files are missing."
   },
   "keyword_baseline_scores": {
     "micro_f1": 0.4982,
@@ -130,24 +206,24 @@
     "path": "data/v2/interest_utterances_en_holdout.json",
     "n_utterances": 60,
     "model_scores": {
-      "micro_f1": 0.8872,
-      "macro_f1": 0.8882,
-      "micro_precision": 0.9516,
-      "micro_recall": 0.831,
-      "subset_accuracy": 0.7667,
-      "hamming_loss": 0.0417,
+      "micro_f1": 0.9286,
+      "macro_f1": 0.9284,
+      "micro_precision": 0.942,
+      "micro_recall": 0.9155,
+      "subset_accuracy": 0.85,
+      "hamming_loss": 0.0278,
       "per_topic_f1": {
-        "animals": 0.8889,
-        "food": 0.8571,
-        "home": 0.9474,
+        "animals": 0.9474,
+        "food": 0.9565,
+        "home": 0.9,
         "clothing": 0.9524,
-        "people": 0.75,
-        "travel_objects": 0.9333
+        "people": 0.8462,
+        "travel_objects": 0.9677
       }
     },
     "micro_f1_bootstrap_ci95": [
-      0.826,
-      0.938
+      0.884,
+      0.971
     ],
     "reliability": [
       {
@@ -155,17 +231,17 @@
           0.0,
           0.2
         ],
-        "n": 286,
-        "mean_p": 0.036,
-        "observed": 0.01
+        "n": 283,
+        "mean_p": 0.017,
+        "observed": 0.0
       },
       {
         "bin": [
           0.2,
           0.45
         ],
-        "n": 12,
-        "mean_p": 0.326,
+        "n": 8,
+        "mean_p": 0.315,
         "observed": 0.75
       },
       {
@@ -173,18 +249,18 @@
           0.45,
           0.7
         ],
-        "n": 12,
-        "mean_p": 0.6,
-        "observed": 0.917
+        "n": 14,
+        "mean_p": 0.581,
+        "observed": 0.786
       },
       {
         "bin": [
           0.7,
           1.0
         ],
-        "n": 50,
-        "mean_p": 0.896,
-        "observed": 0.96
+        "n": 55,
+        "mean_p": 0.91,
+        "observed": 0.982
       }
     ],
     "keyword_baseline_scores": {
@@ -208,24 +284,24 @@
     "path": "data/v2/interest_utterances_en_unseen.json",
     "n_utterances": 72,
     "model_scores": {
-      "micro_f1": 0.1795,
-      "macro_f1": 0.1695,
+      "micro_f1": 0.9077,
+      "macro_f1": 0.9056,
       "micro_precision": 1.0,
-      "micro_recall": 0.0986,
-      "subset_accuracy": 0.125,
-      "hamming_loss": 0.1481,
+      "micro_recall": 0.831,
+      "subset_accuracy": 0.8333,
+      "hamming_loss": 0.0278,
       "per_topic_f1": {
-        "animals": 0.4,
-        "food": 0.0,
-        "home": 0.1429,
-        "clothing": 0.0,
-        "people": 0.3077,
-        "travel_objects": 0.1667
+        "animals": 0.9565,
+        "food": 0.9091,
+        "home": 0.8696,
+        "clothing": 0.9565,
+        "people": 0.8421,
+        "travel_objects": 0.9
       }
     },
     "micro_f1_bootstrap_ci95": [
-      0.078,
-      0.295
+      0.855,
+      0.955
     ],
     "reliability": [
       {
@@ -233,26 +309,35 @@
           0.0,
           0.2
         ],
-        "n": 397,
-        "mean_p": 0.088,
-        "observed": 0.103
+        "n": 358,
+        "mean_p": 0.03,
+        "observed": 0.017
       },
       {
         "bin": [
           0.2,
           0.45
         ],
-        "n": 28,
-        "mean_p": 0.292,
-        "observed": 0.821
+        "n": 15,
+        "mean_p": 0.269,
+        "observed": 0.4
       },
       {
         "bin": [
           0.45,
           0.7
         ],
-        "n": 7,
-        "mean_p": 0.534,
+        "n": 15,
+        "mean_p": 0.58,
+        "observed": 1.0
+      },
+      {
+        "bin": [
+          0.7,
+          1.0
+        ],
+        "n": 44,
+        "mean_p": 0.883,
         "observed": 1.0
       }
     ],
@@ -274,45 +359,45 @@
     }
   },
   "previous_model_on_blind_sets": {
-    "version": "interest_tfidf_ovr_lr_v1",
+    "version": "interest_tfidf_ovr_lr_calibrated_v2",
     "holdout": {
-      "micro_f1": 0.9037,
-      "macro_f1": 0.9027,
-      "micro_precision": 0.9531,
-      "micro_recall": 0.8592,
-      "subset_accuracy": 0.7833,
-      "hamming_loss": 0.0361,
+      "micro_f1": 0.8872,
+      "macro_f1": 0.8882,
+      "micro_precision": 0.9516,
+      "micro_recall": 0.831,
+      "subset_accuracy": 0.7667,
+      "hamming_loss": 0.0417,
       "per_topic_f1": {
         "animals": 0.8889,
         "food": 0.8571,
-        "home": 1.0,
+        "home": 0.9474,
         "clothing": 0.9524,
         "people": 0.75,
-        "travel_objects": 0.9677
+        "travel_objects": 0.9333
       }
     },
     "unseen": {
       "path": "data/v2/interest_utterances_en_unseen.json",
       "n_utterances": 72,
       "model_scores": {
-        "micro_f1": 0.0789,
-        "macro_f1": 0.0722,
-        "micro_precision": 0.6,
-        "micro_recall": 0.0423,
-        "subset_accuracy": 0.0833,
-        "hamming_loss": 0.162,
+        "micro_f1": 0.1795,
+        "macro_f1": 0.1695,
+        "micro_precision": 1.0,
+        "micro_recall": 0.0986,
+        "subset_accuracy": 0.125,
+        "hamming_loss": 0.1481,
         "per_topic_f1": {
-          "animals": 0.0,
+          "animals": 0.4,
           "food": 0.0,
-          "home": 0.0,
+          "home": 0.1429,
           "clothing": 0.0,
-          "people": 0.2667,
+          "people": 0.3077,
           "travel_objects": 0.1667
         }
       },
       "micro_f1_bootstrap_ci95": [
-        0.0,
-        0.177
+        0.078,
+        0.295
       ],
       "reliability": [
         {
@@ -320,35 +405,26 @@
             0.0,
             0.2
           ],
-          "n": 406,
-          "mean_p": 0.068,
-          "observed": 0.138
+          "n": 397,
+          "mean_p": 0.088,
+          "observed": 0.103
         },
         {
           "bin": [
             0.2,
             0.45
           ],
-          "n": 21,
-          "mean_p": 0.272,
-          "observed": 0.571
+          "n": 28,
+          "mean_p": 0.292,
+          "observed": 0.821
         },
         {
           "bin": [
             0.45,
             0.7
           ],
-          "n": 4,
-          "mean_p": 0.585,
-          "observed": 0.5
-        },
-        {
-          "bin": [
-            0.7,
-            1.0
-          ],
-          "n": 1,
-          "mean_p": 0.838,
+          "n": 7,
+          "mean_p": 0.534,
           "observed": 1.0
         }
       ],

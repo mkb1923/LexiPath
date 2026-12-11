@@ -1,0 +1,39 @@
+{
+  "rows_dev": 42711,
+  "n_items": 3217,
+  "hgb": {
+    "log_loss": 0.40259,
+    "auc": 0.7915
+  },
+  "dkt": {
+    "val_log_loss_train_tail": 0.39947,
+    "dev_log_loss": 0.40681,
+    "dev_auc": 0.7858,
+    "diff_vs_hgb_ci95": [
+      -3e-05,
+      0.0083
+    ],
+    "blend_50_50_dev_log_loss": 0.39368,
+    "blend_diff_vs_hgb_ci95": [
+      -0.01168,
+      -0.00649
+    ]
+  },
+  "sakt": {
+    "val_log_loss_train_tail": 0.41045,
+    "dev_log_loss": 0.4169,
+    "dev_auc": 0.772,
+    "diff_vs_hgb_ci95": [
+      0.01031,
+      0.01848
+    ],
+    "blend_50_50_dev_log_loss": 0.39807,
+    "blend_diff_vs_hgb_ci95": [
+      -0.00676,
+      -0.00234
+    ]
+  },
+  "seconds": 538.3,
+  "note": "TRAIN and DEV only (TEST never read). Model selection on the last 15 % of each learner's TRAIN answers; DEV scored once. Negative diff = better than HGB.",
+  "best_sequence_model": "dkt"
+}

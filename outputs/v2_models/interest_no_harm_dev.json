@@ -1,0 +1,10 @@
+{
+  "rows_dev": 42711,
+  "log_loss_model_only": 0.402592,
+  "log_loss_personal_two_numbers": 0.40244,
+  "log_loss_personal_four_numbers_interest_none": 0.40244,
+  "log_loss_personal_four_numbers_interest_neutral": 0.40244,
+  "max_abs_prediction_difference": 4.311108520377305e-05,
+  "note": "SLAM DEV only (TEST never read). HGB predictions; online per-learner correction, refit every 25 answers. Interest terms with neutral interest must not change any prediction.",
+  "seconds": 17.2
+}

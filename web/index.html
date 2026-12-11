@@ -4,41 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>LexiPath · English to Spanish Adaptive Tutor</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23147780'/%3E%3Cpath d='M20 15v32h25' stroke='white' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F3EA'/%3E%3Cpath d='M20 12v34h24' stroke='%231F1B16' stroke-width='7' fill='none'/%3E%3Ccircle cx='47' cy='46' r='5' fill='%23B3401E'/%3E%3C/svg%3E">
+  <script>
+    /* apply the saved theme and view before the first paint (no flash) */
+    (function () {
+      var t = localStorage.getItem('lexipath_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preload" href="/static/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#screen">Skip to main content</a>
   <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="/" aria-label="LexiPath home">
-        <span class="brand-mark">L<span>·</span></span><span>LexiPath</span>
-      </a>
-      <p class="sidebar-caption">Small steps.<br>Adaptive recall.</p>
-      <div class="journey" aria-label="Learning flow">
-        <div data-step="topics"><span>1</span><p>Chat &amp; topics<small>Interest chat → 6 Spanish themes</small></p></div>
-        <div data-step="diagnostic"><span>2</span><p>Baseline check<small>12 calibration prompts</small></p></div>
-        <div data-step="practice"><span>3</span><p>Adaptive rounds<small>Write · Listen · Speak · Visual</small></p></div>
-        <div data-step="progress"><span>4</span><p>6D Analytics<small>Radar profile &amp; half-life</small></p></div>
-      </div>
+    <aside class="sidebar" aria-label="LexiPath">
+      <a class="brand" href="/" aria-label="LexiPath home">L<span class="brand-mark" aria-hidden="true">·</span><span>LexiPath</span></a>
+      <p class="sidebar-caption">Small steps.<br>Words that stay.</p>
+      <ol class="journey" aria-label="Your path">
+        <li data-step="topics"><span class="num" aria-hidden="true">1</span><p>Chat &amp; topics<small>Tell us what you enjoy</small></p></li>
+        <li data-step="diagnostic"><span class="num" aria-hidden="true">2</span><p>Starting check<small>12 quick words</small></p></li>
+        <li data-step="practice"><span class="num" aria-hidden="true">3</span><p>Practice rounds<small>Write · Listen · Speak · Picture</small></p></li>
+        <li data-step="progress"><span class="num" aria-hidden="true">4</span><p>Your progress<small>Word map &amp; next steps</small></p></li>
+      </ol>
       <div class="sidebar-bottom">
-        <span class="local-icon">⌂</span>
-        <p>100% Local Execution<small>Models, speech ASR, CV vision, and SQLite run offline on your machine.</small></p>
+        <p>Runs fully offline on this computer.</p>
       </div>
     </aside>
     <div class="main-shell">
       <header class="topbar">
-        <span class="edition">English → Spanish · 100 Words · Kademe 2 Multi-Task ML</span>
-        <nav aria-label="Top navigation">
+        <span class="edition">English → Spanish · 100 words<span class="research-only"> · Kademe 2 multi-task ML</span></span>
+        <nav aria-label="Main">
+          <button class="quiet-button" id="dict-button" type="button" hidden>My Dictionary</button>
           <button class="quiet-button" id="how-button" type="button">How It Works</button>
-          <button class="quiet-button" id="home-button" type="button" hidden>Back to Tutor</button>
+          <button class="quiet-button" id="home-button" type="button" hidden>Back to Practice</button>
+          <button class="toggle-button" id="theme-button" type="button" aria-pressed="false">Dark mode</button>
+          <button class="toggle-button" id="research-button" type="button" aria-pressed="false" title="Show the model details behind every choice">Researcher view</button>
           <button class="outline-button" id="new-button" type="button">New Learner</button>
         </nav>
       </header>
-      <main id="screen" tabindex="-1"><div class="loading">Initializing adaptive Spanish models…</div></main>
-      <footer class="page-footer">LexiPath Kademe 2 · 4-Model Committee + Exercise RT Proxy + Ling. Diff Reg + Apriori + 6D Unsupervised + Offline Whisper/DTW &amp; CV k-NN</footer>
+      <main id="screen" tabindex="-1"><div class="loading" role="status">Getting your Spanish tutor ready…</div></main>
+      <footer class="page-footer research-only">LexiPath Kademe 2 · HGB + DKT recall committee · exercise RT proxy · linguistic difficulty · Apriori · 6D unsupervised profile · offline Whisper/DTW &amp; CV k-NN</footer>
     </div>
   </div>
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="error-message" class="error-toast" role="alert" hidden></div>
 </body>
 </html>

@@ -216,9 +216,28 @@ def _review_score(v: dict, priors: dict) -> tuple[float, float, float]:
 
 
 PLAN_GAIN = 12.0
+NEW_SLOTS_MAX = 4          # slots 3-6 can hold a new word (never the first two questions)
+NEW_FIRST_TEST_ORDER = {TEXT: 0, VISUAL: 1, SPEAK: 2, LISTEN: 3}
 
 
-def compute_round_plan(profile: dict, priors: dict, has_visual_queue: bool = False) -> dict:
+def place_new_slots(formats: list[str], n_new: int) -> list[str]:
+    """Categories for the six slots. New words go to slots 3-6 (index >= 2), preferring Writing, then Picture,
+    then Speaking, Listening last. If a new word would still land on Listening while one of the first two
+    slots is Writing, the two formats are swapped (the round keeps its Writing/Listening counts). Mutates
+    `formats` for that swap."""
+    cats = ['review'] * len(formats)
+    later = sorted(range(2, len(formats)), key=lambda i: (NEW_FIRST_TEST_ORDER.get(formats[i], 9), i))
+    for i in later[:max(0, n_new)]:
+        if formats[i] == LISTEN:
+            early_text = next((j for j in range(2) if formats[j] == TEXT), None)
+            if early_text is not None:
+                formats[i], formats[early_text] = formats[early_text], formats[i]
+        cats[i] = 'new'
+    return cats
+
+
+def compute_round_plan(profile: dict, priors: dict, has_visual_queue: bool = False,
+                       max_new: int | None = None, new_paused_reason: str | None = None) -> dict:
     """Compute the 6-slot multimodal Practice Round with one group/learner blending rule.
 
     Both decisions (Writing vs Listening, Review vs New) use the same principle:
@@ -229,6 +248,12 @@ def compute_round_plan(profile: dict, priors: dict, has_visual_queue: bool = Fal
     p_from_group: if profile['soft_groups'] carry each group's 'center_original' (v2.2
     bundle), it is the posterior-weighted mix  sum_g P(g | evidence) * p(center_g)
     (soft assignment); otherwise (v2 / v2.1) it is p(center of the one hard group).
+
+    New words ("learn first, test later"): their cards are shown together at the start of the round, so
+    a new-word slot is never one of the first two questions, and its first test is a Writing (then
+    Picture, Speaking) question rather than Listening, which right after the card would only copy what
+    was just heard and read. At most NEW_SLOTS_MAX new words per round; `max_new` (0 when the learner
+    pauses new words or many words are waiting for review) lowers that.
     """
     conf = max(0.0, min(1.0, float(profile.get('confidence', 0.0))))
     shrunk = profile['shrunk']
@@ -261,7 +286,10 @@ def compute_round_plan(profile: dict, priors: dict, has_visual_queue: bool = Fal
     s_rev_own, ready_own, _ = _review_score(own, priors)
     p_rev = w_group * p_rev_group + conf * _sigmoid(PLAN_GAIN * s_rev_own)
     n_review = max(1, min(5, int(round(6.0 * p_rev))))
-    n_new = 6 - n_review
+    n_new = min(6 - n_review, NEW_SLOTS_MAX)
+    if max_new is not None:
+        n_new = max(0, min(n_new, int(max_new)))
+    n_review = 6 - n_new
 
     # Values used only for the explanation text (same blend as the decisions)
     v = {dim: w_group * grp[dim] + conf * own[dim] for dim in priors}
@@ -270,12 +298,7 @@ def compute_round_plan(profile: dict, priors: dict, has_visual_queue: bool = Fal
     # Interleave core Text & Listen formats into indices [0, 1, 3, 5]; place Speak at 2 and Visual at 4
     core_formats = _interleave(n_text, TEXT, n_listen, LISTEN)
     formats = [core_formats[0], core_formats[1], SPEAK, core_formats[2], VISUAL, core_formats[3]]
-
-    if has_visual_queue:
-        tail_cats = _interleave(max(0, n_review - 1), 'review', n_new, 'new')
-        categories = ['review'] + tail_cats
-    else:
-        categories = _interleave(n_review, 'review', n_new, 'new')
+    categories = place_new_slots(formats, n_new)
 
     slots = [
         {
@@ -311,6 +334,7 @@ def compute_round_plan(profile: dict, priors: dict, has_visual_queue: bool = Fal
         f"Profile Confidence {conf*100:.0f}% (Provisional Group: {group_info.get('title', 'Unassigned')}; "
         f"plan weight {w_group*100:.0f}% group / {conf*100:.0f}% your own answers): "
         f"{mod_driver}; {rev_driver}. Includes 1 Speak and 1 Visual card."
+        + (f" New words paused: {new_paused_reason}." if new_paused_reason else '')
     )
 
     return {
@@ -332,6 +356,7 @@ def compute_round_plan(profile: dict, priors: dict, has_visual_queue: bool = Fal
         'readiness_prior': round(ready_mu, 4),
         'slots': slots,
         'rationale': rationale,
+        'new_paused': new_paused_reason,
     }
 
 
@@ -369,16 +394,19 @@ def compute_word_utility(
         'hesitation_score': round(max(0.0, min(1.0, float(hesitation_score))), 4),
     }
     if category == 'new':
-        # A new word is taught on an intro card right before it is asked, so aim for words the
+        # A new word is taught on a card at the start of the round and asked later, so aim for words the
         # population usually gets right (~0.82): easy, frequent words first, harder ones later.
         lz = math.exp(-((p - NEW_WORD_TARGET_P) ** 2) / (2.0 * (0.20 ** 2)))
-        total_new = lz + 0.5 * coe_b
+        # a word still waiting for its card can already be in the visual queue (missed in the diagnostic,
+        # then a wrong picture pick): it is taught first
+        vis_new = 0.35 if in_visual_queue else 0.0
+        total_new = lz + 0.5 * coe_b + vis_new
         return {
             'total': float(total_new),
             'learning_zone': float(lz),
             'repair_need': 0.0,
             'urgency_bonus': 0.0,
-            'visual_bonus': 0.0,
+            'visual_bonus': vis_new,
             'co_error_bonus': float(0.5 * coe_b),
             **shown,
         }

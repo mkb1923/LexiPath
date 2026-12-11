@@ -34,18 +34,28 @@ def check_offline_readiness(download_whisper_if_missing: bool = False) -> dict:
         scorer.ensure_model_loaded(local_files_only=False)
         cache_exists = any(WHISPER_CACHE.glob('models--*--faster-whisper-*'))
 
-    ready = (not missing) and cache_exists
+    # Small text-embedding model (MiniLM, 23 MB) for the interest model's meaning similarities.
+    from text_embedding import MODEL_DIR, download_model, model_present
+
+    text_model = model_present()
+    if not text_model and download_whisper_if_missing:
+        download_model()
+        text_model = model_present()
+
+    ready = (not missing) and cache_exists and text_model
     return {
         'ready': ready,
         'missing_artifacts': missing,
         'whisper_cache_present': cache_exists,
         'whisper_cache_dir': str(WHISPER_CACHE.relative_to(ROOT)).replace('\\', '/'),
+        'text_embedding_model_present': text_model,
+        'text_embedding_model_dir': str(MODEL_DIR.relative_to(ROOT)).replace('\\', '/'),
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description='Check or provision LexiPath V2 offline models and ASR cache.')
-    parser.add_argument('--download-if-missing', action='store_true', help='Download faster-whisper tiny once if missing.')
+    parser.add_argument('--download-if-missing', action='store_true', help='Download faster-whisper tiny and the MiniLM text-embedding model once if missing.')
     args = parser.parse_args()
     status = check_offline_readiness(download_whisper_if_missing=args.download_if_missing)
     print(json.dumps(status, indent=2))

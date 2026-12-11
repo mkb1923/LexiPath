@@ -8,7 +8,9 @@ Blind sets    : data/v2/interest_utterances_en_holdout.json (original holdout)
 Both blind sets are evaluated once with the final model and never used to choose anything.
 
 Writes:
-  outputs/v2_models/interest_model_v2.joblib  (TF-IDF + lexicon counts -> One-vs-Rest calibrated Logistic Regression)
+  outputs/v2_models/interest_model_v2.joblib  (TF-IDF + lexicon counts + MiniLM meaning similarities
+                                               -> One-vs-Rest calibrated Logistic Regression; plus a fallback
+                                               pipeline without the embedding model)
   outputs/v2_models/interest_model_v2.json    (CV metrics, ablation, keyword baseline, both blind sets, old model on them)
 """
 from __future__ import annotations
@@ -40,6 +42,7 @@ from interest_model import (
 SEED = 42
 N_FOLDS = 5
 C_GRID = [1.0, 2.0, 4.0, 8.0, 16.0, 32.0]
+SEMANTIC_GRID = [1.0, 2.0, 4.0, 8.0]   # weight of the MiniLM meaning-similarity block (chosen by CV only)
 
 
 def scores(y_true: np.ndarray, y_pred: np.ndarray, topics: list[str]) -> dict:
@@ -76,13 +79,15 @@ def reliability(y: np.ndarray, proba: np.ndarray) -> list[dict]:
     return out
 
 
-def cv_predict(texts: list[str], y: np.ndarray, c: float, lexicon_weight: float = 1.0) -> np.ndarray:
+def cv_predict(texts: list[str], y: np.ndarray, c: float, lexicon_weight: float = 1.0,
+               semantic_weight: float = 0.0) -> np.ndarray:
     """Out-of-fold probabilities for every utterance."""
     proba = np.zeros(y.shape, dtype=float)
     arr = np.array(texts, dtype=object)
     lexicon = build_topic_lexicon()
     for train_idx, test_idx in KFold(N_FOLDS, shuffle=True, random_state=SEED).split(arr):
-        model = build_pipeline(c, lexicon_weight, lexicon).fit(list(arr[train_idx]), y[train_idx])
+        model = build_pipeline(c, lexicon_weight, lexicon, semantic_weight=semantic_weight).fit(
+            list(arr[train_idx]), y[train_idx])
         proba[test_idx] = model.predict_proba(list(arr[test_idx]))
     return proba
 
@@ -119,28 +124,44 @@ def main() -> None:
                    'holdout': blind_eval(prev['pipeline'], HOLDOUT_PATH, topics)['model_scores'],
                    'unseen': blind_eval(prev['pipeline'], UNSEEN_PATH, topics)}
 
+    def f1_of(p):
+        return f1_score(y, (p >= DETECT_THRESHOLD).astype(int), average='micro')
+
+    # Full model: C and the semantic weight chosen together by 5-fold CV on the training data only.
     grid = {}
     for c in C_GRID:
-        oof = cv_predict(texts, y, c)
-        grid[c] = {'proba': oof, 'micro_f1': f1_score(y, (oof >= DETECT_THRESHOLD).astype(int), average='micro')}
-    best_c = max(grid, key=lambda c: grid[c]['micro_f1'])
-    oof = grid[best_c]['proba']
+        for sw in SEMANTIC_GRID:
+            oof = cv_predict(texts, y, c, semantic_weight=sw)
+            grid[(c, sw)] = {'proba': oof, 'micro_f1': f1_of(oof)}
+    best_c, best_sw = max(grid, key=lambda k: grid[k]['micro_f1'])
+    oof = grid[(best_c, best_sw)]['proba']
     model_scores = scores(y, (oof >= DETECT_THRESHOLD).astype(int), topics)
+
+    # Fallback without the embedding model (previous v2 design), also the "no semantics" ablation.
+    plain = {}
+    for c in C_GRID:
+        p = cv_predict(texts, y, c)
+        plain[c] = {'proba': p, 'micro_f1': f1_of(p)}
+    plain_c = max(plain, key=lambda c: plain[c]['micro_f1'])
 
     ablation = {}
     for c in C_GRID:
-        p = cv_predict(texts, y, c, lexicon_weight=0.0)
+        p = cv_predict(texts, y, c, lexicon_weight=0.0, semantic_weight=best_sw)
         ablation[c] = scores(y, (p >= DETECT_THRESHOLD).astype(int), topics)
     abl_c = max(ablation, key=lambda c: ablation[c]['micro_f1'])
     baseline_scores = scores(y, keyword_baseline_predict(texts, topics, catalog_keywords()), topics)
 
-    final = build_pipeline(best_c).fit(texts, y)
+    final = build_pipeline(best_c, semantic_weight=best_sw).fit(texts, y)
+    fallback = build_pipeline(plain_c).fit(texts, y)
     holdout = blind_eval(final, HOLDOUT_PATH, topics)
     unseen = blind_eval(final, UNSEEN_PATH, topics)
+    fallback_holdout = blind_eval(fallback, HOLDOUT_PATH, topics)
+    fallback_unseen = blind_eval(fallback, UNSEEN_PATH, topics)
 
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(
-        {'pipeline': final, 'topics': topics, 'threshold': DETECT_THRESHOLD, 'version': INTEREST_MODEL_VERSION, 'C': best_c},
+        {'pipeline': final, 'fallback_pipeline': fallback, 'topics': topics, 'threshold': DETECT_THRESHOLD,
+         'version': INTEREST_MODEL_VERSION, 'C': best_c, 'semantic_weight': best_sw, 'fallback_C': plain_c},
         MODEL_PATH,
         compress=3,
     )
@@ -159,15 +180,25 @@ def main() -> None:
             'multi_topic_utterances': int((y.sum(axis=1) > 1).sum()),
             'provenance': 'Written by the project team with AI assistance; not collected from real learners.',
         },
-        'features': 'TF-IDF word 1-2 grams + TF-IDF char_wb 2-5 grams + 6 topic-lexicon counts (FeatureUnion)',
+        'features': ('TF-IDF word 1-2 grams + TF-IDF char_wb 2-5 grams + 6 topic-lexicon counts + 12 MiniLM '
+                     'meaning similarities (best word-to-lexicon match and sentence-to-topic centroid per topic)'),
+        'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2, quantized ONNX (model_quint8_avx2.onnx, 23 MB), offline',
         'model': 'OneVsRestClassifier(CalibratedClassifierCV(LogisticRegression, sigmoid, cv=3))',
         'threshold': DETECT_THRESHOLD,
         'cv': {'scheme': f'{N_FOLDS}-fold shuffled KFold, seed {SEED}',
-               'C_grid_micro_f1': {str(c): round(float(v['micro_f1']), 4) for c, v in grid.items()},
-               'selected_C': best_c},
+               'grid_micro_f1': {f'C={c},semantic={sw}': round(float(v['micro_f1']), 4) for (c, sw), v in grid.items()},
+               'selected_C': best_c, 'selected_semantic_weight': best_sw},
         'model_oof_scores': model_scores,
         'model_oof_reliability': reliability(y, oof),
         'ablation_no_lexicon': {'selected_C': abl_c, 'scores': ablation[abl_c]},
+        'fallback_no_semantic': {
+            'selected_C': plain_c,
+            'oof_scores': scores(y, (plain[plain_c]['proba'] >= DETECT_THRESHOLD).astype(int), topics),
+            'holdout_scores': fallback_holdout['model_scores'],
+            'unseen_scores': fallback_unseen['model_scores'],
+            'unseen_ci95': fallback_unseen['micro_f1_bootstrap_ci95'],
+            'note': 'Used at runtime only when the embedding model files are missing.',
+        },
         'keyword_baseline_scores': baseline_scores,
         'holdout': holdout,
         'unseen_vocabulary_blind_set': unseen,
@@ -177,8 +208,11 @@ def main() -> None:
     REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps({
         'selected_C': best_c,
+        'selected_semantic_weight': best_sw,
         'cv_micro_f1': model_scores['micro_f1'],
         'cv_no_lexicon_micro_f1': ablation[abl_c]['micro_f1'],
+        'fallback_cv_micro_f1': round(float(plain[plain_c]['micro_f1']), 4),
+        'fallback_unseen_micro_f1': fallback_unseen['model_scores']['micro_f1'],
         'holdout_micro_f1': holdout['model_scores']['micro_f1'],
         'unseen_micro_f1': unseen['model_scores']['micro_f1'],
         'unseen_ci95': unseen['micro_f1_bootstrap_ci95'],

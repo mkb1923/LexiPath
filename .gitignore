@@ -16,9 +16,24 @@ data/raw/
 !data/raw/slam/download_verification*.json
 data/prepared/slam_es_en_500/*.jsonl
 outputs/v2_models/whisper_cache/
+outputs/v2_models/text_embed_minilm/
 outputs/v2_models/supervised_7_benchmark_models.joblib
 tmp/
 archive/
 
 # Paketlenmiş teslim ZIP arşivi (kaynak dosyalar ve PDF raporlar zaten depoda)
 output/submission/
+
+# Ortam değişkenleri, anahtarlar ve sertifikalar
+.env
+.env.*
+*.pem
+*.key
+
+# Sanal ortamlar (alternatif adlar) ve editör/OS dosyaları
+venv/
+env/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

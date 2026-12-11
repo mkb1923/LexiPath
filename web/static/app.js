@@ -1,4 +1,5 @@
-/* LexiPath v2 Variant B (Radar Analitik) English SPA — zero external dependencies */
+/* LexiPath English SPA, theme "Defter ve Mürekkep" — zero external dependencies.
+   Learner view by default; model internals sit behind the Researcher view switch (.research-only). */
 'use strict';
 
 const STORAGE_KEY = 'lexipath_v2_learner_id';
@@ -12,10 +13,10 @@ const TOPIC_PREVIEW_WORD = {
   travel_objects: 'libro',
 };
 const MODE_META = {
-  reverse_translate: { label: 'Write Spanish', short: 'Write', cls: '' },
-  listen: { label: 'Listen & Write', short: 'Listen', cls: 'listen' },
-  speak: { label: 'Speak aloud', short: 'Speak', cls: 'speak' },
-  visual: { label: 'Visual Match', short: 'Visual', cls: 'visual' },
+  reverse_translate: { label: 'Writing', short: 'Writing', cls: '' },
+  listen: { label: 'Listening', short: 'Listening', cls: 'listen' },
+  speak: { label: 'Speaking', short: 'Speaking', cls: 'speak' },
+  visual: { label: 'Picture', short: 'Picture', cls: 'visual' },
 };
 const DIM_LABELS = [
   ['text_accuracy', 'Text'],
@@ -57,6 +58,61 @@ function pct(val) {
   return `${Math.round(Number(val) * 100)}%`;
 }
 
+const ICON_PATHS = {
+  speaker: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="1.5"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none"/>',
+  heartFill: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+};
+
+function icon(name) {
+  const filled = name === 'stop' || name === 'heartFill' || name === 'speaker' || name === 'mic';
+  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name] || ''}</svg>`;
+}
+
+/* Screen-reader announcement (polite live region in index.html) */
+function announce(msg) {
+  const el = document.getElementById('sr-status');
+  if (!el) return;
+  el.textContent = '';
+  setTimeout(() => { el.textContent = msg || ''; }, 60);
+}
+
+/* After a screen change, move keyboard focus to its first meaningful element. */
+function focusFirst(selectors) {
+  for (const sel of selectors) {
+    const el = document.querySelector(sel);
+    if (el && el.offsetParent !== null) {
+      if (!/^(INPUT|BUTTON|A|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
+      // keep the page heading in view: scroll to the top, then only as far as needed to show the element
+      window.scrollTo(0, 0);
+      el.focus({ preventScroll: true });
+      if (el.getBoundingClientRect().bottom > window.innerHeight) el.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+  }
+}
+
+/* A Spanish word set like a dictionary entry: small-caps article, display word, italic gloss. */
+function entryHtml(article, word, gloss, extra = '') {
+  return `
+    <div class="entry">
+      <p class="entry-word" lang="es">${article ? `<span class="entry-article">${esc(article)}</span>` : ''}${esc(word)}</p>
+      ${gloss ? `<p class="entry-gloss">${esc(gloss)}</p>` : ''}
+      ${extra}
+    </div>`;
+}
+
+function daysAgo(d) {
+  if (d === null || d === undefined) return '';
+  const n = Math.round(Number(d));
+  if (n <= 0) return 'today';
+  if (n === 1) return 'yesterday';
+  return `${n} days ago`;
+}
+
 function showError(msg) {
   const toast = document.getElementById('error-message');
   toast.textContent = msg || 'Request failed.';
@@ -78,23 +134,129 @@ async function apiJson(url, options = {}) {
 }
 
 function setSidebarStep(activeKey, completedKeys = []) {
-  document.querySelectorAll('.journey > div').forEach((el) => {
+  document.querySelectorAll('.journey > li').forEach((el) => {
     const key = el.getAttribute('data-step');
     el.classList.toggle('active', key === activeKey);
     el.classList.toggle('done', completedKeys.includes(key));
+    if (key === activeKey) el.setAttribute('aria-current', 'step');
+    else el.removeAttribute('aria-current');
   });
 }
 
 function syncNavButtons() {
   const homeBtn = document.getElementById('home-button');
   const howBtn = document.getElementById('how-button');
-  if (appState.view === 'how') {
-    howBtn.hidden = true;
-    homeBtn.hidden = false;
-  } else {
-    howBtn.hidden = false;
-    homeBtn.hidden = true;
+  const dictBtn = document.getElementById('dict-button');
+  const away = appState.view === 'how' || appState.view === 'dictionary';
+  howBtn.hidden = appState.view === 'how';
+  homeBtn.hidden = !away;
+  // The dictionary belongs to a learner: shown once one is open, hidden while it is the current screen.
+  dictBtn.hidden = !appState.data || appState.view === 'dictionary';
+}
+
+/* -------------------------------------------------------------------------
+ * My Dictionary: every catalog word by topic (status, picture, audio, example)
+ * ------------------------------------------------------------------------- */
+
+const DICT_STATUS = {
+  mastered: 'Mastered',
+  learning: 'Learning',
+  due: 'Review due',
+  new: 'Not met yet',
+  other_topic: 'Other topic',
+};
+
+function dictionaryRowsHtml(words) {
+  return words.map((w) => `
+    <li class="dict-row ${w.status === 'other_topic' ? 'dict-other' : ''}" data-search="${esc(`${w.spanish} ${w.english}`.toLowerCase())}">
+      <img src="${esc(w.image)}" alt="" loading="lazy" class="dict-pic">
+      <div class="dict-main">
+        <p class="dict-word"><span class="dict-article" lang="es">${esc(w.article)}</span> <span lang="es">${esc(w.spanish)}</span>
+          <span class="dict-en">${esc(w.english)}</span></p>
+        <p class="dict-example"><span lang="es">${esc(w.example_es)}</span><br><small>${esc(w.example_en)}</small></p>
+        ${(w.links || []).length ? `<p class="dict-links">Related: ${w.links.map((l) => `<span lang="es">${esc(l.spanish)}</span> (${esc(LINK_LABEL[l.kind] || l.kind)})`).join(' · ')}</p>` : ''}
+      </div>
+      <div class="dict-side">
+        <span class="word-chip ${STATUS_META[w.status]?.cls || 'st-other'}">${esc(DICT_STATUS[w.status] || w.status)}</span>
+        <small>${w.answered ? `${w.answered} answer${w.answered === 1 ? '' : 's'}${w.days_since_seen !== null ? ` · last seen ${daysAgo(w.days_since_seen)}` : ''}` : ''}</small>
+        <button type="button" class="play-button dict-play" data-audio="${esc(w.audio)}" aria-label="Play ${esc(w.spanish)}">${icon('speaker')}</button>
+      </div>
+    </li>`).join('');
+}
+
+async function openDictionary() {
+  if (!appState.data) return;
+  appState.view = 'dictionary';
+  syncNavButtons();
+  setSidebarStep(null, []);
+  const screen = document.getElementById('screen');
+  screen.innerHTML = '<div class="loading" role="status">Opening your dictionary…</div>';
+  let dict;
+  try {
+    dict = await apiJson(`/api/learners/${encodeURIComponent(appState.data.learner.id)}/dictionary`);
+  } catch (err) {
+    screen.innerHTML = `<div class="panel"><h1>Dictionary unavailable</h1><p class="hint">${esc(err.message)}</p></div>`;
+    focusFirst(['#screen h1']);
+    return;
   }
+  const tabs = dict.topics.map((g, i) => `
+    <button type="button" class="dict-tab${i === 0 ? ' active' : ''}" data-topic="${esc(g.topic)}" aria-pressed="${i === 0}">
+      ${esc(g.title)}${g.chosen ? '' : ' <small>(not in your topics)</small>'}</button>`).join('');
+  const sections = dict.topics.map((g, i) => `
+    <section class="dict-topic" data-topic="${esc(g.topic)}" ${i === 0 ? '' : 'hidden'}>
+      <ul class="dict-list">${dictionaryRowsHtml(g.words)}</ul>
+    </section>`).join('');
+  screen.innerHTML = `
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">${esc(appState.data.learner.name)} · ${dict.total} words</p>
+        <h1>My Dictionary</h1>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="dict-tools">
+        <label for="dict-search">Search Spanish or English</label>
+        <input id="dict-search" type="search" placeholder="perro, dog…" autocomplete="off">
+      </div>
+      <div class="dict-tabs" role="group" aria-label="Topics">${tabs}</div>
+      ${sections}
+      <p class="empty-state" id="dict-empty" hidden>No word matches your search.</p>
+    </div>`;
+  focusFirst(['#screen h1']);
+
+  const showTopic = (topic) => {
+    screen.querySelectorAll('.dict-tab').forEach((b) => {
+      const on = b.dataset.topic === topic;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    screen.querySelectorAll('.dict-topic').forEach((s) => { s.hidden = s.dataset.topic !== topic; });
+  };
+  screen.querySelectorAll('.dict-tab').forEach((b) => b.addEventListener('click', () => {
+    document.getElementById('dict-search').value = '';
+    screen.querySelectorAll('.dict-row').forEach((r) => { r.hidden = false; });
+    document.getElementById('dict-empty').hidden = true;
+    showTopic(b.dataset.topic);
+  }));
+  document.getElementById('dict-search').addEventListener('input', (ev) => {
+    const q = ev.target.value.trim().toLowerCase();
+    let shown = 0;
+    screen.querySelectorAll('.dict-topic').forEach((s) => {
+      let any = false;
+      s.querySelectorAll('.dict-row').forEach((r) => {
+        const hit = !q || r.dataset.search.includes(q);
+        r.hidden = !hit;
+        if (hit) { any = true; shown += 1; }
+      });
+      // While searching, every topic with a match is shown; with an empty box, back to the active tab.
+      s.hidden = q ? !any : s.dataset.topic !== screen.querySelector('.dict-tab.active')?.dataset.topic;
+    });
+    document.getElementById('dict-empty').hidden = !q || shown > 0;
+    if (q) announce(shown ? `${shown} word${shown === 1 ? '' : 's'} found` : 'No word matches your search');
+  });
+  screen.querySelectorAll('.dict-play').forEach((b) => b.addEventListener('click', () => {
+    new Audio(b.dataset.audio).play().catch(() => {});
+  }));
 }
 
 /* -------------------------------------------------------------------------
@@ -108,14 +270,14 @@ function learningZoneGaugeSvg(pCorrect) {
   const bandW = 0.20 * 304;
   const starX = 18 + 0.70 * 304;
   return `
-    <svg class="lz-svg" viewBox="0 0 340 44" aria-label="Learning Zone Recall Probability Gauge">
-      <rect x="18" y="16" width="304" height="10" rx="5" fill="#d9e7e6" />
-      <rect x="${bandX.toFixed(1)}" y="14" width="${bandW.toFixed(1)}" height="14" rx="4" fill="#99f6e4" stroke="#0f766e" stroke-width="1" />
-      <line x1="${starX.toFixed(1)}" y1="10" x2="${starX.toFixed(1)}" y2="32" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 2" />
-      <circle cx="${x.toFixed(1)}" cy="21" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
-      <text x="18" y="40" font-size="9.5" fill="#5b7083">0%</text>
-      <text x="${starX.toFixed(1)}" y="9" font-size="9" text-anchor="middle" fill="#0f766e" font-weight="600">p*=70% Learning Zone</text>
-      <text x="322" y="40" font-size="9.5" text-anchor="end" fill="#5b7083">100%</text>
+    <svg class="lz-svg" viewBox="0 0 340 44" role="img" aria-label="Predicted recall ${Math.round(p * 100)}%; target zone 60 to 80%">
+      <rect x="18" y="16" width="304" height="10" rx="5" fill="var(--paper-3)" stroke="var(--rule)" />
+      <rect x="${bandX.toFixed(1)}" y="14" width="${bandW.toFixed(1)}" height="14" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
+      <line x1="${starX.toFixed(1)}" y1="10" x2="${starX.toFixed(1)}" y2="32" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 2" />
+      <circle cx="${x.toFixed(1)}" cy="21" r="7" fill="var(--ink)" stroke="var(--paper-2)" stroke-width="2" />
+      <text x="18" y="40" font-size="9.5" fill="var(--ink-2)">0%</text>
+      <text x="${starX.toFixed(1)}" y="9" font-size="9" text-anchor="middle" fill="var(--accent)" font-weight="700">p*=70% Learning Zone</text>
+      <text x="322" y="40" font-size="9.5" text-anchor="end" fill="var(--ink-2)">100%</text>
     </svg>`;
 }
 
@@ -140,15 +302,15 @@ function radarChartSvg(shrunk, centroid) {
 
   let gridHtml = rings.map((r) => {
     const pts = DIM_LABELS.map((_, i) => pt(i, r).map((v) => v.toFixed(1)).join(',')).join(' ');
-    return `<polygon points="${pts}" fill="none" stroke="#dbe4ed" stroke-width="1" />`;
+    return `<polygon points="${pts}" fill="none" stroke="var(--hair)" stroke-width="1" />`;
   }).join('');
 
   const axesHtml = DIM_LABELS.map(([key, label], i) => {
     const [ax, ay] = pt(i, 1.0);
     const [lx, ly] = pt(i, 1.22);
     return `
-      <line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
-      <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" font-size="10.5" font-weight="600" text-anchor="middle" fill="#18334a">${esc(label)}</text>
+      <line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1" />
+      <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" font-size="10.5" font-weight="600" text-anchor="middle" fill="var(--ink)">${esc(label)}</text>
     `;
   }).join('');
 
@@ -156,13 +318,13 @@ function radarChartSvg(shrunk, centroid) {
   const ownPts = DIM_LABELS.map(([k], i) => pt(i, mapDimRadius(k, shrunk?.[k])).map((v) => v.toFixed(1)).join(',')).join(' ');
 
   return `
-    <svg class="svg-panel" viewBox="0 0 290 272" aria-label="6D Behavioral Profile Radar Chart">
+    <svg class="svg-panel" viewBox="0 0 290 272" role="img" aria-label="6D profile radar: ${DIM_LABELS.map(([k, l]) => `${l} ${Math.round(Number(shrunk?.[k] || 0) * 100)}%`).join(', ')}">
       ${gridHtml}
       ${axesHtml}
-      <polygon points="${centPts}" fill="#f59e0b" fill-opacity="0.12" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3" />
-      <polygon points="${ownPts}" fill="#0f766e" fill-opacity="0.22" stroke="#0f766e" stroke-width="2.2" />
-      <text x="12" y="262" font-size="9.5" fill="#0f766e" font-weight="600">■ Learner (Shrunk 6D)</text>
-      <text x="160" y="262" font-size="9.5" fill="#b45309" font-weight="600">┄ Group Centroid</text>
+      <polygon points="${centPts}" fill="var(--ink-2)" fill-opacity="0.10" stroke="var(--ink-2)" stroke-width="1.8" stroke-dasharray="4 3" />
+      <polygon points="${ownPts}" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="2.2" />
+      <text x="12" y="262" font-size="9.5" fill="var(--accent)" font-weight="700">■ Learner (Shrunk 6D)</text>
+      <text x="160" y="262" font-size="9.5" fill="var(--ink-2)" font-weight="700">┄ Group Centroid</text>
     </svg>`;
 }
 
@@ -172,19 +334,19 @@ function confidenceRingSvg(confidence) {
   const circ = 2 * Math.PI * r;
   const offset = circ * (1 - c);
   return `
-    <svg viewBox="0 0 120 120" width="120" height="120" aria-label="Profile Confidence Gauge">
-      <circle cx="60" cy="60" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="10" />
-      <circle cx="60" cy="60" r="${r}" fill="none" stroke="#0f766e" stroke-width="10"
+    <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Profile confidence ${Math.round(c * 100)}%">
+      <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--paper-3)" stroke-width="10" />
+      <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--accent)" stroke-width="10"
         stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
         stroke-linecap="round" transform="rotate(-90 60 60)" />
-      <text x="60" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#18334a">${Math.round(c * 100)}%</text>
-      <text x="60" y="74" text-anchor="middle" font-size="9.5" fill="#5b7083">Confidence</text>
+      <text x="60" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${Math.round(c * 100)}%</text>
+      <text x="60" y="74" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Confidence</text>
     </svg>`;
 }
 
 function cumulativeChartSvg(chart) {
   if (!chart || !chart.length) {
-    return '<p class="hint">Complete prompts to chart cumulative accuracy.</p>';
+    return '<p class="empty-state">Answer a few questions to see your accuracy over time.</p>';
   }
   const W = 540;
   const H = 150;
@@ -195,13 +357,14 @@ function cumulativeChartSvg(chart) {
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(' ');
   return `
-    <svg class="svg-panel" viewBox="0 0 ${W} ${H}" aria-label="Cumulative Accuracy Chart">
-      <line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="#cbd5e1" />
-      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H - pad}" stroke="#cbd5e1" />
-      <polyline fill="none" stroke="#0f766e" stroke-width="2.4" points="${pts}" />
-      <text x="4" y="${pad + 4}" font-size="10" fill="#5b7083">100%</text>
-      <text x="8" y="${H - pad}" font-size="10" fill="#5b7083">0%</text>
-    </svg>`;
+    <svg class="svg-panel" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy over your answers, now ${Math.round(Number(chart[chart.length - 1].rate) * 100)}%">
+      <line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="var(--chart-grid)" />
+      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H - pad}" stroke="var(--chart-grid)" />
+      <polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="${pts}" />
+      <text x="4" y="${pad + 4}" font-size="10" fill="var(--ink-2)">100%</text>
+      <text x="8" y="${H - pad}" font-size="10" fill="var(--ink-2)">0%</text>
+    </svg>
+    <p class="chart-summary">${chart.length} answers so far; accuracy started at ${Math.round(Number(chart[0].rate) * 100)}% and is now ${Math.round(Number(chart[chart.length - 1].rate) * 100)}%.</p>`;
 }
 
 /* -------------------------------------------------------------------------
@@ -405,9 +568,9 @@ function pictureTurnHtml() {
           <img src="${esc(it.image)}" alt="${esc(it.caption)}">
         </button>
         <div class="board-foot">
-          <span>${esc(it.caption)}</span>
+          <span>${esc(it.caption)}${sig.liked ? ' <span class="liked-label">Liked</span>' : ''}</span>
           <button type="button" class="like-button" data-like="${esc(it.word_id)}" aria-pressed="${sig.liked ? 'true' : 'false'}"
-            aria-label="${sig.liked ? 'Unlike' : 'Like'} ${esc(it.caption)}">${sig.liked ? '♥' : '♡'}</button>
+            aria-label="Like ${esc(it.caption)}">${icon(sig.liked ? 'heartFill' : 'heart')}</button>
         </div>
       </div>`;
   }).join('');
@@ -458,10 +621,9 @@ function renderInterestChat() {
       return `<div class="chat-msg tutor"><span class="chat-avatar" aria-hidden="true">L</span><p>${esc(m.text)}</p></div>`;
     }
     const tags = (m.detected || []).map((d) => `<span class="soft-pill">${esc(topicTitle(d))}</span>`).join('');
-    const icon = m.source === 'pictures' ? '<span class="chat-source">🖼️</span> ' : '';
     return `
       <div class="chat-msg learner">
-        <p>${icon}${esc(m.text)}</p>
+        <p>${esc(m.text)}</p>
         ${m.detected ? `<div class="chat-tags">${tags || '<small>no clear topic</small>'}</div>` : ''}
       </div>`;
   }).join('');
@@ -484,13 +646,13 @@ function renderInterestChat() {
     <p class="eyebrow">Step 1 · Getting to know you</p>
     <h1>Let's get to know each other</h1>
     <p class="lead">
-      Two short questions (type in English) and a few pictures. A supervised <code>TF-IDF + Logistic Regression</code>
-      model reads your answers, a per-learner <code>Gaussian Mixture</code> reads how long you look at each picture,
-      and together they decide which Spanish topics you start with.
+      Two short questions in English and a few pictures. From your answers we pick the Spanish topics you start with.
+      <span class="research-only">A supervised <code>TF-IDF + MiniLM + Logistic Regression</code> model reads the answers; a per-learner
+      <code>Gaussian Mixture</code> reads how long each picture is looked at.</span>
     </p>
     <div class="chat-layout">
       <section class="panel chat-panel" aria-label="Getting to know you">
-        <div class="chat-log" id="chat-log" aria-live="polite">${logHtml}</div>
+        <div class="chat-log" id="chat-log" aria-live="polite" aria-relevant="additions">${logHtml}</div>
         ${chat.status ? `<p class="hint">${esc(chat.status)}</p>` : ''}
         ${bottom}
         ${chat.phase !== 'confirm' ? `
@@ -504,19 +666,37 @@ function renderInterestChat() {
       </aside>
     </div>
     ${zoomItem ? `
-      <div class="board-zoom" role="dialog" aria-label="${esc(zoomItem.caption)}">
+      <div class="board-zoom" role="dialog" aria-modal="true" aria-label="${esc(zoomItem.caption)}">
         <div class="board-zoom-card">
           <img src="${esc(zoomItem.image)}" alt="${esc(zoomItem.caption)}">
           <p>${esc(zoomItem.caption)}</p>
           <div class="action-row">
-            <button type="button" class="primary-button" data-like="${esc(zoomItem.word_id)}">${b.signals[zoomItem.word_id]?.liked ? '♥ Liked' : '♡ Like'}</button>
+            <button type="button" class="primary-button" data-like="${esc(zoomItem.word_id)}" aria-pressed="${b.signals[zoomItem.word_id]?.liked ? 'true' : 'false'}">${icon(b.signals[zoomItem.word_id]?.liked ? 'heartFill' : 'heart')} ${b.signals[zoomItem.word_id]?.liked ? 'Liked' : 'Like'}</button>
             <button type="button" class="secondary-button" id="zoom-close">Close</button>
           </div>
         </div>
       </div>` : ''}`;
 
-  const logEl = document.getElementById('chat-log');
-  if (logEl) logEl.scrollTop = logEl.scrollHeight;
+  if (zoomItem) {
+    focusFirst(['.board-zoom [data-like]']);
+    const closeZoom = () => {
+      stopBoardTimers();
+      const back = b.zoom;
+      b.zoom = null;
+      renderInterestChat();
+      document.querySelector(`[data-zoom="${CSS.escape(back)}"]`)?.focus();
+    };
+    document.querySelector('.board-zoom').addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeZoom(); return; }
+      if (e.key === 'Tab') {  // keep focus inside the dialog
+        const f = [...document.querySelectorAll('.board-zoom button')];
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    document.getElementById('zoom-close').addEventListener('click', closeZoom);
+  }
 
   document.getElementById('chat-skip')?.addEventListener('click', () => {
     stopBoardTimers();
@@ -526,6 +706,11 @@ function renderInterestChat() {
 
   if (chat.phase === 'text') wireChatInput(chat);
   if (chat.phase === 'pictures') wirePictureTurn(b);
+  // after a phase change the old control is gone: keep keyboard focus inside the conversation
+  if (!zoomItem && (!document.activeElement || document.activeElement === document.body)) {
+    if (chat.phase === 'pictures') focusFirst(['.board-card .board-image']);
+    if (chat.phase === 'confirm') focusFirst(['#confirm-name']);
+  }
   if (chat.phase === 'confirm') {
     document.getElementById('confirm-name')?.addEventListener('input', (e) => { appState.learnerName = e.target.value; });
     document.getElementById('confirm-start')?.addEventListener('click', () => createLearner(document.getElementById('confirm-name').value));
@@ -552,9 +737,13 @@ function wirePictureTurn(b) {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       stopBoardTimers();
-      const sig = boardSignal(btn.getAttribute('data-like'));
+      const id = btn.getAttribute('data-like');
+      const inZoom = Boolean(btn.closest('.board-zoom'));
+      const sig = boardSignal(id);
       sig.liked = !sig.liked;
       renderInterestChat();
+      announce(sig.liked ? 'Liked' : 'Like removed');
+      if (!inZoom) document.querySelector(`.board-card [data-like="${CSS.escape(id)}"]`)?.focus();
     });
   });
   document.querySelectorAll('[data-zoom]').forEach((btn) => {
@@ -564,11 +753,6 @@ function wirePictureTurn(b) {
       b.zoomStart = performance.now();
       renderInterestChat();
     });
-  });
-  document.getElementById('zoom-close')?.addEventListener('click', () => {
-    stopBoardTimers();
-    b.zoom = null;
-    renderInterestChat();
   });
   document.getElementById('board-continue')?.addEventListener('click', () => finishPictures(false));
   document.getElementById('board-skip')?.addEventListener('click', () => finishPictures(true));
@@ -603,8 +787,8 @@ function renderOnboarding() {
     const isSelected = appState.selectedTopics.has(t.id);
     const previewWord = TOPIC_PREVIEW_WORD[t.id] || 'gato';
     return `
-      <button type="button" class="topic-card ${isSelected ? 'selected' : ''}" data-topic-id="${esc(t.id)}">
-        <span class="topic-check" aria-hidden="true">✓</span>
+      <button type="button" class="topic-card" data-topic-id="${esc(t.id)}" aria-pressed="${isSelected ? 'true' : 'false'}">
+        <span class="topic-check" aria-hidden="true">✓ Selected</span>
         <span class="topic-art"><img src="/static/visual_es/${esc(previewWord)}.svg" alt=""></span>
         <span class="topic-copy">
           <strong>${esc(t.title)}</strong>
@@ -615,11 +799,11 @@ function renderOnboarding() {
 
   const resumeHtml = appState.learners.length ? `
     <div class="resume-box">
-      <label for="resume-select">Resume existing learner:</label>
+      <label for="resume-select">Continue as:</label>
       <select id="resume-select">
         ${appState.learners.map((l) => `<option value="${esc(l.id)}">${esc(l.name)} (${l.answers} answers)</option>`).join('')}
       </select>
-      <button type="button" class="secondary-button" id="resume-btn">Open Learner</button>
+      <button type="button" class="secondary-button" id="resume-btn">Continue</button>
     </div>` : '';
 
   const fused = appState.interestProfile;
@@ -637,13 +821,14 @@ function renderOnboarding() {
     </div>`;
 
   screen.innerHTML = `
-    <p class="eyebrow">English → Spanish Multimodal Tutor</p>
+    <p class="eyebrow">Step 1 · Your topics</p>
     <h1>Choose your Spanish topics</h1>
     ${chatBanner}
     <p class="lead">
-      Start with a 12-question baseline across your selected themes, then enter adaptive 6-slot rounds combining
-      <strong>Write</strong>, <strong>Listen</strong>, <strong>Speak</strong>, and <strong>Visual Match</strong> powered by
-      monotonic <code>HistGBDT</code>, <code>Extended HLR</code>, 6D <code>K-Means + GMM</code>, <code>faster-whisper + MFCC-DTW</code>, and CV k-NN distractors.
+      A short check of 12 words first, then practice rounds of six questions that adapt to you:
+      writing, listening, speaking and pictures.
+      <span class="research-only">Recall: monotonic <code>HistGBDT</code> + <code>DKT</code>, <code>Extended HLR</code> tail; profile: 6D <code>K-Means + GMM</code>;
+      speech: <code>faster-whisper + MFCC-DTW</code>; picture distractors: CV k-NN.</span>
     </p>
     <div class="panel">
       <div class="name-row">
@@ -651,13 +836,13 @@ function renderOnboarding() {
         <input id="learner-name" type="text" maxlength="40" placeholder="e.g. Alex" value="${esc(appState.learnerName)}">
       </div>
       <div class="topic-actions">
-        <strong>Select 1 to 6 everyday topics (${appState.selectedTopics.size} selected)</strong>
-        <button type="button" class="secondary-button" id="select-all-topics">Select All 6 Topics (100 Words)</button>
+        <strong id="topic-count">Pick 1 to 6 topics · ${appState.selectedTopics.size} selected</strong>
+        <button type="button" class="secondary-button" id="select-all-topics">Select all 6 (100 words)</button>
       </div>
-      <div class="topic-grid">${topicCards}</div>
+      <div class="topic-grid" role="group" aria-labelledby="topic-count">${topicCards}</div>
       <div class="action-row">
-        <button type="button" class="primary-button" id="start-btn">Start 12-Question Diagnostic</button>
-        <p class="hint">100% local offline execution (after one-time setup) · Blind Duolingo TEST evaluated once &amp; frozen.</p>
+        <button type="button" class="primary-button" id="start-btn">Start the 12-word check</button>
+        <p class="hint">Everything runs on this computer.<span class="research-only"> Blind Duolingo TEST evaluated once &amp; frozen.</span></p>
       </div>
       ${resumeHtml}
     </div>`;
@@ -671,10 +856,12 @@ function renderOnboarding() {
       const id = btn.getAttribute('data-topic-id');
       if (appState.selectedTopics.has(id)) {
         if (appState.selectedTopics.size > 1) appState.selectedTopics.delete(id);
+        else announce('At least one topic is needed');
       } else {
         appState.selectedTopics.add(id);
       }
       renderOnboarding();
+      document.querySelector(`.topic-card[data-topic-id="${CSS.escape(id)}"]`)?.focus();
     });
   });
 
@@ -695,6 +882,8 @@ function renderOnboarding() {
       openNewLearnerFlow();
     }
   });
+
+  if (!document.activeElement || document.activeElement === document.body) focusFirst(['#screen h1']);
 
   const resumeBtn = document.getElementById('resume-btn');
   if (resumeBtn) {
@@ -723,18 +912,20 @@ function renderSidebarPanel(data) {
   if (sess.round_plan && sess.round_plan.slots) {
     const items = sess.round_plan.slots.map((s) => {
       const m = MODE_META[s.format] || { short: s.format };
-      const icon = s.state === 'done' ? '✓' : (s.state === 'now' ? '●' : '○');
+      const mark = s.state === 'done' ? '✓' : (s.state === 'now' ? '▸' : '·');
+      const stateTxt = s.state === 'done' ? 'done' : (s.state === 'now' ? 'now' : 'coming up');
       return `
-        <div class="slot-pill ${esc(s.state)}">
-          <span>${icon} #${s.position} ${esc(m.short)}</span>
-          <span>${esc(s.category)}</span>
-        </div>`;
+        <li class="slot-pill ${esc(s.state)}"${s.state === 'now' ? ' aria-current="step"' : ''}>
+          <span><span aria-hidden="true">${mark}</span> ${s.position}. ${esc(m.short)}<span class="sr-only">, ${stateTxt}</span></span>
+          <span>${s.category === 'new' ? 'new word' : 'review'}</span>
+        </li>`;
     }).join('');
     slotHtml = `
       <div class="panel">
-        <h2>Round Plan (6 Slots)</h2>
-        <p class="small-copy">${sess.round_plan.text}W · ${sess.round_plan.listen}L · ${sess.round_plan.speak}S · ${sess.round_plan.visual}V | ${sess.round_plan.review}R / ${sess.round_plan.new}N</p>
-        <div class="slot-list">${items}</div>
+        <h2>This round</h2>
+        ${sess.round_plan.new_paused ? `<p class="small-copy">Review only: ${esc(sess.round_plan.new_paused)}.</p>` : ''}
+        <p class="small-copy research-only">${sess.round_plan.text}W · ${sess.round_plan.listen}L · ${sess.round_plan.speak}S · ${sess.round_plan.visual}V | ${sess.round_plan.review}R / ${sess.round_plan.new}N</p>
+        <ol class="slot-list">${items}</ol>
       </div>`;
   }
 
@@ -745,11 +936,11 @@ function renderSidebarPanel(data) {
     ['Visual', modes.visual],
   ].map(([lbl, st]) => {
     const r = st && st.rate !== null && st.rate !== undefined ? Math.round(st.rate * 100) : 0;
-    const sub = st && st.count ? `${st.correct}/${st.count} (${r}%)` : '0 attempts';
+    const sub = st && st.count ? `${st.correct} of ${st.count} right` : 'not tried yet';
     return `
       <div class="mode-stat">
         <div><span>${lbl}</span><span>${sub}</span></div>
-        <div class="mini-bar"><i style="width:${r}%"></i></div>
+        <div class="mini-bar" aria-hidden="true"><i style="width:${r}%"></i></div>
       </div>`;
   }).join('');
 
@@ -757,18 +948,20 @@ function renderSidebarPanel(data) {
     <aside class="tracking">
       ${slotHtml}
       <div class="panel">
-        <h2>Provisional Group</h2>
-        <div class="profile-label">G${prof.group.number} · ${esc(prof.group.title)}</div>
-        <p class="small-copy">Confidence: <strong>${pct(prof.confidence)}</strong> · Adaptive hint only</p>
+        <h2>Your skills</h2>
+        <div class="research-only">
+          <div class="profile-label">G${prof.group.number} · ${esc(prof.group.title)}</div>
+          <p class="small-copy">Provisional group · confidence <strong>${pct(prof.confidence)}</strong> · adaptive hint only</p>
+        </div>
         ${modeBars}
       </div>
       <div class="panel">
-        <h2>Active Topics</h2>
+        <h2>Your topics</h2>
         <div class="topic-tags">${data.learner.topics.map((t) => `<span>${esc(topicTitle(t))}</span>`).join('')}</div>
         ${data.mastery ? `<p class="small-copy">Words: ${data.mastery.counts.mastered} mastered · ${data.mastery.counts.learning} learning · ${data.mastery.counts.due} due · ${data.mastery.counts.new} new</p>` : ''}
         ${data.learner.interest ? `
-          <h2 style="margin-top:14px">Your Interests</h2>
-          <p class="small-copy">From ${esc((data.learner.interest.modalities || []).map((m) => ({ text_voice: 'chat', visual: 'pictures', in_practice: 'your answers' }[m] || m)).join(' + '))}. Words from your favourite topics get a small priority boost.</p>
+          <h3 style="margin-top:16px">What you enjoy</h3>
+          <p class="small-copy">From ${esc((data.learner.interest.modalities || []).map((m) => ({ text_voice: 'chat', visual: 'pictures', in_practice: 'your answers' }[m] || m)).join(' + '))}. Your favourite topics come up a little more often.</p>
           <div class="interest-bars">${data.learner.topics.map((t) => {
             const v = Number(data.learner.interest.profile?.[t] || 0);
             return `<div class="interest-row"><span class="interest-name">${esc(topicTitle(t))}</span><span class="interest-track"><span class="interest-fill" style="width:${Math.round(v * 100)}%"></span></span><span class="interest-val">${pct(v)}</span></div>`;
@@ -780,28 +973,44 @@ function renderSidebarPanel(data) {
 function renderIntroCard(data) {
   const intro = data.intro_card;
   const sess = data.session;
+  const nowSlot = (sess.round_plan?.slots || []).find((x) => x.state === 'now');
+  const nextMode = nowSlot ? (MODE_META[nowSlot.format]?.short || '') : '';
+  const sp = String(intro.spanish || '').split(' ');
+  const article = sp.length > 1 && ['el', 'la', 'los', 'las'].includes(sp[0]) ? sp[0] : '';
+  const bare = article ? sp.slice(1).join(' ') : intro.spanish;
   return `
     <div class="panel question-card">
       <div class="badge-row">
-        <span class="badge new">${intro.relearn ? 'Introduction Card · Let\'s look again' : 'Introduction Card · First Encounter'}</span>
+        <span class="badge new">${intro.relearn ? 'Let\'s look again' : (intro.study ? `New word ${intro.study_index} of ${intro.study_total}` : 'New word')}</span>
         <span class="badge">${esc(intro.topic)}</span>
-        <span class="badge">Prompt ${sess.position + 1} of ${sess.total}</span>
       </div>
-      <h2>${intro.relearn ? 'This word was missed a few times in a row — here it is again' : 'Meet your new Spanish word before practice'}</h2>
+      <h2 class="screen-title">${intro.relearn ? 'You missed this word a few times, so here it is again' : 'Learn a new word'}</h2>
+      <p class="topic-line">${intro.study
+        ? `Take your time with it. You will be asked about it later in this round (question ${intro.test_position}), without a hint.`
+        : (nextMode ? `Then a ${esc(nextMode.toLowerCase())} question about it.` : 'Then a question about it.')}</p>
       <div class="intro-grid">
         <div class="intro-visual"><img src="${esc(intro.image)}" alt="${esc(intro.english)}"></div>
         <div>
-          <p class="intro-word">${esc(intro.spanish)}</p>
-          <p class="intro-en">${esc(intro.english)}</p>
-          <button type="button" class="play-button" id="intro-play-btn"><span class="speaker">🔊</span> Play Spanish Audio</button>
+          ${entryHtml(article, bare, intro.english)}
+          <button type="button" class="play-button" id="intro-play-btn">${icon('speaker')} Play the word</button>
           <div class="example-sentence">
-            <strong>${esc(intro.example_es)}</strong><br>
+            <strong lang="es">${esc(intro.example_es)}</strong><br>
             <small>${esc(intro.example_en)}</small>
+            ${intro.example_topic ? `<small class="example-tag">Example set in ${esc(topicTitle(intro.example_topic))}, one of your interests</small>` : ''}
           </div>
+          ${wordLinksHtml(intro.links, 'Related words:')}
         </div>
       </div>
-      <button type="button" class="primary-button" id="intro-continue-btn">Continue to Practice Prompt</button>
+      <div class="action-row"><button type="button" class="primary-button" id="intro-continue-btn">${intro.study ? (intro.study_index < intro.study_total ? 'Next new word' : 'Start the questions') : 'Continue to the question'}</button></div>
     </div>`;
+}
+
+const LINK_LABEL = { spelling: 'looks like', meaning: 'close in meaning', picture: 'similar picture' };
+
+function wordLinksHtml(links, title) {
+  if (!links || !links.length) return '';
+  const items = links.map((l) => `<li><span class="link-kind">${esc(LINK_LABEL[l.kind] || l.kind)}</span> <strong lang="es">${esc(l.spanish)}</strong> <small>${esc(l.english)}</small></li>`).join('');
+  return `<div class="word-links"><p>${esc(title)}</p><ul>${items}</ul></div>`;
 }
 
 function renderPredictionBox(q) {
@@ -820,11 +1029,11 @@ function renderPredictionBox(q) {
     : (p.prev_outcome === 1 ? 'Previous attempt: Correct' : 'Previous attempt: Missed');
 
   return `
-    <div class="prediction-card">
+    <div class="prediction-card research-only" aria-label="Why this word (researcher view)">
       <div class="prediction-heading">
         <div>
-          <span class="eyebrow">HistGBDT Recall Forecast + Extended HLR + Multi-Task ML</span>
-          <p style="margin:0;font-size:13.5px;color:#315960">${esc(p.reason)}</p>
+          <p class="eyebrow">Recall forecast · HGB + DKT committee + extended HLR</p>
+          <p class="small-copy" style="margin:0">${esc(p.reason)}</p>
         </div>
         <strong>${pct(p.p_correct)}</strong>
       </div>
@@ -840,11 +1049,11 @@ function renderPredictionBox(q) {
       </div>
       ${coe ? `<div class="hint-banner" style="margin:10px 0 0"><strong>Apriori Co-Error Link:</strong> ${esc(coe.text)}</div>` : ''}
       <details class="prediction-details">
-        <summary>Inspect 4-Model Committee, DAS3H windows &amp; Kademe 2 utility breakdown</summary>
+        <summary>Committee, DAS3H windows &amp; utility breakdown</summary>
         <div class="trace-cols">
           <dl>
             <dt>Reference / Ling Prior</dt><dd>${pct(p.ref_difficulty)} / ${pct(ling.predicted_cold_start_acc)}</dd>
-            <dt>4-Model Committee (HGB/MLP/RF/HLR)</dt><dd>${pct(com.p_hist_gbdt)} · ${pct(com.p_mlp)} · ${pct(com.p_rf)} · ${pct(com.p_hlr)}</dd>
+            <dt>Committee (HGB/DKT/MLP/RF/HLR)</dt><dd>${pct(com.p_hist_gbdt)} · ${pct(com.p_dkt)} · ${pct(com.p_mlp)} · ${pct(com.p_rf)} · ${pct(com.p_hlr)}</dd>
             <dt>Learning Zone / Repair / Urgency</dt><dd>${Number(ut.learning_zone || 0).toFixed(2)} / ${Number(ut.repair_need || 0).toFixed(2)} / ${Number(ut.urgency_bonus || 0).toFixed(2)}</dd>
             <dt>Interest (topic / liked picture / look-alike)</dt><dd>${Number(ut.interest_detail?.topic || 0).toFixed(2)} / +${Number(ut.interest_detail?.favourite || 0).toFixed(2)} / +${Number(ut.interest_detail?.neighbour || 0).toFixed(2)}</dd>
             <dt>Mode focus (this word's weak mode +, strong mode −)</dt><dd>${Number(ut.mode_need || 0) >= 0 ? '+' : ''}${Number(ut.mode_need || 0).toFixed(2)}</dd>
@@ -868,7 +1077,7 @@ function renderTimeWarpBar(data) {
   const offsetLabel = sandboxed ? `+${off.toFixed(2)}d sandbox — real learner untouched` : 'Real-time clock';
   const isNewWord = data.question?.category === 'new';
   return `
-    <div class="time-warp-bar">
+    <div class="time-warp-bar research-only">
       <strong>${sandboxed ? 'Demo Sandbox Active' : 'Demo Time Simulation'} (${esc(offsetLabel)}):</strong>
       <button type="button" class="warp-btn" data-days="0.0416667">+1h</button>
       <button type="button" class="warp-btn" data-days="1">+1d</button>
@@ -877,7 +1086,7 @@ function renderTimeWarpBar(data) {
       <button type="button" class="warp-btn" data-days="30">+30d</button>
       <button type="button" class="warp-btn" data-days="90">+90d</button>
       ${sandboxed ? '<button type="button" class="warp-btn" id="warp-reset-btn">Exit Demo &amp; Reset</button>' : ''}
-      ${isNewWord ? '<small class="small-copy" style="width:100%;margin:2px 0 0;color:#78350f">New unseen word (First encounter) — time simulation accelerates decay on previously seen Review words.</small>' : ''}
+      ${isNewWord ? '<small class="small-copy" style="width:100%;margin:2px 0 0">New unseen word (first encounter): time simulation only affects words seen before.</small>' : ''}
     </div>`;
 }
 
@@ -894,18 +1103,18 @@ function renderHintAndSupportControls(q, noHints = false) {
   const maxed = hint.level >= hint.max_level;
   const hintBoxHtml = items.length ? `
     <div class="hint-box">
-      <strong>Unlocked Hints (${hint.level}/${hint.max_level})</strong>
+      <strong>Hints</strong>
       <ul>${items.map((it) => `<li><span class="hint-tag">${esc(it.label)}:</span> ${esc(it.text)}</li>`).join('')}</ul>
-      <small class="small-copy" style="display:block;margin-top:4px;color:#92400e">${q.mode === 'speak'
-        ? 'Pronunciation tip only — it does not show the word, so a pass still counts as unaided.'
-        : 'Hint active — logged separately as assisted practice (neither a pass nor a miss); LexiPath schedules an unassisted check later.'}</small>
+      <small class="small-copy" style="display:block;margin-top:4px">${q.mode === 'speak'
+        ? 'A pronunciation tip only, so a pass still counts as your own.'
+        : 'An answer with a hint counts as neither right nor wrong. You will see this word again without help.'}</small>
     </div>` : '';
 
   return `
     ${hintBoxHtml}
     <div class="support-actions">
       <button type="button" class="secondary-button" id="hint-btn" ${maxed ? 'disabled' : ''}>
-        💡 ${maxed ? `All Hints Used (${hint.level}/${hint.max_level})` : `Hint (${hint.level}/${hint.max_level})`}
+        ${icon('bulb')} ${maxed ? 'No hints left' : `Get a hint (${hint.max_level - hint.level} left)`}
       </button>
       <button type="button" class="secondary-button" id="dont-know-btn">I don't know</button>
     </div>`;
@@ -920,28 +1129,28 @@ function renderQuestionCard(data) {
   let interactionHtml = '';
   if (q.mode === 'reverse_translate') {
     interactionHtml = `
-      <h2>Translate into Spanish</h2>
-      <p class="topic-line">Topic: ${esc(q.topic)} · Written recall task</p>
+      <h2 class="screen-title">Write it in Spanish</h2>
+      <p class="topic-line">${esc(q.topic)}</p>
       <div class="word-cue">${esc(q.prompt)}</div>
       <form class="answer-form" id="answer-form">
-        <div class="accent-bar">${SPANISH_ACCENTS.map((ch) => `<button type="button" class="accent-key" data-ch="${esc(ch)}">${esc(ch)}</button>`).join('')}</div>
-        <label class="answer-label" for="answer-input">Your Spanish answer:</label>
-        <input id="answer-input" class="answer-input" type="text" autocomplete="off" autofocus placeholder="Type Spanish word...">
-        <button type="submit" class="primary-button">Submit Answer</button>
+        <div class="accent-bar" role="group" aria-label="Insert a Spanish letter">${SPANISH_ACCENTS.map((ch) => `<button type="button" class="accent-key" data-ch="${esc(ch)}" aria-label="Insert ${esc(ch)}">${esc(ch)}</button>`).join('')}</div>
+        <label class="answer-label" for="answer-input">Your answer in Spanish</label>
+        <input id="answer-input" class="answer-input" type="text" autocomplete="off" spellcheck="false" lang="es">
+        <button type="submit" class="primary-button">Check</button>
       </form>`;
   } else if (q.mode === 'listen') {
     interactionHtml = `
-      <h2>Listen carefully and type the Spanish word</h2>
-      <p class="topic-line">Topic: ${esc(q.topic)} · Audio discrimination task</p>
+      <h2 class="screen-title">Listen and write what you hear</h2>
+      <p class="topic-line">${esc(q.topic)}</p>
       <div class="audio-area">
-        <button type="button" class="play-button" id="play-q-audio"><span class="speaker">🔊</span> Play Spanish Pronunciation</button>
-        <span class="audio-note">Replay as many times as you need before typing.</span>
+        <button type="button" class="play-button" id="play-q-audio">${icon('speaker')} Play the word</button>
+        <span class="audio-note">Play it as often as you like.</span>
       </div>
       <form class="answer-form" id="answer-form">
-        <div class="accent-bar">${SPANISH_ACCENTS.map((ch) => `<button type="button" class="accent-key" data-ch="${esc(ch)}">${esc(ch)}</button>`).join('')}</div>
-        <label class="answer-label" for="answer-input">Heard Spanish word:</label>
-        <input id="answer-input" class="answer-input" type="text" autocomplete="off" autofocus placeholder="Type what you heard...">
-        <button type="submit" class="primary-button">Submit Answer</button>
+        <div class="accent-bar" role="group" aria-label="Insert a Spanish letter">${SPANISH_ACCENTS.map((ch) => `<button type="button" class="accent-key" data-ch="${esc(ch)}" aria-label="Insert ${esc(ch)}">${esc(ch)}</button>`).join('')}</div>
+        <label class="answer-label" for="answer-input">The Spanish word you heard</label>
+        <input id="answer-input" class="answer-input" type="text" autocomplete="off" spellcheck="false" lang="es">
+        <button type="submit" class="primary-button">Check</button>
       </form>`;
   } else if (q.mode === 'speak') {
     const st = q.speak_target || {};
@@ -951,47 +1160,48 @@ function renderQuestionCard(data) {
       const lp = sp.last_pronunciation;
       retryBanner = `
         <div class="speak-retry-banner">
-          <strong>Attempt #${sp.tries} needs another try</strong>
-          <p style="margin:6px 0;font-size:13.5px">${esc(lp.feedback)} · ASR heard: <code>${esc(lp.transcript || '—')}</code> (${pct(lp.pronunciation_score)} combined · Whisper ${pct(lp.transcript_score)} · DTW ${pct(lp.acoustic_score)})</p>
-          <p class="small-copy" style="margin:0;color:#831843">Listen to <strong>Hear Model</strong> and try speaking again until you pass${sp.can_skip ? ', or click Move on below.' : '.'}</p>
-          ${sp.can_skip ? `<button type="button" class="secondary-button" id="speak-skip-btn" style="margin-top:10px">Move on (after ${sp.tries} tries)</button>` : ''}
+          <strong>Try ${sp.tries} was not clear enough yet</strong>
+          <p style="margin:6px 0">${esc(lp.feedback)} · We heard: <span lang="es">“${esc(lp.transcript || '—')}”</span><span class="research-only"> (${pct(lp.pronunciation_score)} combined · Whisper ${pct(lp.transcript_score)} · DTW ${pct(lp.acoustic_score)})</span></p>
+          <p class="small-copy" style="margin:0">Play the word again and have another go${sp.can_skip ? ', or move on.' : '.'}</p>
+          ${sp.can_skip ? `<button type="button" class="secondary-button" id="speak-skip-btn" style="margin-top:10px">Move on</button>` : ''}
         </div>`;
     }
     interactionHtml = `
-      <h2>Speak the Spanish word aloud</h2>
-      <p class="topic-line">Topic: ${esc(q.topic)} · Evaluated offline by faster-whisper (es) + MFCC-DTW</p>
+      <h2 class="screen-title">Say it out loud</h2>
+      <p class="topic-line">${esc(q.topic)}<span class="research-only"> · scored offline by faster-whisper (es) + MFCC-DTW</span></p>
       <div class="speak-card">
-        <p style="margin:0;font-size:14px;color:#831843">Meaning: <strong>${esc(st.english)}</strong></p>
-        <p class="speak-prompt-word">${esc(st.article ? `${st.article} ${st.spanish}` : st.spanish)}</p>
+        ${entryHtml(st.article, st.spanish, st.english)}
         <div class="mic-controls">
-          <button type="button" class="play-button" id="play-q-audio"><span class="speaker">🔊</span> Hear Model</button>
-          <button type="button" class="record-btn" id="mic-record-btn">🎙 Start Recording</button>
-          <button type="button" class="secondary-button" id="mic-stop-btn" hidden>⏹ Stop &amp; Score</button>
+          <button type="button" class="play-button" id="play-q-audio">${icon('speaker')} Play the word</button>
+          <button type="button" class="record-btn" id="mic-record-btn">${icon('mic')} Start recording</button>
+          <button type="button" class="secondary-button" id="mic-stop-btn" hidden>${icon('stop')} Stop and check</button>
         </div>
-        <div class="speak-status" id="mic-status">Click "Start Recording", say "${esc(st.spanish)}", then stop to score locally.</div>
+        <div class="speak-status" id="mic-status" aria-live="polite">Press “Start recording”, say the word, then press stop.</div>
       </div>
       ${retryBanner}
-      <details class="prediction-details">
-        <summary>No microphone available? Record typed spelling check (not counted as speaking pass)</summary>
+      <details class="fallback-box">
+        <summary>No microphone, or can't speak right now? Type it instead</summary>
         <form class="answer-form" id="answer-form">
-          <input id="answer-input" class="answer-input" type="text" autocomplete="off" placeholder="Type Spanish spelling check...">
-          <button type="submit" class="secondary-button" style="margin-top:10px;width:100%">Record Typed Spelling Fallback</button>
+          <label class="answer-label" for="answer-input">Type the word (this is not counted as speaking)</label>
+          <input id="answer-input" class="answer-input" type="text" autocomplete="off" spellcheck="false" lang="es">
+          <button type="submit" class="secondary-button" style="margin-top:10px;width:100%">Check spelling</button>
         </form>
       </details>`;
   } else if (q.mode === 'visual') {
     const opts = q.visual_options || [];
     interactionHtml = `
-      <h2>Select the illustration that matches the Spanish word</h2>
-      <p class="topic-line">Topic: ${esc(q.topic)} · Hard-negative distractors picked via 359-D CV Cosine k-NN</p>
-      <div class="word-cue">${esc(q.prompt)}</div>
-      <div class="audio-area" style="margin:12px 0;padding:12px">
-        <button type="button" class="play-button" id="play-q-audio"><span class="speaker">🔊</span> Hear Spanish Word</button>
+      <h2 class="screen-title">Pick the matching picture</h2>
+      <p class="topic-line">${esc(q.topic)}<span class="research-only"> · hard-negative distractors from 359-D CV cosine k-NN</span></p>
+      <div class="word-cue" lang="es">${esc(q.prompt)}</div>
+      <div style="text-align:center;margin:0 0 var(--s3)">
+        <button type="button" class="play-button" id="play-q-audio">${icon('speaker')} Play the word</button>
       </div>
-      <div class="visual-grid-4">
-        ${opts.map((o) => `
-          <button type="button" class="visual-choice-btn${o.eliminated ? ' eliminated' : ''}" data-opt-key="${esc(o.option_key)}" ${o.eliminated ? 'disabled' : ''}>
-            <img src="${esc(o.image)}" alt="Visual candidate">
-            <small>${o.eliminated ? 'Eliminated (50/50)' : 'Select Card'}</small>
+      <div class="visual-grid-4" role="group" aria-label="Pictures">
+        ${opts.map((o, i) => `
+          <button type="button" class="visual-choice-btn${o.eliminated ? ' eliminated' : ''}" data-opt-key="${esc(o.option_key)}" ${o.eliminated ? 'disabled' : ''}
+            aria-label="Picture ${i + 1}: ${esc(o.label || 'picture')}${o.eliminated ? ', ruled out by a hint' : ''}">
+            <img src="${esc(o.image)}" alt="">
+            <small>${o.eliminated ? 'Ruled out' : `Picture ${i + 1}`}</small>
           </button>`).join('')}
       </div>`;
   }
@@ -1000,10 +1210,10 @@ function renderQuestionCard(data) {
     ${renderTimeWarpBar(data)}
     <div class="panel question-card">
       <div class="badge-row">
-        <span class="badge ${esc(meta.cls)}">${esc(meta.label)}</span>
-        <span class="badge ${q.category === 'new' ? 'new' : ''}">${esc(q.category)}</span>
-        ${hasVisualPriority ? '<span class="badge priority">Visual Queue · +0.35 Priority</span>' : ''}
-        ${simOffset > 0 ? '<span class="badge sim">Simulated Clock Active</span>' : ''}
+        <span class="badge">${esc(meta.label)}</span>
+        <span class="badge ${q.category === 'new' ? 'new' : ''}">${q.category === 'new' ? 'New word' : 'Review'}</span>
+        ${hasVisualPriority ? '<span class="badge research-only">Visual queue · +0.35 priority</span>' : ''}
+        ${simOffset > 0 ? '<span class="badge sim">Simulated clock</span>' : ''}
       </div>
       ${interactionHtml}
       ${renderHintAndSupportControls(q, data.session.kind === 'diagnostic')}
@@ -1020,30 +1230,33 @@ function renderFeedbackCard(data) {
   const skipped = f.outcome_kind === 'dont_know' || f.outcome_kind === 'speak_skipped';
   const symbolCls = ok ? '' : ((retriedPass || assistedPass || typedFallback) ? 'assisted' : 'incorrect');
   const symbolChar = (ok || retriedPass || assistedPass) ? '✓' : (typedFallback ? '✎' : '✕');
-  let titleText = ok ? 'Correct!' : 'Keep practicing this word';
+  let titleText = ok ? 'Correct!' : 'Not quite';
   let statusNoteHtml = '';
   if (retriedPass) {
-    titleText = `Pronunciation mastered on attempt #${f.speak_tries || 2}!`;
-    statusNoteHtml = '<div class="hint-banner">Logged as a first-attempt miss (0) in ML history for honest review scheduling while letting you finish once pronounced correctly.</div>';
+    titleText = `Got it on try ${f.speak_tries || 2}!`;
+    statusNoteHtml = '<div class="hint-banner">Well done for sticking with it. Because it took more than one try, this word will come back for practice.</div>';
   } else if (assistedPass) {
     titleText = 'Correct (with hint)';
-    statusNoteHtml = '<div class="hint-banner">Logged separately as assisted practice (does not add a fake miss to SLAM history); LexiPath schedules an unassisted check later.</div>';
+    statusNoteHtml = '<div class="hint-banner">Answers with a hint count as neither right nor wrong. You will see this word again without help.</div>';
   } else if (typedFallback) {
-    titleText = 'Typed spelling fallback recorded (not counted as speaking pass)';
-    statusNoteHtml = `<div class="hint-banner">${f.typed_fallback_matched ? 'Spelling matched cleanly, but typed fallbacks without microphone audio are not logged as a spoken pass or Text/Listen SLAM history.' : 'Typed fallback did not match the target spelling and is not counted as a spoken pass.'}</div>`;
+    titleText = f.typed_fallback_matched ? 'Spelling is right' : 'Spelling is not quite right';
+    statusNoteHtml = `<div class="hint-banner">${f.typed_fallback_matched ? 'Typing does not count as speaking, so this word stays in your speaking practice.' : 'Compare your spelling with the word below.'}</div>`;
   } else if (skipped) {
-    titleText = "Skipped — let's review this word";
+    titleText = "Skipped. Here is the word";
   }
 
   const hintHtml = f.spelling_hint ? `<div class="hint-banner">${esc(f.spelling_hint.text)}</div>` : '';
+  // Personal explanation from this learner's own history with the word (and repeated slips across words).
+  const noteHtml = (f.personal_note || []).length ? `
+    <div class="personal-note"><strong>For you</strong><ul>${f.personal_note.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '';
   let pronHtml = '';
   if (f.pronunciation) {
     const pr = f.pronunciation;
     pronHtml = `
       <div class="pronunciation-card">
-        <strong>Pronunciation Score Breakdown</strong>
-        <p style="margin:6px 0;font-size:14px">${esc(pr.feedback)} · ASR heard: <code>${esc(pr.transcript || '—')}</code></p>
-        <div class="pronunciation-scores">
+        <strong>Your pronunciation: ${pct(pr.pronunciation_score)}</strong>
+        <p style="margin:6px 0">${esc(pr.feedback)} · We heard: <span lang="es">“${esc(pr.transcript || '—')}”</span></p>
+        <div class="pronunciation-scores research-only">
           <div class="pron-stat"><strong>${pct(pr.pronunciation_score)}</strong><small>Combined Score</small></div>
           <div class="pron-stat"><strong>${pct(pr.transcript_score)}</strong><small>Whisper ASR Match</small></div>
           <div class="pron-stat"><strong>${pct(pr.acoustic_score)}</strong><small>MFCC-DTW Acoustic</small></div>
@@ -1055,23 +1268,29 @@ function renderFeedbackCard(data) {
   const aft = f.history_update?.after?.word || { count: 0, correct: 0 };
   const slamNote = f.slam_history_updated === false ? 'Unchanged (non-SLAM modality separated)' : 'Updated causally for next step';
 
+  const exp = String(f.expected_with_article || f.expected || '').split(' ');
+  const expArticle = exp.length > 1 && ['el', 'la', 'los', 'las'].includes(exp[0]) ? exp[0] : '';
+  const expWord = expArticle ? exp.slice(1).join(' ') : (f.expected_with_article || f.expected);
   return `
     <div class="panel question-card">
-      <div class="feedback-symbol ${symbolCls}">${symbolChar}</div>
-      <h2 class="feedback-title">${esc(titleText)}</h2>
-      <p class="submitted">Your response: <strong>${esc(f.submitted)}</strong></p>
+      <div class="feedback-head">
+        <div class="feedback-symbol ${symbolCls}" aria-hidden="true">${symbolChar}</div>
+        <h2 class="feedback-title" id="feedback-title">${esc(titleText)}</h2>
+      </div>
+      <p class="submitted">You answered: <strong lang="es">${esc(f.submitted)}</strong></p>
       ${statusNoteHtml}
       ${hintHtml}
+      ${noteHtml}
       ${pronHtml}
-      <p class="expected-word">${esc(f.expected_with_article || f.expected)}</p>
-      <p class="translation">${esc(f.english || '')}</p>
-      <button type="button" class="play-button" id="play-fb-audio"><span class="speaker">🔊</span> Listen to Native Spanish</button>
+      ${entryHtml(expArticle, expWord, f.english || '', ok ? '<span class="ink-stroke" aria-hidden="true"></span>' : '')}
+      <button type="button" class="play-button" id="play-fb-audio">${icon('speaker')} Play the word</button>
       <div class="example-sentence">
-        <strong>${esc(f.example)}</strong><br>
+        <strong lang="es">${esc(f.example)}</strong><br>
         ${f.example_en ? `<small>${esc(f.example_en)}</small>` : ''}
       </div>
-      ${f.deferred ? '<p class="hint-banner">Deferred for the rest of this round (2 misses on the same item) so you can revisit it smoothly next round.</p>' : ''}
-      <div class="history-update">
+      ${wordLinksHtml(f.links, 'Easy to mix up with:')}
+      ${f.deferred ? '<p class="hint-banner">We will leave this word for now and bring it back next round.</p>' : ''}
+      <div class="history-update research-only">
         <div class="history-table-wrap">
           <table>
             <thead><tr><th>Causal Update</th><th>Before</th><th>After Answer</th></tr></thead>
@@ -1085,12 +1304,51 @@ function renderFeedbackCard(data) {
       ${data.interest_check ? `
         <div class="interest-check" id="interest-check">
           <span>Are you enjoying <strong>${esc(data.interest_check.title)}</strong> words?</span>
-          <button type="button" class="secondary-button" data-interest-like="1">👍 Yes, more please</button>
-          <button type="button" class="secondary-button" data-interest-like="0">👎 Not really</button>
+          <button type="button" class="secondary-button" data-interest-like="1">Yes, more please</button>
+          <button type="button" class="secondary-button" data-interest-like="0">Not really</button>
         </div>` : ''}
       <div class="action-row">
-        <button type="button" class="primary-button" id="next-step-btn">${f.last_question ? 'View Round Analytics →' : 'Next Prompt →'}</button>
+        <button type="button" class="primary-button" id="next-step-btn">${f.last_question ? 'See how the round went' : 'Next question'}</button>
       </div>
+    </div>`;
+}
+
+function interestCurveSvg(topic) {
+  const pts = topic.points || [];
+  const W = 260;
+  const H = 70;
+  if (pts.length < 2) return '<p class="small-copy">Not enough answers in this topic yet.</p>';
+  const xy = pts.map((p, i) => `${(6 + (i / (pts.length - 1)) * (W - 12)).toFixed(1)},${(H - 6 - p[1] * (H - 12)).toFixed(1)}`).join(' ');
+  const baseY = (H - 6 - topic.base * (H - 12)).toFixed(1);
+  return `
+    <svg class="svg-panel" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(topic.title)} interest went from ${pct(pts[0][1])} to ${pct(topic.now)}">
+      <line x1="6" y1="${baseY}" x2="${W - 6}" y2="${baseY}" stroke="var(--chart-grid)" stroke-dasharray="3 3" />
+      <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${xy}" />
+    </svg>`;
+}
+
+function interestLoopHtml(data) {
+  const tr = data.interest_trace;
+  if (!tr) return '';
+  const pm = data.progress?.personal_memory || {};
+  const rows = Object.values(tr.topics).map((t) => {
+    const pts = t.points || [];
+    const succ = pts.filter((p) => p[2] === 'success').length;
+    const strug = pts.filter((p) => p[2] === 'struggle').length;
+    return `
+      <div>
+        <h3>${esc(t.title)} <small class="hint">now ${pct(t.now)} · individual level ${pct(t.base)}</small></h3>
+        ${interestCurveSvg(t)}
+        <p class="small-copy">${succ} successes fed it, ${strug} misses drained it; between sessions it drifts back to the individual level (half-life ${tr.half_life_days} days).</p>
+      </div>`;
+  }).join('');
+  return `
+    <div class="panel research-only" style="margin-top:var(--s5)">
+      <h2>Interest ↔ knowledge loop</h2>
+      <p class="small-copy">Interest is traced per topic (interest_state.py). Effect of interest on this learner's memory (personal_memory.py):
+        c = ${Number(pm.c || 0).toFixed(3)} (recall), d = ${Number(pm.d || 0).toFixed(3)} (forgetting) · ${esc(pm.interest_effect || '')}.
+        Implicit signals logged only: ${tr.signals_logged}.</p>
+      <div class="summary-grid" style="margin-top:var(--s3)">${rows}</div>
     </div>`;
 }
 
@@ -1108,23 +1366,23 @@ function renderSummaryScreen(data) {
   if (data.visual) {
     const v = data.visual;
     visualSection = `
-      <div class="panel" style="margin-top:20px">
-        <h2>Post-Round CV Visual Discrimination</h2>
-        <p class="hint">${esc(v.reason)}</p>
-        <p style="font-size:18px;margin:10px 0">Which card matches <strong>${esc(v.prompt)}</strong>? ${v.audio ? '<button type="button" class="play-button" id="play-vis-audio" style="margin-left:10px;padding:6px 12px;font-size:13.5px"><span class="speaker">🔊</span> Hear Word</button>' : ''}</p>
-        <div class="visual-grid-4">
-          ${v.options.map((o) => `
-            <button type="button" class="visual-choice-btn" data-vis-id="${esc(o.id)}" ${v.answered ? 'disabled' : ''}>
+      <div class="panel" style="margin-top:var(--s5)">
+        <h2>Extra picture practice</h2>
+        <p class="hint research-only">${esc(v.reason)}</p>
+        <p style="font-size:18px;margin:10px 0">Which picture matches <strong lang="es">${esc(v.prompt)}</strong>? ${v.audio ? `<button type="button" class="play-button" id="play-vis-audio">${icon('speaker')} Play the word</button>` : ''}</p>
+        <div class="visual-grid-4" role="group" aria-label="Pictures">
+          ${v.options.map((o, i) => `
+            <button type="button" class="visual-choice-btn" data-vis-id="${esc(o.id)}" ${v.answered ? 'disabled' : ''} aria-label="Picture ${i + 1}${o.english || o.label ? `: ${esc(o.english || o.label)}` : ''}">
               <img src="${esc(o.image)}" alt="">
-              <small>${v.answered && o.id === v.expected ? `✓ ${esc(v.target_word)}${v.english ? ` (${esc(v.english)})` : ''}` : 'Choose'}</small>
+              <small>${v.answered && o.id === v.expected ? `✓ ${esc(v.target_word)}${v.english ? ` (${esc(v.english)})` : ''}` : `Picture ${i + 1}`}</small>
             </button>`).join('')}
         </div>
-        ${v.answered ? `<p class="${v.correct ? 'result-ok' : 'result-error'}">${v.correct ? `Correct! "${esc(v.target_word)}" (${esc(v.english || '')}) needs no extra review for now.` : `Expected "${esc(v.target_word)}" (${esc(v.english || '')}). Queued (+0.35 bonus) for reinforcement.`} Example: ${esc(v.example)}</p>` : ''}
+        ${v.answered ? `<p class="${v.correct ? 'result-ok' : 'result-error'}" role="status">${v.correct ? `Correct! “${esc(v.target_word)}” (${esc(v.english || '')}) needs no extra review for now.` : `Not quite: it was “${esc(v.target_word)}” (${esc(v.english || '')}). It will come back for practice.`} <span lang="es">${esc(v.example)}</span></p>` : ''}
       </div>`;
   } else if (!diagNeeded) {
     visualSection = `
       <div class="action-row" style="margin-top:16px">
-        <button type="button" class="secondary-button" id="open-visual-btn">Launch Extra CV Visual Practice on Missed Words</button>
+        <button type="button" class="secondary-button" id="open-visual-btn">Extra picture practice on missed words</button>
       </div>`;
   }
 
@@ -1132,19 +1390,23 @@ function renderSummaryScreen(data) {
     <div class="panel">
       <div class="summary-intro">
         <div>
-          <p class="eyebrow">${sess.kind === 'diagnostic' ? '12-Question Diagnostic Complete' : `Practice Round ${sess.round_number} Complete`}</p>
-          <h1>${esc(data.learner.name)}'s Adaptive Analytics</h1>
-          <p class="hint">${esc(prog.guidance.text)}</p>
+          <p class="eyebrow">${sess.kind === 'diagnostic' ? 'Starting check done' : `Round ${sess.round_number} done`}</p>
+          <h1>${sess.kind === 'diagnostic' ? `Nice start, ${esc(data.learner.name)}` : `How round ${sess.round_number} went, ${esc(data.learner.name)}`}</h1>
+          <p>${esc(prog.guidance.text)}</p>
+          ${sess.kind === 'diagnostic' && data.diagnostic_estimate ? `<p class="small-copy">Starting level from your adaptive baseline: you probably already know about <strong>${data.diagnostic_estimate.known_estimate} of ${data.diagnostic_estimate.topic_words}</strong> words in your topics (estimate from ${data.diagnostic_estimate.answers} answers; it sharpens as you practise).</p>` : ''}
+          ${prog.personal_memory && prog.personal_memory.n >= 5 ? `<p class="small-copy">How fast you forget: <strong>${esc(prog.personal_memory.forgetting)}</strong>. Reviews are timed to it.${prog.personal_memory.interest_effect && !/not enough|no clear/.test(prog.personal_memory.interest_effect) ? ` It looks like ${esc(prog.personal_memory.interest_effect)}.` : ''}<span class="research-only"> Recall vs. model: ${esc(prog.personal_memory.recall_vs_model)} (n=${prog.personal_memory.n}).</span></p>` : ''}
         </div>
-        <div class="score-large">${sess.correct}/${sess.total}<small>${sess.helped ? `+${sess.helped} with help · ` : ''}${prog.total} recall answers (${pct(prog.rate)} accuracy; answers right after an intro card or with help not counted)</small></div>
+        <div class="score-large" aria-label="${sess.correct} of ${sess.total} right on your own this round">${sess.correct}/${sess.total}<small>right on your own this round${sess.helped ? `, ${sess.helped} more with help` : ''}.<span class="research-only"> All time: ${prog.total} recall answers, ${pct(prog.rate)} right (answers right after a new-word card or with help are not counted).</span></small></div>
       </div>
       <div class="action-row">
-        <button type="button" class="primary-button" id="start-next-round-btn">${sess.kind === 'diagnostic' ? 'Start Adaptive Practice Round 1 (6 Slots)' : `Start Practice Round ${sess.round_number + 1}`}</button>
-        <a class="secondary-button" href="/api/learners/${encodeURIComponent(data.learner.id)}/export">Export Learner JSON</a>
+        <button type="button" class="primary-button" id="start-next-round-btn">${sess.kind === 'diagnostic' ? 'Start practice round 1' : `Start round ${sess.round_number + 1}`}</button>
+        <label class="check-label"><input type="checkbox" id="no-new-words"> No new words this round (review only)</label>
+        <a class="secondary-button" href="/api/learners/${encodeURIComponent(data.learner.id)}/export" download>Download my progress</a>
       </div>
+      <p class="small-copy">Next round: ${preview.slots.map((x) => `${(MODE_META[x.format]?.short || x.format).toLowerCase()}`).join(', ')} · ${preview.review} review${preview.review === 1 ? '' : 's'}, ${preview.new} new word${preview.new === 1 ? '' : 's'}.${preview.new_paused ? ` No new words for now: ${esc(preview.new_paused)}.` : ''}</p>
     </div>
 
-    <div class="summary-grid">
+    <div class="summary-grid research-only">
       <div class="panel">
         <h2>6D Behavioral Profile &amp; Cluster Position</h2>
         <p class="hint">Empirical-Bayes shrunk profile vs. <strong>G${prof.group.number}: ${esc(prof.group.title)}</strong> centroid.</p>
@@ -1180,19 +1442,20 @@ function renderSummaryScreen(data) {
     </div>
 
     ${visualSection}
+    ${interestLoopHtml(data)}
 
     <div class="summary-grid">
       <div class="panel">
-        <h2>Cumulative Accuracy Trajectory</h2>
+        <h2>Accuracy over time</h2>
         ${cumulativeChartSvg(prog.chart)}
       </div>
       <div class="panel">
-        <h2>Recent Attempts</h2>
+        <h2>Recent answers</h2>
         <ul class="recent-list">
           ${prog.recent.map((r) => `
             <li>
-              <span><strong>${esc(r.word)}</strong> (${esc(MODE_META[r.format]?.short || r.format)}) ${r.time_simulated ? '<span class="badge sim">Sim Clock</span>' : ''}</span>
-              <span class="${r.correct ? 'result-ok' : (r.helped ? '' : 'result-error')}">${r.correct ? 'Correct' : (r.helped ? 'With help' : 'Missed')}${r.after_intro ? ' · after intro card' : ''}</span>
+              <span><strong lang="es">${esc(r.word)}</strong> · ${esc(MODE_META[r.format]?.short || r.format)} ${r.time_simulated ? '<span class="badge sim">Simulated clock</span>' : ''}</span>
+              <span class="${r.correct ? 'result-ok' : (r.helped ? 'result-help' : 'result-error')}">${r.correct ? '✓ Right' : (r.helped ? '~ With help' : '✕ Missed')}${r.after_intro ? ' · just after the new-word card' : ''}</span>
             </li>`).join('')}
         </ul>
       </div>
@@ -1321,7 +1584,7 @@ function wireTutorEvents(data) {
     if (recBtn && stopBtn) {
       recBtn.addEventListener('click', async () => {
         if (!navigator.mediaDevices?.getUserMedia) {
-          showError('Browser microphone capture unavailable; use the typed fallback below.');
+          showError('No microphone available here. Use “Type it instead” below.');
           return;
         }
         try {
@@ -1333,7 +1596,7 @@ function wireTutorEvents(data) {
           rec.onstop = async () => {
             stream.getTracks().forEach((t) => t.stop());
             const blob = new Blob(appState.recordedChunks, { type: rec.mimeType || 'audio/webm' });
-            statusEl.textContent = 'Evaluating speech locally with faster-whisper + MFCC-DTW...';
+            statusEl.textContent = 'Checking your pronunciation…';
             const fd = new FormData();
             fd.append('audio', blob, 'speech.webm');
             fd.append('question_id', q.id);
@@ -1352,7 +1615,9 @@ function wireTutorEvents(data) {
           rec.start();
           recBtn.hidden = true;
           stopBtn.hidden = false;
-          statusEl.textContent = 'Recording... speak clearly into your microphone, then click Stop & Score.';
+          recBtn.classList.add('recording');
+          statusEl.textContent = 'Recording. Say the word, then press “Stop and check”.';
+          stopBtn.focus();
         } catch (err) {
           showError(`Microphone access error: ${err.message}`);
         }
@@ -1400,7 +1665,8 @@ function wireTutorEvents(data) {
       if (appState.busy) return;
       appState.busy = true;
       try {
-        appState.data = await apiJson(`/api/learners/${encodeURIComponent(data.learner.id)}/round`, { method: 'POST', body: '{}' });
+        const noNew = Boolean(document.getElementById('no-new-words')?.checked);
+        appState.data = await apiJson(`/api/learners/${encodeURIComponent(data.learner.id)}/round`, { method: 'POST', body: JSON.stringify({ no_new_words: noNew }) });
         renderTutor();
       } catch (err) { showError(err.message); }
       finally { appState.busy = false; }
@@ -1450,20 +1716,22 @@ function wordMapHtml(data) {
       const modeTxt = Object.entries(w.modes || {}).map(([k, v]) => `${MODE_META[k]?.short || k} ${v.correct}/${v.n}`).join(', ');
       const missing = w.status !== 'new' ? (w.missing_modes || []) : [];
       const tip = `${w.english}${w.p_now !== null ? ` · recall now ${pct(w.p_now)}` : ''}${modeTxt ? ` · ${modeTxt}` : ''}${missing.length ? ` · still needed: ${missing.map((k) => MODE_META[k]?.short || k).join(' + ')}` : ''}`;
-      const flag = missing.length ? `<sup class="chip-missing">${missing.map((k) => (MODE_META[k]?.short || k)[0]).join('')}</sup>` : '';
-      return `<span class="word-chip ${meta.cls}" title="${esc(tip)}">${esc(w.spanish)}${flag}</span>`;
+      const flag = missing.length ? `<sup class="chip-missing" aria-hidden="true">${missing.map((k) => (MODE_META[k]?.short || k)[0]).join('')}</sup>` : '';
+      const srTxt = `${meta.label}${missing.length ? `, still needs ${missing.map((k) => MODE_META[k]?.short || k).join(' and ')}` : ''}`;
+      return `<li class="word-chip ${meta.cls}" title="${esc(tip)}"><span lang="es">${esc(w.spanish)}</span>${flag}<span class="sr-only">: ${esc(srTxt)}</span></li>`;
     }).join('');
     return `
       <div class="wordmap-topic">
         <div class="wordmap-head"><strong>${esc(topicTitle(t))}</strong><small>${st.mastered || 0}/${st.total || 0} mastered</small></div>
-        <div class="wordmap-chips">${chips}</div>
+        <ul class="wordmap-chips" style="list-style:none;margin:0;padding:0">${chips}</ul>
       </div>`;
   }).join('');
   const legend = Object.entries(STATUS_META).map(([k, v]) => `<span class="word-chip ${v.cls}">${esc(v.label)} · ${m.counts[k] || 0}</span>`).join('');
   return `
     <div class="panel wordmap" style="margin-top:20px">
-      <h2>Your Word Map</h2>
-      <p class="small-copy">Status from the recall model right now: mastered = passed separately in Writing and Listening (last answer in each correct), at least 2 correct answers and a predicted recall of 80%+ one week from now; a small W or L on a word marks the mode it still needs; review due = predicted recall under 70% now.</p>
+      <h2>Your word map</h2>
+      <p class="small-copy">A word is <strong>mastered</strong> when you know it both in writing and by ear, also a day later. <strong>Review due</strong> means it is fading and will come back soon. A small W or L marks the skill a word still needs (Writing or Listening). Every word, with picture and sound, is in My Dictionary.</p>
+      <details class="research-only small-copy"><summary>Exact rule</summary>Status from the recall model now (the weaker of Writing and Listening counts): mastered = passed separately in Writing and Listening (last answer in each correct), recalled correctly at least a day after first meeting the word, and predicted recall of 80%+ one week from now; review due = predicted recall under 70% now.</details>
       <div class="wordmap-legend">${legend}</div>
       ${rows}
     </div>`;
@@ -1495,9 +1763,14 @@ function topicSuggestionHtml(data) {
     <div class="welcome-card topic-suggest">
       <div>
         <strong>Ready for something new?</strong>
-        <p>You have mastered half of ${esc(t.because_of.join(', '))}. ${t.interest ? `Based on your interests, ` : ''}I suggest adding <strong>${esc(t.title)}</strong>.</p>
+        <p>You have mastered half of ${esc(t.because_of.join(', '))}. ${(t.options || []).length > 1 ? 'Pick your next topic:' : `${t.interest ? 'Based on your interests, ' : ''}I suggest adding <strong>${esc(t.title)}</strong>.`}</p>
       </div>
-      <button type="button" class="primary-button" id="add-topic-btn" data-topic="${esc(t.topic)}">Add ${esc(t.title)}</button>
+      <div class="action-row" style="margin:0">
+        ${(t.options && t.options.length ? t.options : [{ topic: t.topic, title: t.title }]).map((o, i) => `
+          <button type="button" class="${i === 0 ? 'primary-button' : 'secondary-button'} add-topic-btn" data-topic="${esc(o.topic)}">
+            Add ${esc(o.title)}${o.why ? `<span class="sr-only">, ${esc(o.why)}</span>` : ''}</button>
+          ${o.why ? `<small class="hint">${esc(o.why)}</small>` : ''}`).join('')}
+      </div>
     </div>`;
 }
 
@@ -1507,18 +1780,18 @@ function wireProgressExtras(data) {
     if (card) appState.welcomeSeen.add(card.getAttribute('data-welcome-key'));
     renderTutor();
   });
-  document.getElementById('add-topic-btn')?.addEventListener('click', async (e) => {
+  document.querySelectorAll('.add-topic-btn').forEach((btn) => btn.addEventListener('click', async (e) => {
     if (appState.busy) return;
     appState.busy = true;
     try {
       appState.data = await apiJson(`/api/learners/${encodeURIComponent(data.learner.id)}/topics`, {
         method: 'POST',
-        body: JSON.stringify({ add: e.currentTarget.getAttribute('data-topic') }),
+        body: JSON.stringify({ add: btn.getAttribute('data-topic') }),
       });
       renderTutor();
     } catch (err) { showError(err.message); }
     finally { appState.busy = false; }
-  });
+  }));
 }
 
 function renderTutor() {
@@ -1543,11 +1816,16 @@ function renderTutor() {
     screen.innerHTML = welcomeBackHtml(data) + topicSuggestionHtml(data) + renderSummaryScreen(data) + wordMapHtml(data);
     wireTutorEvents(data);
     wireProgressExtras(data);
+    if (data.visual?.answered) focusFirst(['.panel [role="status"]', '#screen h1']);
+    else focusFirst(['#screen h1']);
     return;
   }
 
   const pctProg = Math.round((sess.position / Math.max(1, sess.total)) * 100);
-  const titleText = sess.kind === 'diagnostic' ? 'Baseline Diagnostic' : `Adaptive Practice Round ${sess.round_number}`;
+  const titleText = sess.kind === 'diagnostic' ? 'Starting check' : `Practice round ${sess.round_number}`;
+  // On the feedback screen the answered question is already counted, so show its own number.
+  const shownNo = data.stage === 'feedback' ? Math.max(1, sess.position) : Math.min(sess.total, sess.position + 1);
+  const studying = data.stage === 'intro' && data.intro_card?.study;
   const mainBody = data.stage === 'intro'
     ? renderIntroCard(data)
     : (data.stage === 'feedback' ? renderFeedbackCard(data) : renderQuestionCard(data));
@@ -1558,9 +1836,9 @@ function renderTutor() {
         <p class="eyebrow">${esc(data.learner.name)} · English → Spanish</p>
         <h1>${esc(titleText)}</h1>
       </div>
-      <span class="counter">Prompt ${Math.min(sess.total, sess.position + 1)} / ${sess.total}</span>
+      <span class="counter">${studying ? `New word ${data.intro_card.study_index} of ${data.intro_card.study_total}` : `Question ${shownNo} of ${sess.total}`}</span>
     </div>
-    <div class="progress-track"><div class="progress-fill" style="width:${pctProg}%"></div></div>
+    <div class="progress-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${sess.total}" aria-valuenow="${sess.position}"><div class="progress-fill" style="width:${pctProg}%"></div></div>
     ${data.notice ? `<div class="hint-banner">${esc(data.notice)}</div>` : ''}
     ${welcomeBackHtml(data)}
     ${data.stage === 'question' && sess.position === 0 ? topicSuggestionHtml(data) : ''}
@@ -1571,6 +1849,26 @@ function renderTutor() {
 
   wireTutorEvents(data);
   wireProgressExtras(data);
+
+  if (data.stage === 'feedback' && data.feedback) {
+    const f = data.feedback;
+    const word = f.expected_with_article || f.expected || '';
+    const title = document.getElementById('feedback-title')?.textContent || '';
+    announce(Number(f.correct) === 1 ? `${title} ${word}.` : `${title}. The word is ${word}${f.english ? `, ${f.english}` : ''}.`);
+    focusFirst(['#feedback-title']);
+  } else if (data.stage === 'question') {
+    const q = data.question || {};
+    const prompts = {
+      reverse_translate: `Question ${shownNo}. Write in Spanish: ${q.prompt || ''}`,
+      listen: `Question ${shownNo}. Listen and write the word.`,
+      speak: `Question ${shownNo}. Say the word out loud.`,
+      visual: `Question ${shownNo}. Pick the picture for ${q.prompt || ''}.`,
+    };
+    announce(prompts[q.mode] || `Question ${shownNo}.`);
+    focusFirst(['#answer-input:not([hidden])', '#play-q-audio', '.screen-title']);
+  } else {
+    focusFirst(['.screen-title', '#screen h1']);
+  }
 }
 
 async function openHowItWorks() {
@@ -1578,7 +1876,7 @@ async function openHowItWorks() {
   syncNavButtons();
   setSidebarStep(null, []);
   const screen = document.getElementById('screen');
-  screen.innerHTML = '<div class="loading">Loading benchmark metrics and architecture diagrams…</div>';
+  screen.innerHTML = '<div class="loading" role="status">Loading how LexiPath works…</div>';
   try {
     if (!appState.how) {
       appState.how = await apiJson('/api/system');
@@ -1595,7 +1893,8 @@ async function openHowItWorks() {
         </div>
         <h3 style="margin-top:8px">${esc(d.title)}</h3>
         <p class="hint">${esc(d.subtitle)}</p>
-        <img src="${esc(d.svg_url)}" alt="${esc(d.title)}" loading="lazy">
+        <a href="${esc(d.svg_url)}" target="_blank" rel="noopener"><img src="${esc(d.svg_url)}" alt="Diagram: ${esc(d.title)}. ${esc(d.subtitle)}" loading="lazy"></a>
+        <p class="small-copy">Opens full size in a new tab.</p>
       </div>`).join('');
 
     const k2 = sys.kademe2_summary || {};
@@ -1633,13 +1932,41 @@ async function openHowItWorks() {
         </div>
       </div>
       <div class="diagram-gallery">${diagramHtml}</div>`;
+    focusFirst(['#screen h1']);
   } catch (err) {
-    showError(err.message);
+    screen.innerHTML = `<div class="panel"><h1>Could not load this page</h1><p class="hint">${esc(err.message)}</p></div>`;
+    focusFirst(['#screen h1']);
   }
 }
 
+function syncToggles() {
+  const themeBtn = document.getElementById('theme-button');
+  const researchBtn = document.getElementById('research-button');
+  const set = document.documentElement.getAttribute('data-theme');
+  const dark = set ? set === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  themeBtn.setAttribute('aria-pressed', String(dark));
+  const research = localStorage.getItem('lexipath_research') === '1';
+  document.body.classList.toggle('researcher', research);
+  researchBtn.setAttribute('aria-pressed', String(research));
+}
+
 async function boot() {
+  syncToggles();
+  document.getElementById('theme-button').addEventListener('click', () => {
+    const dark = document.getElementById('theme-button').getAttribute('aria-pressed') !== 'true';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    localStorage.setItem('lexipath_theme', dark ? 'dark' : 'light');
+    syncToggles();
+    announce(dark ? 'Dark mode on' : 'Light mode on');
+  });
+  document.getElementById('research-button').addEventListener('click', () => {
+    const on = localStorage.getItem('lexipath_research') !== '1';
+    localStorage.setItem('lexipath_research', on ? '1' : '0');
+    syncToggles();
+    announce(on ? 'Researcher view on: model details are shown' : 'Researcher view off');
+  });
   document.getElementById('how-button').addEventListener('click', openHowItWorks);
+  document.getElementById('dict-button').addEventListener('click', openDictionary);
   document.getElementById('home-button').addEventListener('click', () => {
     appState.view = appState.data ? 'tutor' : (appState.chat?.started ? 'chat' : 'onboarding');
     if (appState.data) renderTutor();
@@ -1650,6 +1977,7 @@ async function boot() {
     localStorage.removeItem(STORAGE_KEY);
     appState.data = null;
     openNewLearnerFlow();
+    syncNavButtons();
   });
 
   try {

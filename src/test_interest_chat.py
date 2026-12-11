@@ -59,6 +59,33 @@ class TestInterestDataAndModel(unittest.TestCase):
         out = self.model.predict('   ')
         self.assertEqual(out['detected'], [])
 
+    def test_meaning_similarity_handles_words_outside_the_lexicon(self):
+        # None of these words is in the topic lexicon; the MiniLM meaning block maps them to the closest topic.
+        self.assertTrue(self.model.semantic)
+        self.assertIn('animals', self.model.predict('I keep a hamster and two goldfish.')['detected'])
+        self.assertIn('clothing', self.model.predict('I collect silk ties and leather loafers.')['detected'])
+        report = json.loads(REPORT_PATH.read_text(encoding='utf-8'))
+        unseen = report['unseen_vocabulary_blind_set']['model_scores']['micro_f1']
+        self.assertGreater(unseen, report['fallback_no_semantic']['unseen_scores']['micro_f1'] + 0.2)
+
+    def test_interest_far_from_every_topic_is_not_forced(self):
+        out = self.model.predict('I solve math puzzles and write computer code.')
+        self.assertNotIn('animals', out['detected'])
+        self.assertNotIn('food', out['detected'])
+        self.assertNotIn('clothing', out['detected'])
+
+    def test_missing_embedding_model_falls_back(self):
+        import joblib
+        import text_embedding
+        from interest_model import MODEL_PATH
+        bundle = joblib.load(MODEL_PATH)
+        with mock.patch.object(text_embedding, 'get_embedder', return_value=None):
+            fb = InterestModel(bundle)
+        self.assertFalse(fb.semantic)
+        self.assertTrue(fb.version.endswith('+fallback_no_semantic'))
+        out = fb.predict('I adore my two cats')
+        self.assertIn('animals', out['detected'])
+
     def test_profile_noisy_or_is_monotonic_and_shrunk(self):
         one = aggregate_profile([{'food': 0.9}], TOPICS)
         two = aggregate_profile([{'food': 0.9}, {'food': 0.5}], TOPICS)
@@ -211,7 +238,7 @@ class TestVisualInterest(unittest.TestCase):
 class TestInterestAwareSelection(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.engine = TutorEngine()
+        cls.engine = TutorEngine(interest_mode="loop")  # interest-steered selection is the research mode
 
     def _step(self, state, rnd, fav=None):
         e = self.engine
@@ -244,7 +271,8 @@ class TestInterestAwareSelection(unittest.TestCase):
         state = e.new_learner('Pets', ['animals', 'food'], [{'text': 'I adore my dog and horses'}], signals)
         dog, cat, bread = e.words['perro'], e.words['gato'], e.words['pan']
         self.assertGreater(e.interest_bonus(state, cat)['topic'], 0.0)
-        self.assertLess(e.interest_bonus(state, bread)['topic'], 0.0)
+        # loop mode lifts liked topics but never pushes an unliked one away (first interest simulation)
+        self.assertEqual(e.interest_bonus(state, bread)['topic'], 0.0)
         self.assertEqual(e.interest_bonus(state, dog)['favourite'], 0.15)
         self.assertEqual(e.interest_bonus(state, cat)['neighbour'], 0.05)  # gato is perro's closest picture
         # Diagnostic opens with the favourite topic.

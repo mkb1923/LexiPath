@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import copy
+import os
 import json
 import random
 import re
@@ -18,6 +19,7 @@ import pandas as pd
 
 from adaptive_policy import (
     ALL_MODALITIES,
+    NEW_WORD_TARGET_P,
     LISTEN,
     SPEAK,
     TEXT,
@@ -47,6 +49,10 @@ from profiles_v2 import (
     score_unsupervised_profile,
 )
 from speech_scoring import SpeechScorer, normalize_spanish_text
+from error_feedback import error_kind_of, personal_note, spelling_difference
+from dkt_runtime import BLEND_WEIGHT as DKT_BLEND, gap_feats as dkt_gap_feats, load_dkt
+import interest_state as istate
+from personal_memory import adjust as personal_adjust, describe as describe_personal, fit_personal, personal_rows
 from interest_model import (
     CHAT_QUESTIONS,
     InterestModel,
@@ -92,6 +98,18 @@ def is_helped_answer(attempt) -> bool:
     return bool(attempt.get('assisted_correct') or attempt.get('passed_on_retry'))
 
 
+def hide_word(obj, word: str):
+    """Copy of obj with every whole-word occurrence of `word` in its strings replaced by '…'."""
+    pat = re.compile(r'(?<![\w])' + re.escape(str(word)) + r'(?![\w])', re.IGNORECASE)
+    if isinstance(obj, str):
+        return pat.sub('…', obj)
+    if isinstance(obj, dict):
+        return {k: hide_word(v, word) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [hide_word(v, word) for v in obj]
+    return obj
+
+
 def exercise_from_attempt(attempt, index, word_key=None):
     """Build single-target causal exercise dict from a stored learner attempt."""
     wk = word_key or attempt.get('word_key') or attempt['word_id']
@@ -111,9 +129,31 @@ def exercise_from_attempt(attempt, index, word_key=None):
     }
 
 
+INTEREST_MODES = ('off', 'static', 'loop', 'balanced')
+# Default since the report-group simulation: interest is measured and used in the memory model, but word selection
+# does not follow it (the only level that did not hurt any simulated learner type). 'loop' stays available as the
+# research mode: set the environment variable LEXIPATH_INTEREST_MODE=loop (or TutorEngine(interest_mode='loop')).
+DEFAULT_INTEREST_MODE = 'balanced'
+# 'loop' (default): interest is a traced state (interest_state.py) fed by success/struggle and explicit answers,
+#   it steers word selection and enters the personal memory model (interest slows forgetting, per learner).
+# 'static': the onboarding profile, changed only by explicit answers (LexiPath before the loop).
+# 'off': no interest at all.
+# 'balanced': interest is traced and enters the memory model, but word selection ignores it, so liked and
+#   unliked topics are practised on equal terms. This is the measurement design: when selection follows
+#   interest, liked words are practised more and look better remembered even if interest does nothing
+#   (exposure confounds the interest effect; found in the first simulation, see simulate_interest_loop.py).
+# Interest development (loop mode only): a topic the learner cares little about is opened through what they
+# already like and know, starts with words they are likely to get right, and its new words are spread out.
+BRIDGE_LOW_INTEREST = 0.35       # topic interest below this counts as "not interested (yet)"
+BRIDGE_LIKED_INTEREST = 0.50     # a topic at or above this is "liked"
+BRIDGE_BONUS = 0.20              # new word of a low-interest topic linked (meaning/picture) to a met word of a liked topic
+EASY_WIN_WEIGHT = 0.60           # low-interest topic: new words with higher predicted recall first (small wins)
+EASY_REVIEW_WEIGHT = 0.30        # ... and reviews the learner will likely get right, so the topic is not starved
+INTERFERENCE_PENALTY = 0.25      # new word linked by spelling/meaning to a word already new or asked this round
 INTEREST_TOPIC_WEIGHT = 0.20     # utility bonus per unit of (topic interest - mean interest of chosen topics)
 INTEREST_FAVOURITE_BONUS = 0.15  # word whose picture the learner liked on the picture board
 INTEREST_NEIGHBOUR_BONUS = 0.05  # word visually close (CV k-NN, same topic) to a liked picture
+INTEREST_EXAMPLE_MIN = 0.40      # interest score that switches a word's example sentence to that topic
 INTEREST_CHECK_EVERY = 4         # ask "enjoying <topic>?" after every N practice answers
 INTEREST_LEARNING_RATE = 0.3     # online update step for in-practice like/dislike answers
 MASTERED_HORIZON_DAYS = 7.0      # 'mastered' needs the HGB recall predicted this many days ahead ...
@@ -130,6 +170,7 @@ TOPIC_UNLOCK_SHARE = 0.5         # share of a topic's words mastered before the 
 MODE_WINDOW = 4                  # last N answers per (word, mode) used for the per-mode skill estimate
 MODE_NEED_WEIGHT = 0.35          # utility bonus per unit gap between a word's modes (weak mode up, strong mode down)
 NEW_WORD_GRACE_DAYS = 1.0        # a word answered only right after its intro card stays 'learning' (not 'due') this long
+NEW_PAUSE_DUE_WORDS = 10        # more words than this waiting for review -> the next round adds no new words
 RELEARN_AFTER_MISSES = 3        # misses in a row since the last intro card that bring the card back
 MASTERED_MIN_SPAN_DAYS = 1.0     # 'mastered' needs a clean correct core answer this long after the first answer
 SPEAK_REST_DAYS = 3.0           # a word passed in Speak (first try, no hint) rests from the Speak slot this long ...
@@ -139,7 +180,7 @@ MODE_LABELS = {TEXT: 'Writing', LISTEN: 'Listening', SPEAK: 'Speaking', VISUAL: 
 
 
 class TutorEngine:
-    def __init__(self):
+    def __init__(self, interest_mode: str | None = None):
         # Load v2 100-word EN->ES catalog & models (streamlined V2 runtime)
         self.catalog = json.loads((ROOT / 'data/v2/catalog_es_en_100.json').read_text(encoding='utf-8'))
         self._v2_words = {word['id']: word for word in self.catalog['words']}
@@ -164,7 +205,18 @@ class TutorEngine:
         self.cognitive_bundle = joblib.load(ROOT / 'outputs/v2_models/cognitive_load_v2.joblib')
         self.linguistic_bundle = joblib.load(ROOT / 'outputs/v2_models/linguistic_difficulty_v2.joblib')
         self.committee_bundle = joblib.load(ROOT / 'outputs/v2_models/ensemble_committee_v2.joblib')
+        mode = interest_mode or os.environ.get('LEXIPATH_INTEREST_MODE') or DEFAULT_INTEREST_MODE
+        if mode not in INTEREST_MODES:
+            raise ValueError(f'interest_mode must be one of {INTEREST_MODES}')
+        self.interest_mode = mode
+        self.dkt = load_dkt()  # second opinion next to HGB (dkt_runtime.py); None if the weights are missing
+        self._dkt_cache: dict = {}
         self.apriori_rules = json.loads((ROOT / 'outputs/v2_models/apriori_co_error_rules_v2.json').read_text(encoding='utf-8'))
+        # Example sentences per word and interest topic (written once offline, checked; no LLM at runtime).
+        ex_path = ROOT / 'data/v2/interest_examples_es.json'
+        self.interest_examples = json.loads(ex_path.read_text(encoding='utf-8'))['examples'] if ex_path.exists() else {}
+        links_path = ROOT / 'outputs/v2_models/word_links.json'  # built by src/build_word_links.py (display only)
+        self.links = json.loads(links_path.read_text(encoding='utf-8'))['links'] if links_path.exists() else {}
         self._sup_pair = {'model': self.hist_gbdt, 'hlr_model': self.hlr_model}
         self._ling_cache = {
             wid: predict_cold_start_word_difficulty(w['target_word'], self.linguistic_bundle, w.get('english', ''))
@@ -331,8 +383,37 @@ class TutorEngine:
                     'chosen_topics': selected,
                     'created_at': state['created_at'],
                 }
+        self._ensure_interest_state(state)
         self.start_session(state, diagnostic=True)
         return state
+
+    def _ensure_interest_state(self, state: dict) -> dict:
+        """The traced interest state, started from the onboarding profile (neutral 0.5 without one)."""
+        st = state.get('interest_state')
+        if st is None:
+            st = state['interest_state'] = self._interest_state_view(state)
+        return st
+
+    def _interest_state_view(self, state: dict) -> dict:
+        """Read-only access: the stored state, or the one it would start as (not stored)."""
+        st = state.get('interest_state')
+        if st is not None:
+            return st
+        prior = (state.get('interest') or {}).get('profile')
+        return istate.new_state(prior, sorted(self._v2_topics), self.effective_day(state))
+
+    def topic_interest(self, state: dict, topic: str, day: float | None = None) -> float | None:
+        """Interest in a topic now, as the current mode sees it (None when interest is off or unknown)."""
+        if self.interest_mode == 'off':
+            return None
+        if self.interest_mode == 'static':
+            prof = self._static_interest_profile(state)
+            return None if prof is None else float(prof.get(topic, 0.0))
+        # 'loop' and 'balanced': the traced state
+        rec = self._interest_state_view(state)['topics'].get(topic)
+        if rec is None:
+            return istate.NEUTRAL
+        return round(istate.level_at(rec, self.effective_day(state) if day is None else day), 4)
 
     def canonical_word_key(self, word_or_id: dict | str) -> str:
         """Resolve canonical SLAM target key (with accents) separately from ASCII file/URL id."""
@@ -372,6 +453,36 @@ class TutorEngine:
             )
         return learning, profile
 
+    def dkt_context(self, state: dict):
+        """DKT state after the learner's recall answers (the same answers the HGB history keeps), plus the
+        last day each word and any answer was seen. Cached per learner and answer count."""
+        attempts = state.get('attempts', [])
+        last = attempts[-1] if attempts else {}
+        key = (id(state), state.get('id'), len(attempts), last.get('day'), last.get('word_id'), last.get('correct'),
+               sum(int(x.get('correct', 0)) for x in attempts))
+        hit = self._dkt_cache.get(key)
+        if hit is not None:
+            return hit
+        seq, last_word, last_day = [], {}, None
+        for attempt in attempts:
+            if attempt.get('format') not in (TEXT, LISTEN) or attempt.get('assisted_correct'):
+                continue
+            if attempt.get('word_id') not in self._v2_words:
+                continue
+            if attempt.get('after_intro') and int(attempt['correct']) == 1:
+                continue
+            wk = attempt.get('word_key') or self.canonical_word_key(attempt['word_id'])
+            day = float(attempt['day'])
+            dt_word = day - last_word[wk] if wk in last_word else None
+            dt_last = 0.0 if last_day is None else max(0.0, day - last_day)
+            seq.append((wk, attempt['format'], dkt_gap_feats(dt_word, dt_last), int(attempt['correct'])))
+            last_word[wk], last_day = day, day
+        ctx = (self.dkt.state(seq), last_word, last_day)
+        if len(self._dkt_cache) > 256:
+            self._dkt_cache.clear()
+        self._dkt_cache[key] = ctx
+        return ctx
+
     @staticmethod
     def history_snapshot(history, word: str, mode: str) -> dict:
         def pair(n, s):
@@ -397,6 +508,8 @@ class TutorEngine:
 
         history, _ = self.histories(state)
         query_day = self.effective_day(state) if day_override is None else float(day_override)
+        # Learner-specific correction of the population forgetting curve (personal_memory.py).
+        personal = fit_personal(personal_rows(state.get('attempts', [])))
         word_ids = [w['id'] for w in words]
         canonical_keys = [self.canonical_word_key(w) for w in words]
         rows = [temporal_features_before_answer(history, ck, mode, query_day) for ck in canonical_keys]
@@ -425,6 +538,7 @@ class TutorEngine:
 
         committee_res = predict_committee(df, self._sup_pair, self.committee_bundle)
         probs_hgb = committee_res['p_hist_gbdt']
+        dkt_ctx = self.dkt_context(state) if self.dkt is not None else None
         half_lives = committee_res['half_lives']
         p0_hlr = committee_res['p0_hlr']
 
@@ -467,20 +581,34 @@ class TutorEngine:
                     val = raw_r[col]
                     row_features[col] = None if (isinstance(val, float) and val != val) else val
             p_hgb_raw = float(probs_hgb[idx])
+            p_dkt = None
+            if dkt_ctx is not None:
+                h, last_word, last_day = dkt_ctx
+                dt_w = query_day - last_word[ck] if ck in last_word else None
+                dt_l = 0.0 if last_day is None else max(0.0, query_day - last_day)
+                p_dkt = self.dkt.predict(h, ck, rows[idx]['format'], dkt_gap_feats(dt_w, dt_l))
+            # HGB and DKT make different mistakes; their 50/50 average beat HGB alone on SLAM DEV (dkt_runtime.py)
+            p_recall = p_hgb_raw if p_dkt is None else (1.0 - DKT_BLEND) * p_hgb_raw + DKT_BLEND * p_dkt
             dt_val = trace['dt_days']
             hl_val = float(half_lives[idx])
             # Inside the SLAM training range (gaps up to ~28 days) HGB's own monotone decay is used as is;
             # the HLR decay is only an extrapolation for longer gaps the trees never saw.
             if dt_val is not None and dt_val > (HGB_TREE_HORIZON_DAYS + 0.01) and hl_val > 0.0:
                 excess_dt = float(dt_val) - HGB_TREE_HORIZON_DAYS
-                p_effective = max(0.01, min(0.99, p_hgb_raw * (2.0 ** (-excess_dt / hl_val))))
+                p_effective = max(0.01, min(0.99, p_recall * (2.0 ** (-excess_dt / hl_val))))
                 hlr_tail_applied = True
             else:
-                p_effective = p_hgb_raw
+                p_effective = p_recall
                 hlr_tail_applied = False
+            p_model = p_effective
+            interest_now = self.topic_interest(state, words[idx]['topic_id'], day=query_day)
+            p_effective = personal_adjust(p_model, dt_val, personal, interest=interest_now)
             out[wid] = {
                 'p_correct': p_effective,
+                'p_model': p_model,  # population model before the personal forgetting correction
+                'personal_memory': personal,
                 'p_hist_gbdt_raw': p_hgb_raw,
+                'p_dkt': None if p_dkt is None else round(p_dkt, 4),
                 'hlr_tail_extrapolated': hlr_tail_applied,
                 'half_life_days': hl_val,
                 'half_life_label': format_half_life_label(hl_val),
@@ -501,6 +629,7 @@ class TutorEngine:
                     committee_res['p_rf'][idx],
                     committee_res['p_hlr'][idx],
                     committee_res['epistemic_std'][idx],
+                    p_dkt=p_dkt,
                 ),
                 'linguistic_prior': ling_priors[wid],
                 'features': row_features,
@@ -508,13 +637,29 @@ class TutorEngine:
             }
         return out
 
-    def _compute_next_round_plan(self, state: dict) -> dict:
+    def new_word_pause(self, state: dict, requested: bool = False) -> str | None:
+        """Why the next round adds no new words (None = it may). The learner can ask for it; it also happens
+        when many known words are fading, so reviewing them comes before taking in more."""
+        if requested:
+            return 'you asked for a review-only round'
+        # fading words that were taught; words only missed in the diagnostic were never taught, so they do
+        # not count (they still need their card)
+        due = sum(1 for w in self.word_mastery(state)['words']
+                  if w['status'] == 'due' and not self.needs_card(state, w['word_id']))
+        if due > NEW_PAUSE_DUE_WORDS:
+            return f'{due} words are waiting for review'
+        return None
+
+    def _compute_next_round_plan(self, state: dict, pause_new: bool = False) -> dict:
         _, profile_hist = self.histories(state)
         scored = score_unsupervised_profile(profile_hist, self.unsupervised_bundle)
+        reason = self.new_word_pause(state, requested=pause_new)
         return compute_round_plan(
             profile=scored,
             priors=self.unsupervised_bundle['priors'],
             has_visual_queue=bool(state.get('visual_review_queue')),
+            max_new=0 if reason else None,
+            new_paused_reason=reason,
         )
 
     def _sync_plan_slot_states(self, state: dict) -> None:
@@ -541,6 +686,7 @@ class TutorEngine:
         state.setdefault('assisted_review_queue', [])
         state.setdefault('confusion_review_queue', [])
         state.setdefault('interest', None)
+        self._ensure_interest_state(state)
 
         session = state.get('session')
         if session and session.get('kind') == 'practice' and not session.get('round_plan'):
@@ -583,7 +729,7 @@ class TutorEngine:
             )
         state['active_model_version'] = MODEL_VERSION
 
-    def start_session(self, state: dict, diagnostic: bool = False) -> None:
+    def start_session(self, state: dict, diagnostic: bool = False, no_new_words: bool = False) -> None:
         old = state.get('session')
         if old and not old['completed']:
             raise TutorError('Please finish your active session before starting a new round.')
@@ -594,7 +740,7 @@ class TutorEngine:
 
         if not diagnostic:
             state['practice_rounds'] += 1
-        round_plan = None if diagnostic else self._compute_next_round_plan(state)
+        round_plan = None if diagnostic else self._compute_next_round_plan(state, pause_new=no_new_words)
         state['session'] = {
             'id': uuid.uuid4().hex,
             'kind': 'diagnostic' if diagnostic else 'practice',
@@ -612,18 +758,114 @@ class TutorEngine:
         state['feedback'] = None
         state['intro_card'] = None
         state['stage'] = 'question'
-        self.prepare_question(state)
+        if not diagnostic and self._reserve_new_words(state):
+            self._show_next_study_card(state)
+        else:
+            self.prepare_question(state)
+
+    # ------------------------------------------------------------------
+    # New words: learn first (cards at the start of the round), test later
+    # ------------------------------------------------------------------
+    def needs_card(self, state: dict, word_id: str) -> bool:
+        """Never got right (even with help) and never shown on a card: brand-new words, and words only missed
+        in the diagnostic ("I don't know" there does not mean the word was taught)."""
+        if word_id in state.get('introduced_words', []):
+            return False
+        return not any(a['word_id'] == word_id and int(a.get('raw_correct', a['correct']))
+                       for a in state['attempts'])
+
+    def _reserve_new_words(self, state: dict) -> list[str]:
+        """Pick the word for every new-word slot now, so all their cards come first in the round."""
+        session = state['session']
+        reserved: list[str] = []
+        slots = session['round_plan']['slots']
+        # A review slot needs a word that was already taught. When there are not enough (e.g. right after a
+        # diagnostic answered mostly with "I don't know"), the latest review slots take a new word instead,
+        # so its card also comes first and no card ever sits right before its own question.
+        taught = [w for w in self.catalog['words'] if w['topic_id'] in state['topics']
+                  and any(a['word_id'] == w['id'] for a in state['attempts']) and not self.needs_card(state, w['id'])]
+        review_slots = [sl for sl in slots if sl['category'] == 'review']
+        deficit = len(review_slots) - len(taught)
+        if deficit > 0 and not session['round_plan'].get('new_paused'):
+            for sl in review_slots[-deficit:]:
+                sl['category'] = 'new'
+        for slot in slots:
+            if slot['category'] != 'new':
+                continue
+            picked = self._select_practice_candidate(state, session, slot, exclude=set(reserved), want_card=True)
+            word = picked[0]
+            if slot['category'] == 'new' and self.needs_card(state, word['id']):
+                slot['word_id'] = word['id']
+                reserved.append(word['id'])
+            else:
+                slot['category'] = 'review'  # no unseen word left in the learner's topics
+                slot.pop('word_id', None)
+        session['study_queue'] = list(reserved)
+        session['studied'] = []
+        return reserved
+
+    def _show_next_study_card(self, state: dict) -> None:
+        session = state['session']
+        wid = session['study_queue'][0]
+        word = self.words[wid]
+        example = self.example_for(state, word)
+        slot = next(sl for sl in session['round_plan']['slots'] if sl.get('word_id') == wid)
+        total = len(session['studied']) + len(session['study_queue'])
+        session['pending'] = None
+        state['stage'] = 'intro'
+        state['intro_card'] = {
+            'question_id': f'study-{wid}',
+            'study': True,
+            'study_index': len(session['studied']) + 1,
+            'study_total': total,
+            'test_position': slot['position'],
+            'word_id': wid,
+            'spanish': f"{word.get('article', '')} {word['target_word']}".strip(),
+            'target_word': word['target_word'],
+            'english': word['english'],
+            'topic': self.topics[word['topic_id']]['title'],
+            'audio': self.audio_url(wid),
+            'image': self.visual_url(wid),
+            'example_es': example['es'],
+            'example_en': example['en'],
+            'example_topic': example['topic'],
+            'mode': slot['format'],
+            'relearn': False,
+            'links': self.word_links(state, wid),
+            'started_at': time.time(),
+        }
 
     # ------------------------------------------------------------------
     # Interest-aware selection
     # ------------------------------------------------------------------
-    def _interest_profile(self, state: dict) -> dict | None:
+    def _static_interest_profile(self, state: dict) -> dict | None:
+        """The onboarding profile as moved by explicit answers (used for example sentences and topic order)."""
         interest = state.get('interest')
         return interest.get('profile') if interest else None
 
+    def _interest_profile(self, state: dict) -> dict | None:
+        """Interest used to steer word selection: the traced state in 'loop' mode (none in 'balanced')."""
+        if self.interest_mode in ('off', 'balanced'):
+            return None
+        if self.interest_mode == 'static':
+            return self._static_interest_profile(state)
+        return istate.profile_at(self._interest_state_view(state), self.effective_day(state))
+
+    def example_for(self, state: dict, word: dict) -> dict:
+        """The example sentence shown with a word: set in the learner's favourite topic when the interest profile
+        has a clear favourite (score >= INTEREST_EXAMPLE_MIN), else the catalog's default sentence."""
+        default = {'es': word.get('example_es', ''), 'en': word.get('example_en', ''), 'topic': None}
+        profile = (self._static_interest_profile(state) or {}) if self.interest_mode != 'off' else {}
+        bank = self.interest_examples.get(word['id'], {})
+        ranked = sorted(((float(v), t) for t, v in profile.items() if t in bank), reverse=True)
+        if not ranked or ranked[0][0] < INTEREST_EXAMPLE_MIN:
+            return default
+        topic = ranked[0][1]
+        return {'es': bank[topic]['es'], 'en': bank[topic]['en'], 'topic': topic}
+
     def _topics_by_interest(self, state: dict) -> list[str]:
         """Chosen topics, most interesting first (stable for ties), so the diagnostic opens with them."""
-        profile = self._interest_profile(state)
+        profile = self._static_interest_profile(state) if self.interest_mode != 'off' else None
         if not profile:
             return list(state['topics'])
         order = {t: i for i, t in enumerate(state['topics'])}
@@ -647,6 +889,10 @@ class TutorEngine:
         chosen = state['topics']
         mean = sum(float(profile.get(t, 0.0)) for t in chosen) / max(1, len(chosen))
         topic_part = INTEREST_TOPIC_WEIGHT * (float(profile.get(word['topic_id'], 0.0)) - mean)
+        if self.interest_mode == 'loop':
+            # lift liked topics, never push unliked ones away: a topic that is only ever offered new (hard)
+            # words drains interest through repeated misses (first simulation)
+            topic_part = max(0.0, topic_part)
         favs = set((state.get('interest') or {}).get('favourite_words') or [])
         fav_part = INTEREST_FAVOURITE_BONUS if word['id'] in favs else 0.0
         if neighbours is None:
@@ -731,6 +977,7 @@ class TutorEngine:
         target = 1.0 if liked else 0.0
         after = round(before + INTEREST_LEARNING_RATE * (target - before), 4)
         interest['profile'][topic] = after
+        istate.observe_explicit(self._ensure_interest_state(state), topic, self.effective_day(state), bool(liked))
         interest.setdefault('checks', []).append({
             'session_id': state['session']['id'],
             'answer_index': due['answer_index'],
@@ -741,15 +988,20 @@ class TutorEngine:
             'day': round(self.effective_day(state), 4),
         })
 
-    def _select_practice_candidate(self, state: dict, session: dict, slot: dict) -> tuple[dict, str, dict, dict, str]:
+    def _select_practice_candidate(self, state: dict, session: dict, slot: dict, exclude: set | None = None,
+                                   want_card: bool = False) -> tuple[dict, str, dict, dict, str]:
         mode = slot['format']
         requested = slot['category']
         seen = {a['word_id'] for a in state['attempts']}
+        exclude = set(exclude or ())
+        reserved_later = {sl['word_id'] for sl in (session.get('round_plan') or {}).get('slots', [])
+                          if sl.get('word_id') and sl is not slot}
         last_word = state['attempts'][-1]['word_id'] if state['attempts'] else None
         visual_queue = set(state.get('visual_review_queue', []))
         assisted_queue = set(state.get('assisted_review_queue', []))
 
-        topic_words = [w for w in self.catalog['words'] if w['topic_id'] in state['topics']]
+        topic_words = [w for w in self.catalog['words'] if w['topic_id'] in state['topics']
+                       and w['id'] not in exclude and w['id'] not in reserved_later]
 
         def filter_pool(avoid_repeat_word: bool, max_round_occ: int):
             return [
@@ -769,8 +1021,16 @@ class TutorEngine:
 
         scores = self.score(state, candidates, mode)
         category = requested
-        pool = [w for w in candidates if (w['id'] in seen) == (category == 'review')]
+        # "new" = a word that still needs its card; ordinary slots take words that were already taught, so a
+        # card never appears right before its own question (the old "copy what you just heard" step).
+        card = {w['id']: self.needs_card(state, w['id']) for w in candidates}
+        if want_card:
+            pool = [w for w in candidates if card[w['id']]]
+        else:
+            pool = [w for w in candidates if w['id'] in seen and not card[w['id']]]
         fallback = False
+        if not pool and not want_card:
+            pool = [w for w in candidates if w['id'] in seen]
         if not pool:
             category = 'new' if requested == 'review' else 'review'
             pool = [w for w in candidates if (w['id'] in seen) == (category == 'review')]
@@ -797,6 +1057,10 @@ class TutorEngine:
             sc = scores[w['id']]
             co_rule = co_recs.get(self.canonical_word_key(w))
             util = self.full_utility(state, w, sc, mode, category, co_rule, fav_neighbours, mode_stats)
+            if self.interest_mode == 'loop' and category == 'new':
+                clash = self.interference(state, session, w, also=exclude)
+                util['interference'] = clash
+                util['total'] = round(util['total'] - INTERFERENCE_PENALTY * len(clash), 6)
             ranked.append((util['total'], w['id'], w, sc, util, co_rule))
 
         # Maximize utility, breaking ties deterministically on word_id
@@ -871,10 +1135,72 @@ class TutorEngine:
         mn = self.mode_need(mode_stats.get(wid), mode, day=self.effective_day(state))
         util['mode_need'] = mn['bonus']
         util['mode_detail'] = mn
+        dev = self.interest_development(state, word, sc, category)
+        util['interest_development'] = dev
         util['total'] = round(
-            float(util['total']) + assisted_bonus + confusion_bonus + ib['total'] + mn['bonus'], 6
+            float(util['total']) + assisted_bonus + confusion_bonus + ib['total'] + mn['bonus'] + dev['total'], 6
         )
         return util
+
+    def interest_trace(self, state: dict) -> dict | None:
+        """Interest curve per chosen topic (researcher view): start, every change since, and now."""
+        if self.interest_mode not in ('loop', 'balanced'):
+            return None
+        st = self._interest_state_view(state)
+        today = self.effective_day(state)
+        out = {}
+        for t in state['topics']:
+            rec = st['topics'].get(t)
+            if rec is None:
+                continue
+            pts = [(day, lvl, cause) for day, topic, lvl, cause in st['history'] if topic == t][-60:]
+            out[t] = {'title': self.topics[t]['title'], 'base': round(float(rec['base']), 4),
+                      'now': round(istate.level_at(rec, today), 4), 'points': pts}
+        return {'mode': self.interest_mode, 'topics': out, 'half_life_days': istate.INTEREST_HALF_LIFE_DAYS,
+                'signals_logged': len(st['signals'])}
+
+    def _met_words(self, state: dict) -> set[str]:
+        return set(state.get('introduced_words', [])) | {a['word_id'] for a in state.get('attempts', [])}
+
+    def bridge_links(self, state: dict, word: dict, profile: dict | None = None) -> list[str]:
+        """Met words of liked topics that this word is linked to by meaning or picture (the bridge it can use)."""
+        profile = profile if profile is not None else (self._interest_profile(state) or {})
+        met = self._met_words(state)
+        out = []
+        for kind in ('meaning', 'picture'):
+            for link in self.links.get(word['id'], {}).get(kind, []):
+                wid = link['word_id']
+                other = self.words.get(wid)
+                if (other and wid in met and other['topic_id'] != word['topic_id']
+                        and float(profile.get(other['topic_id'], 0.0)) >= BRIDGE_LIKED_INTEREST):
+                    out.append(wid)
+        return list(dict.fromkeys(out))
+
+    def interest_development(self, state: dict, word: dict, sc: dict, category: str) -> dict:
+        """Loop mode: how a new word of a low-interest topic is chosen so the topic can grow on the learner.
+        bridge = linked to something the learner already likes and knows; easy_win = higher predicted recall first."""
+        none = {'total': 0.0, 'bridge': 0.0, 'easy_win': 0.0, 'bridge_words': []}
+        if self.interest_mode != 'loop':
+            return none
+        profile = self._interest_profile(state) or {}
+        if float(profile.get(word['topic_id'], 0.0)) >= BRIDGE_LOW_INTEREST:
+            return none
+        if category != 'new':
+            # small wins in reviews too: of the topic's due words, the ones the learner will likely get right
+            easy = EASY_REVIEW_WEIGHT * (float(sc['p_correct']) - 0.70)
+            return {'total': round(easy, 6), 'bridge': 0.0, 'easy_win': round(easy, 6), 'bridge_words': []}
+        bridges = self.bridge_links(state, word, profile)
+        bridge = BRIDGE_BONUS if bridges else 0.0
+        easy = EASY_WIN_WEIGHT * (float(sc['p_correct']) - NEW_WORD_TARGET_P)
+        return {'total': round(bridge + easy, 6), 'bridge': bridge, 'easy_win': round(easy, 6), 'bridge_words': bridges}
+
+    def interference(self, state: dict, session: dict, word: dict, also: set[str] | None = None) -> list[str]:
+        """Words of this round (new or already asked) that this word is easy to confuse with (look-alike
+        spelling or close meaning): learning them side by side makes them harder to tell apart."""
+        this_round = set(session.get('word_counts', {})) | set(also or ())
+        entry = self.links.get(word['id'], {})
+        close = {l['word_id'] for kind in ('spelling', 'meaning') for l in entry.get(kind, [])}
+        return sorted(close & this_round)
 
     @staticmethod
     def _build_selection_reason(
@@ -920,18 +1246,34 @@ class TutorEngine:
 
         if session['kind'] == 'diagnostic':
             item = session['plan'][position]
-            word = self.words[item['word_id']]
             mode = item['format']
+            # Adaptive baseline: the plan fixes each slot's topic and format (balance across topics and
+            # Write/Listen); the word inside the topic is the one whose difficulty best matches the current
+            # ability estimate (most informative item, as in computer-adaptive tests).
+            word = self._adaptive_diagnostic_word(state, session, item)
+            item['word_id'] = word['id']
             category = 'diagnostic'
             sc = self.score(state, [word], mode)[word['id']]
             util = {'total': 0.0, 'learning_zone': 0.0, 'repair_need': 0.0, 'urgency_bonus': 0.0, 'visual_bonus': 0.0, 'hesitation_bonus': 0.0, 'uncertainty_bonus': 0.0, 'co_error_bonus': 0.0}
             co_rule = None
-            reason = 'Fixed 12-question baseline across your selected topics (model probabilities hidden during diagnostic).'
+            reason = ('Adaptive 12-question baseline across your selected topics: each word is picked to match your '
+                      'answers so far (model probabilities hidden during diagnostic).')
         else:
             plan = session['round_plan']
             self._sync_plan_slot_states(state)
             slot = plan['slots'][position]
-            word, mode, sc, util, reason, co_rule = self._select_practice_candidate(state, session, slot)
+            if slot.get('word_id') and slot['word_id'] in session.get('studied', []):
+                # the word whose card was shown at the start of the round: tested now, a few questions later
+                word = self.words[slot['word_id']]
+                mode = slot['format']
+                sc = self.score(state, [word], mode)[word['id']]
+                co_rule = None
+                util = self.full_utility(state, word, sc, mode, 'new', None)
+                pos_card = session['studied'].index(word['id']) + 1
+                reason = (f'New word from card {pos_card} at the start of this round, now tested without a hint '
+                          f'(p={sc["p_correct"]*100:.0f}%).')
+            else:
+                word, mode, sc, util, reason, co_rule = self._select_practice_candidate(state, session, slot)
             category = slot['category']
 
         now_ts = time.time()
@@ -943,6 +1285,8 @@ class TutorEngine:
             'category': category,
             'reason': reason,
             'p_correct_before': sc['p_correct'],
+            'p_model_before': sc['p_model'],
+            'personal_memory': sc['personal_memory'],
             'p_hist_gbdt_raw': sc['p_hist_gbdt_raw'],
             'hlr_tail_extrapolated': sc['hlr_tail_extrapolated'],
             'half_life_days': sc['half_life_days'],
@@ -971,6 +1315,8 @@ class TutorEngine:
             'speak_attempts': [],
             'last_pronunciation': None,
         }
+        example = self.example_for(state, word)
+        pending.update(example_es=example['es'], example_en=example['en'], example_topic=example['topic'])
 
         if mode == VISUAL:
             allowed = {w['id'] for w in self.catalog['words'] if w['topic_id'] in state['topics']}
@@ -999,6 +1345,9 @@ class TutorEngine:
             for a in state['attempts']
         )
         relearn = session['kind'] == 'practice' and self.misses_since_card(state, word['id']) >= RELEARN_AFTER_MISSES
+        pending['after_study_card'] = bool(session['kind'] == 'practice' and word['id'] in session.get('studied', [])
+                                           and not any(a['word_id'] == word['id'] and a.get('session_id') == session['id']
+                                                       for a in state['attempts']))
         if session['kind'] == 'practice' and (relearn or (not ever_right and word['id'] not in introduced)):
             pending['intro_started_at'] = now_ts
             pending['question_started_at'] = None
@@ -1012,11 +1361,13 @@ class TutorEngine:
                 'topic': self.topics[word['topic_id']]['title'],
                 'audio': self.audio_url(word['id']),
                 'image': self.visual_url(word['id']),
-                'example_es': word.get('example_es', ''),
-                'example_en': word.get('example_en', ''),
+                'example_es': pending['example_es'],
+                'example_en': pending['example_en'],
+                'example_topic': pending['example_topic'],
                 'mode': mode,
                 # shown again after RELEARN_AFTER_MISSES misses in a row (not a first encounter)
                 'relearn': bool(relearn),
+                'links': self.word_links(state, word['id']),
             }
         else:
             state['stage'] = 'question'
@@ -1029,16 +1380,85 @@ class TutorEngine:
         for a in reversed(state.get('attempts', [])):
             if a['word_id'] != word_id:
                 continue
-            if a.get('after_intro'):
+            if a.get('after_intro') or a.get('after_study_card'):
                 break
             if int(a.get('raw_correct', a['correct'])):
                 break
             run += 1
         return run
 
+    def _diag_item_logit(self, word: dict, mode: str) -> float:
+        """Population ease of a word in a mode on the logit scale (Reference Difficulty: SLAM word-format
+        success rate, with the linguistic cold-start prior for words SLAM never saw)."""
+        ck = self.canonical_word_key(word)
+        wa, wfa, _ = self.difficulty_lookup.transform([ck], ['listen' if mode == LISTEN else 'reverse_translate'])
+        p = float(wfa[0])
+        if ck not in self.difficulty_lookup.word_stats:
+            p = float(self._ling_cache[word['id']]['predicted_cold_start_acc'])
+        p = min(0.98, max(0.02, p))
+        return float(np.log(p / (1.0 - p)))
+
+    def diagnostic_ability(self, state: dict, session: dict | None = None) -> dict:
+        """Rasch-style ability theta from the diagnostic answers so far: P(correct) = sigmoid(theta + ease).
+        theta = 0 is a population-average learner; MAP with a standard normal prior keeps few answers modest."""
+        session = session or state.get('session') or {}
+        rows = [(self._diag_item_logit(self.words[a['word_id']], a['format']), int(a.get('raw_correct', a['correct'])))
+                for a in state.get('attempts', []) if a.get('session_id') == session.get('id')
+                and a.get('kind') == 'diagnostic' and a['word_id'] in self.words]
+        theta = 0.0
+        for _ in range(25):
+            ps = [1.0 / (1.0 + np.exp(-(theta + e))) for e, _ in rows]
+            grad = sum(y - p for (_, y), p in zip(rows, ps)) - theta
+            hess = -sum(p * (1 - p) for p in ps) - 1.0
+            step = grad / hess
+            theta -= step
+            if abs(step) < 1e-6:
+                break
+        se = float(1.0 / np.sqrt(sum(p * (1 - p) for p in [1.0 / (1.0 + np.exp(-(theta + e))) for e, _ in rows]) + 1.0))
+        return {'theta': round(float(theta), 3), 'se': round(se, 3), 'answers': len(rows)}
+
+    def _adaptive_diagnostic_word(self, state: dict, session: dict, item: dict) -> dict:
+        topic = self.words[item['word_id']]['topic_id']
+        asked = {a['word_id'] for a in state.get('attempts', []) if a.get('session_id') == session['id']}
+        asked |= {it['word_id'] for it in session['plan'][:session['position']]}
+        pool = [w for w in self.catalog['words'] if w['topic_id'] == topic and w['id'] not in asked]
+        if not pool:
+            return self.words[item['word_id']]
+        theta = self.diagnostic_ability(state, session)['theta']
+        # Most informative item: predicted success closest to 50 % for this learner.
+        return min(pool, key=lambda w: (abs(theta + self._diag_item_logit(w, item['format'])), w['id']))
+
+    def diagnostic_estimate(self, state: dict) -> dict | None:
+        """After the baseline: ability and the expected number of words of the chosen topics already known."""
+        diag = next((a for a in state.get('attempts', []) if a.get('kind') == 'diagnostic'), None)
+        if not diag:
+            return None
+        ab = self.diagnostic_ability(state, {'id': diag['session_id']})
+        words = [w for w in self.catalog['words'] if w['topic_id'] in state['topics']]
+        known = sum(1.0 / (1.0 + np.exp(-(ab['theta'] + self._diag_item_logit(w, TEXT)))) for w in words)
+        return {**ab, 'known_estimate': int(round(known)), 'topic_words': len(words)}
+
     def complete_intro(self, state: dict, question_id: str | None = None) -> None:
         if state.get('stage') != 'intro':
             raise TutorError('No introduction card is currently active.')
+        card = state.get('intro_card') or {}
+        if card.get('study'):
+            if question_id and question_id != card['question_id']:
+                raise TutorError('Introduction card is out of sync. Please refresh.')
+            session = state['session']
+            wid = session['study_queue'].pop(0)
+            session['studied'].append(wid)
+            session.setdefault('study_seconds', {})[wid] = round(max(0.0, time.time() - float(card.get('started_at') or time.time())), 2)
+            introduced = state.setdefault('introduced_words', [])
+            if wid not in introduced:
+                introduced.append(wid)
+            state['intro_card'] = None
+            if session['study_queue']:
+                self._show_next_study_card(state)
+            else:
+                state['stage'] = 'question'
+                self.prepare_question(state)
+            return
         pending = (state.get('session') or {}).get('pending')
         if not pending or (question_id and pending['id'] != question_id):
             raise TutorError('Introduction card is out of sync. Please refresh.')
@@ -1120,12 +1540,12 @@ class TutorEngine:
                 items.append({
                     'level': 2,
                     'label': 'Context Clue',
-                    'text': cls._mask_target_in_sentence(word.get('example_es', ''), word['target_word']),
+                    'text': cls._mask_target_in_sentence(pending.get('example_es') or word.get('example_es', ''), word['target_word']),
                 })
             elif mode == LISTEN:
                 items.append({'level': 2, 'label': 'Meaning Clue', 'text': f"English meaning: {word.get('english', '')}"})
             elif mode == VISUAL:
-                ex = str(word.get('example_es', '')).strip()
+                ex = str(pending.get('example_es') or word.get('example_es', '')).strip()
                 items.append({'level': 2, 'label': 'Spanish Context', 'text': f'Spanish example: "{ex}"' if ex else 'Use the audio playback above.'})
         return {'level': lvl, 'max_level': max_lvl, 'items': items}
 
@@ -1184,6 +1604,8 @@ class TutorEngine:
             pending.update({
                 'reason': new_reason,
                 'p_correct_before': sc['p_correct'],
+                'p_model_before': sc['p_model'],
+                'personal_memory': sc['personal_memory'],
                 'p_hist_gbdt_raw': sc['p_hist_gbdt_raw'],
                 'hlr_tail_extrapolated': sc['hlr_tail_extrapolated'],
                 'half_life_days': sc['half_life_days'],
@@ -1237,6 +1659,7 @@ class TutorEngine:
         # typed Speak fallbacks). Counters such as the round's wrong count and missed-word lists use this.
         raw_correct = int(bool(correct) or bool(assisted_correct) or bool(passed_on_retry)
                           or bool(typed_fallback_matched))
+        interest_before = self.topic_interest(state, word['topic_id'], day=day_now)
 
         attempt = {
             'id': question['id'],
@@ -1263,20 +1686,36 @@ class TutorEngine:
             'intro_duration_sec': question.get('intro_duration_sec'),
             # first answer right after this word's intro card (weighted as evidence, see evidence_weight)
             'after_intro': after_intro,
+            # first test of a word whose card opened this round (a real recall a few questions later)
+            'after_study_card': bool(question.get('after_study_card')),
             'day': day_now,
             'time_simulated': sim_offset > 0.0,
             'demo_time_offset_days': sim_offset,
             'timestamp': datetime.fromtimestamp(now, timezone.utc).isoformat(),
             'elapsed_seconds_LOG_ONLY': elapsed_q,
             'p_correct_before': question['p_correct_before'],
+            'p_model_before': question.get('p_model_before', question['p_correct_before']),
             'half_life_days': question.get('half_life_days'),
             'dt_days': question.get('dt_days'),
             'features_before': question['features_before'],
             'selection_reason': question['reason'],
             'model_version': question['model_version'],
             'history_before': copy.deepcopy(question['history_before']),
+            # topic interest when the word was asked (personal_memory.py learns how it changes forgetting)
+            'interest_level': interest_before,
         }
         state['attempts'].append(attempt)
+
+        # Interest-knowledge loop, knowledge -> interest: the learner's own recall in the topic feeds or drains
+        # interest; help, retries, typed checks and the answer right after a "look again" card do not.
+        st = self._ensure_interest_state(state)
+        if session['kind'] == 'practice':
+            own = not (assisted_correct or passed_on_retry or typed_fallback_matched or after_intro or hint_used)
+            moved = istate.observe_answer(st, word['topic_id'], day_now, bool(int(correct)), counts=own)
+            attempt['interest_after'] = moved['after'] if own else None
+        istate.log_signal(st, 'response_seconds', day_now, word['topic_id'], min(elapsed_q, 600.0))
+        if outcome_kind in ('dont_know', 'speak_skipped'):
+            istate.log_signal(st, 'skip', day_now, word['topic_id'])
 
         if word['id'] in state.get('visual_review_queue', []):
             state['visual_review_queue'].remove(word['id'])
@@ -1336,10 +1775,13 @@ class TutorEngine:
             'expected': expected_es,
             'expected_with_article': f"{word.get('article', '')} {expected_es}".strip(),
             'english': word.get('english', ''),
-            'example': word.get('example_es', word.get('example', '')),
-            'example_en': word.get('example_en', ''),
+            'example': question.get('example_es') or word.get('example_es', word.get('example', '')),
+            'example_en': question.get('example_en') or word.get('example_en', ''),
+            'example_topic': question.get('example_topic'),
             'audio': self.audio_url(word['id']),
             'image': self.visual_url(word['id']),
+            # after a miss: look-alike spellings and known words close in meaning, to anchor the right word
+            'links': [] if raw_correct else self.word_links(state, word['id']),
             'format': actual_fmt,
             'category': question['category'],
             'p_correct_before': question['p_correct_before'],
@@ -1385,6 +1827,9 @@ class TutorEngine:
         prior_speak_tries = len(question.get('speak_attempts', []))
         last_pron = question.get('last_pronunciation')
 
+        history = list(state['attempts'])  # before this answer, for the personal note
+        today = self.effective_day(state)
+
         if dont_know:
             self._record_graded_attempt(
                 state,
@@ -1396,6 +1841,7 @@ class TutorEngine:
                 speak_tries=prior_speak_tries,
                 speak_eventually_passed=False if fmt == SPEAK else None,
             )
+            self._attach_personal_note(state, history, word, fmt, 'dont_know', today, missed_now=True)
             return
 
         if skip_speak:
@@ -1445,8 +1891,15 @@ class TutorEngine:
         grade = evaluate_spanish_text_answer(answer, word)
         if grade['match_kind'] == 'incorrect':
             grade = self._diagnose_wrong_answer(state, answer, word, grade)
+        # A wrong answer that is a near-miss of the target gets the exact slip (b/v, silent h, missing letter...).
+        slip = None
+        if grade['match_kind'] in ('close_typo', 'incorrect', 'accent_hint'):
+            slip = spelling_difference(answer, word['target_word'])
+            if slip and grade['match_kind'] != 'accent_hint':
+                grade = {**grade, 'hint': slip['text']}
         spelling_hint = {'match_kind': grade['match_kind'], 'text': grade['hint']} if grade['hint'] else None
         raw_correct = int(grade['correct'])
+        error_kind = None if grade['match_kind'] == 'exact' else error_kind_of(grade['match_kind'], slip)
 
         if fmt == SPEAK:
             # Typed fallback without mic never counts as spoken pass
@@ -1485,6 +1938,15 @@ class TutorEngine:
             hint_level=hint_lvl,
             assisted_correct=assisted,
         )
+        if error_kind:
+            self._attach_personal_note(state, history, word, fmt, error_kind, today, missed_now=not raw_correct)
+
+    def _attach_personal_note(self, state: dict, history: list[dict], word: dict, fmt: str, error_kind: str,
+                              today: float, missed_now: bool) -> None:
+        """Store the slip kind on the attempt and a short personal explanation on the feedback card."""
+        state['attempts'][-1]['error_kind'] = error_kind
+        if fmt in (TEXT, LISTEN):
+            state['feedback']['personal_note'] = personal_note(history, word, fmt, error_kind, today, missed_now)
 
     # ------------------------------------------------------------------
     # Error diagnosis, word mastery map, welcome back, topic progression
@@ -1699,6 +2161,61 @@ class TutorEngine:
             'words': items,
         }
 
+    def word_links(self, state: dict, word_id: str, met_only: bool = True) -> list[dict]:
+        """Links shown with a word: words close in meaning the learner has already met (a hook for the new word)
+        and look-alike spellings (the classic mix-ups, always shown). Display only, never used for selection."""
+        met = set(state.get('introduced_words', [])) | {a['word_id'] for a in state.get('attempts', [])}
+        out, seen = [], {word_id}
+        entry = self.links.get(word_id, {})
+        for kind in ('spelling', 'meaning', 'picture'):
+            for link in entry.get(kind, []):
+                wid = link['word_id']
+                if wid in seen or wid not in self.words:
+                    continue
+                if met_only and kind != 'spelling' and wid not in met:
+                    continue
+                w = self.words[wid]
+                out.append({'word_id': wid, 'kind': kind, 'english': w.get('english', ''),
+                            'spanish': f"{w.get('article', '')} {w['target_word']}".strip(), 'met': wid in met})
+                seen.add(wid)
+        return out[:4]
+
+    def dictionary(self, state: dict) -> dict:
+        """Every catalog word, grouped by topic, for the learner's dictionary screen.
+
+        Words of the learner's topics carry their status from word_mastery (new / learning / due / mastered)
+        and how often they were answered; words of other topics are listed as 'other_topic' so the learner
+        can browse the whole catalog. Read-only: it changes nothing in the learner's record.
+        """
+        mastery = {w['word_id']: w for w in self.word_mastery(state)['words']}
+        answered = Counter(a['word_id'] for a in state.get('attempts', []))
+        last_day = {a['word_id']: float(a['day']) for a in state.get('attempts', [])}
+        today = self.effective_day(state)
+        topic_order = list(state['topics']) + [t for t in self.topics if t not in state['topics']]
+        groups = []
+        for t in topic_order:
+            entries = []
+            for w in sorted((w for w in self.catalog['words'] if w['topic_id'] == t), key=lambda w: w['target_word']):
+                m = mastery.get(w['id'])
+                entries.append({
+                    'word_id': w['id'],
+                    'spanish': w['target_word'],
+                    'article': w.get('article', ''),
+                    'english': w.get('english', ''),
+                    'example_es': self.example_for(state, w)['es'],
+                    'example_en': self.example_for(state, w)['en'],
+                    'audio': self.audio_url(w['id']),
+                    'image': self.visual_url(w['id']),
+                    'status': m['status'] if m else 'other_topic',
+                    'p_now': m['p_now'] if m else None,
+                    'answered': answered.get(w['id'], 0),
+                    'days_since_seen': None if w['id'] not in last_day else round(max(0.0, today - last_day[w['id']]), 1),
+                    'links': self.word_links(state, w['id'], met_only=False),
+                })
+            groups.append({'topic': t, 'title': self.topics[t]['title'], 'chosen': t in state['topics'],
+                           'words': entries})
+        return {'topics': groups, 'total': sum(len(g['words']) for g in groups)}
+
     def welcome_back(self, state: dict, mastery: dict) -> dict | None:
         attempts = state.get('attempts', [])
         if not attempts:
@@ -1721,15 +2238,31 @@ class TutorEngine:
         ready = [t for t, st in mastery['topics'].items() if st['mastered_share'] >= TOPIC_UNLOCK_SHARE]
         if not remaining or not ready:
             return None
-        profile = self._interest_profile(state) or {}
+        # which topic to suggest is the learner's own choice to make, so it follows their stated interest even
+        # when word selection does not ('balanced')
+        profile = self._interest_profile(state) or (
+            self._static_interest_profile(state) if self.interest_mode != 'off' else None) or {}
         order = {t: i for i, t in enumerate(self._v2_topics)}
         nxt = sorted(remaining, key=lambda t: (-float(profile.get(t, 0.0)), order[t]))[0]
-        return {
+        out = {
             'topic': nxt,
             'title': self.topics[nxt]['title'],
             'because_of': [self.topics[t]['title'] for t in ready],
             'interest': round(float(profile.get(nxt, 0.0)), 4) if profile else None,
+            'options': [{'topic': nxt, 'title': self.topics[nxt]['title'], 'why': 'closest to your interests'}],
         }
+        if self.interest_mode == 'loop' and len(remaining) > 1:
+            # second option: the topic best connected to what the learner already knows (the widest bridge),
+            # so the learner chooses between "more of what I like" and "something new that links to it"
+            met = self._met_words(state)
+            def links_in(t):
+                return sum(1 for w in self.catalog['words'] if w['topic_id'] == t
+                           for kind in ('meaning', 'picture') for l in self.links.get(w['id'], {}).get(kind, [])
+                           if l['word_id'] in met)
+            alt = sorted((t for t in remaining if t != nxt), key=lambda t: (-links_in(t), order[t]))[0]
+            out['options'].append({'topic': alt, 'title': self.topics[alt]['title'],
+                                   'why': f'{links_in(alt)} links to words you know'})
+        return out
 
     def add_topic(self, state: dict, topic: str) -> None:
         if topic not in self._v2_topics:
@@ -1898,10 +2431,14 @@ class TutorEngine:
         # Expose reference_center key consistently for UI and pattern_guidance compatibility
         profile['group']['reference_center'] = profile['group']['center_original']
         profile['group']['reference_snapshots'] = profile['group']['snapshot_count']
+        # the automatic review-only rule is only worked out where the preview is shown (round summary)
+        pause = self.new_word_pause(state) if state.get('stage') == 'summary' else None
         next_round_preview = compute_round_plan(
             profile=profile,
             priors=self.unsupervised_bundle['priors'],
             has_visual_queue=bool(state.get('visual_review_queue')),
+            max_new=0 if pause else None,
+            new_paused_reason=pause,
         )
 
         chart, correct_so_far = [], 0
@@ -1914,6 +2451,7 @@ class TutorEngine:
             'correct': correct_so_far,
             'rate': correct_so_far / len(attempts) if attempts else None,
             'helped': sum(1 for a in all_attempts if is_helped_answer(a)),
+            'personal_memory': describe_personal(fit_personal(personal_rows(all_attempts))),
             'after_intro': sum(1 for a in all_attempts if a.get('after_intro')),
             'all_answers': len(all_attempts),
             'modes': modes,
@@ -1976,6 +2514,8 @@ class TutorEngine:
                         {
                             'option_key': o['option_key'],
                             'image': o['image'],
+                            # accessible name of the picture (its English meaning) for screen-reader users
+                            'label': self.words[o['word_id']].get('english', '') if o.get('word_id') in self.words else '',
                             'eliminated': o['option_key'] in eliminated_keys,
                         }
                         for o in q.get('visual_options', [])
@@ -2017,6 +2557,10 @@ class TutorEngine:
                 ),
                 'letter_hint': None,
             }
+            if mode in (TEXT, LISTEN) and question['prediction']:
+                # The answer must not appear on screen while the question is open (e.g. a co-error rule
+                # "learners who miss 'conejo' also miss 'gato'" when gato is the word being asked).
+                question['prediction'] = hide_word(question['prediction'], word['target_word'])
             if mode == SPEAK:
                 speak_tries = len(q.get('speak_attempts', []))
                 question['speak_target'] = {
@@ -2098,8 +2642,10 @@ class TutorEngine:
                 'models': ['hist_gradient_boosting', 'extended_hlr', 'kmeans_3', 'gmm', 'pca', 'isolation_forest'],
             },
             'interest_check': self.interest_check_due(state),
+            'interest_trace': self.interest_trace(state),
             'mastery': mastery,
             'welcome_back': self.welcome_back(state, mastery),
+            'diagnostic_estimate': self.diagnostic_estimate(state) if state.get('diagnostic_complete') else None,
             'topic_suggestion': self.topic_suggestion(state, mastery),
             'notice': state.get('model_update_notice'),
             'stage': state['stage'],

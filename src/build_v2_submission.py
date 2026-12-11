@@ -25,7 +25,8 @@ def collect_v2_files() -> list[tuple[Path, str]]:
         for path in sorted(base.rglob('*')):
             if not path.is_file():
                 continue
-            if '__pycache__' in path.parts or 'whisper_cache' in path.parts:
+            # downloaded model caches are fetched by Kurulum.cmd (setup_v2_offline.py --download-if-missing)
+            if '__pycache__' in path.parts or 'whisper_cache' in path.parts or 'text_embed_minilm' in path.parts:
                 continue
             if path.suffix in {'.sqlite3', '.db', '.log', '.pyc'}:
                 continue

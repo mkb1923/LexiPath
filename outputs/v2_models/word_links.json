@@ -1,0 +1,2616 @@
+{
+ "what": "Links between catalog words (display only): meaning = MiniLM cosine of English glosses (>= 0.45, top 3); spelling = relative edit distance <= 0.34; picture = 359-D vision k-NN (top 2).",
+ "links": {
+  "gato": {
+   "meaning": [
+    {
+     "word_id": "perro",
+     "score": 0.673
+    },
+    {
+     "word_id": "pajaro",
+     "score": 0.531
+    },
+    {
+     "word_id": "conejo",
+     "score": 0.523
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "pato",
+     "score": 0.75
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "cerdo",
+     "score": 0.7
+    },
+    {
+     "word_id": "perro",
+     "score": 0.877
+    }
+   ]
+  },
+  "perro": {
+   "meaning": [
+    {
+     "word_id": "gato",
+     "score": 0.673
+    },
+    {
+     "word_id": "pajaro",
+     "score": 0.572
+    },
+    {
+     "word_id": "caballo",
+     "score": 0.562
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "gato",
+     "score": 0.877
+    },
+    {
+     "word_id": "cerdo",
+     "score": 0.766
+    }
+   ]
+  },
+  "oso": {
+   "meaning": [
+    {
+     "word_id": "toro",
+     "score": 0.57
+    },
+    {
+     "word_id": "conejo",
+     "score": 0.526
+    },
+    {
+     "word_id": "perro",
+     "score": 0.501
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "toro",
+     "score": 0.557
+    },
+    {
+     "word_id": "perro",
+     "score": 0.47
+    }
+   ]
+  },
+  "mono": {
+   "meaning": [
+    {
+     "word_id": "elefante",
+     "score": 0.557
+    },
+    {
+     "word_id": "leon",
+     "score": 0.496
+    },
+    {
+     "word_id": "perro",
+     "score": 0.473
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.529
+    },
+    {
+     "word_id": "toro",
+     "score": 0.632
+    }
+   ]
+  },
+  "raton": {
+   "meaning": [],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.605
+    },
+    {
+     "word_id": "cerdo",
+     "score": 0.654
+    }
+   ]
+  },
+  "caballo": {
+   "meaning": [
+    {
+     "word_id": "perro",
+     "score": 0.562
+    },
+    {
+     "word_id": "elefante",
+     "score": 0.521
+    },
+    {
+     "word_id": "pescado",
+     "score": 0.492
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "leon",
+     "score": 0.509
+    },
+    {
+     "word_id": "toro",
+     "score": 0.439
+    }
+   ]
+  },
+  "pollo": {
+   "meaning": [
+    {
+     "word_id": "carne",
+     "score": 0.69
+    },
+    {
+     "word_id": "pajaro",
+     "score": 0.634
+    },
+    {
+     "word_id": "huevo",
+     "score": 0.603
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.699
+    },
+    {
+     "word_id": "conejo",
+     "score": 0.715
+    }
+   ]
+  },
+  "pescado": {
+   "meaning": [
+    {
+     "word_id": "carne",
+     "score": 0.578
+    },
+    {
+     "word_id": "agua",
+     "score": 0.539
+    },
+    {
+     "word_id": "pollo",
+     "score": 0.533
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "gato",
+     "score": 0.628
+    },
+    {
+     "word_id": "perro",
+     "score": 0.653
+    }
+   ]
+  },
+  "pato": {
+   "meaning": [
+    {
+     "word_id": "pajaro",
+     "score": 0.635
+    },
+    {
+     "word_id": "tortuga",
+     "score": 0.58
+    },
+    {
+     "word_id": "huevo",
+     "score": 0.545
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "plato",
+     "score": 0.8
+    },
+    {
+     "word_id": "gato",
+     "score": 0.75
+    },
+    {
+     "word_id": "zapato",
+     "score": 0.667
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.336
+    },
+    {
+     "word_id": "raton",
+     "score": 0.451
+    }
+   ]
+  },
+  "toro": {
+   "meaning": [
+    {
+     "word_id": "oso",
+     "score": 0.57
+    },
+    {
+     "word_id": "perro",
+     "score": 0.517
+    },
+    {
+     "word_id": "conejo",
+     "score": 0.498
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "gato",
+     "score": 0.668
+    },
+    {
+     "word_id": "perro",
+     "score": 0.716
+    }
+   ]
+  },
+  "leon": {
+   "meaning": [
+    {
+     "word_id": "gato",
+     "score": 0.512
+    },
+    {
+     "word_id": "elefante",
+     "score": 0.51
+    },
+    {
+     "word_id": "mono",
+     "score": 0.496
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "mono",
+     "score": 0.492
+    },
+    {
+     "word_id": "caballo",
+     "score": 0.509
+    }
+   ]
+  },
+  "pinguino": {
+   "meaning": [
+    {
+     "word_id": "pajaro",
+     "score": 0.524
+    },
+    {
+     "word_id": "tortuga",
+     "score": 0.487
+    },
+    {
+     "word_id": "pollo",
+     "score": 0.474
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.482
+    },
+    {
+     "word_id": "pollo",
+     "score": 0.56
+    }
+   ]
+  },
+  "tortuga": {
+   "meaning": [
+    {
+     "word_id": "pato",
+     "score": 0.58
+    },
+    {
+     "word_id": "pajaro",
+     "score": 0.58
+    },
+    {
+     "word_id": "conejo",
+     "score": 0.559
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.432
+    },
+    {
+     "word_id": "pescado",
+     "score": 0.455
+    }
+   ]
+  },
+  "cerdo": {
+   "meaning": [
+    {
+     "word_id": "conejo",
+     "score": 0.606
+    },
+    {
+     "word_id": "carne",
+     "score": 0.505
+    },
+    {
+     "word_id": "perro",
+     "score": 0.493
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.766
+    },
+    {
+     "word_id": "gato",
+     "score": 0.7
+    }
+   ]
+  },
+  "conejo": {
+   "meaning": [
+    {
+     "word_id": "cerdo",
+     "score": 0.606
+    },
+    {
+     "word_id": "tortuga",
+     "score": 0.559
+    },
+    {
+     "word_id": "pajaro",
+     "score": 0.545
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "pollo",
+     "score": 0.715
+    },
+    {
+     "word_id": "elefante",
+     "score": 0.713
+    }
+   ]
+  },
+  "pajaro": {
+   "meaning": [
+    {
+     "word_id": "pato",
+     "score": 0.635
+    },
+    {
+     "word_id": "pollo",
+     "score": 0.634
+    },
+    {
+     "word_id": "tortuga",
+     "score": 0.58
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "gato",
+     "score": 0.333
+    },
+    {
+     "word_id": "cerdo",
+     "score": 0.34
+    }
+   ]
+  },
+  "elefante": {
+   "meaning": [
+    {
+     "word_id": "mono",
+     "score": 0.557
+    },
+    {
+     "word_id": "caballo",
+     "score": 0.521
+    },
+    {
+     "word_id": "leon",
+     "score": 0.51
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.648
+    },
+    {
+     "word_id": "conejo",
+     "score": 0.713
+    }
+   ]
+  },
+  "arana": {
+   "meaning": [
+    {
+     "word_id": "queso",
+     "score": 0.585
+    },
+    {
+     "word_id": "leon",
+     "score": 0.476
+    },
+    {
+     "word_id": "pajaro",
+     "score": 0.47
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "perro",
+     "score": 0.511
+    },
+    {
+     "word_id": "pescado",
+     "score": 0.524
+    }
+   ]
+  },
+  "agua": {
+   "meaning": [
+    {
+     "word_id": "jugo",
+     "score": 0.597
+    },
+    {
+     "word_id": "leche",
+     "score": 0.553
+    },
+    {
+     "word_id": "pescado",
+     "score": 0.539
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "huevo",
+     "score": 0.705
+    },
+    {
+     "word_id": "leche",
+     "score": 0.727
+    }
+   ]
+  },
+  "pan": {
+   "meaning": [
+    {
+     "word_id": "queso",
+     "score": 0.516
+    },
+    {
+     "word_id": "huevo",
+     "score": 0.501
+    },
+    {
+     "word_id": "horno",
+     "score": 0.494
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "huevo",
+     "score": 0.854
+    },
+    {
+     "word_id": "papa",
+     "score": 0.862
+    }
+   ]
+  },
+  "pasta": {
+   "meaning": [
+    {
+     "word_id": "queso",
+     "score": 0.631
+    },
+    {
+     "word_id": "sopa",
+     "score": 0.538
+    },
+    {
+     "word_id": "tomate",
+     "score": 0.532
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "queso",
+     "score": 0.715
+    },
+    {
+     "word_id": "cafe",
+     "score": 0.739
+    }
+   ]
+  },
+  "leche": {
+   "meaning": [
+    {
+     "word_id": "queso",
+     "score": 0.634
+    },
+    {
+     "word_id": "botella",
+     "score": 0.577
+    },
+    {
+     "word_id": "agua",
+     "score": 0.553
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "papa",
+     "score": 0.789
+    },
+    {
+     "word_id": "huevo",
+     "score": 0.81
+    }
+   ]
+  },
+  "queso": {
+   "meaning": [
+    {
+     "word_id": "leche",
+     "score": 0.634
+    },
+    {
+     "word_id": "pasta",
+     "score": 0.631
+    },
+    {
+     "word_id": "arana",
+     "score": 0.585
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "limon",
+     "score": 0.902
+    },
+    {
+     "word_id": "papa",
+     "score": 0.834
+    }
+   ]
+  },
+  "manzana": {
+   "meaning": [
+    {
+     "word_id": "telefono",
+     "score": 0.509
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "tomate",
+     "score": 0.746
+    },
+    {
+     "word_id": "carne",
+     "score": 0.672
+    }
+   ]
+  },
+  "carne": {
+   "meaning": [
+    {
+     "word_id": "pollo",
+     "score": 0.69
+    },
+    {
+     "word_id": "pescado",
+     "score": 0.578
+    },
+    {
+     "word_id": "queso",
+     "score": 0.577
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "cafe",
+     "score": 0.718
+    },
+    {
+     "word_id": "pan",
+     "score": 0.75
+    }
+   ]
+  },
+  "sopa": {
+   "meaning": [
+    {
+     "word_id": "pasta",
+     "score": 0.538
+    },
+    {
+     "word_id": "cuchara",
+     "score": 0.509
+    },
+    {
+     "word_id": "agua",
+     "score": 0.496
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "sofa",
+     "score": 0.75
+    },
+    {
+     "word_id": "ropa",
+     "score": 0.75
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "pan",
+     "score": 0.673
+    },
+    {
+     "word_id": "cafe",
+     "score": 0.732
+    }
+   ]
+  },
+  "arroz": {
+   "meaning": [
+    {
+     "word_id": "papa",
+     "score": 0.513
+    },
+    {
+     "word_id": "pasta",
+     "score": 0.502
+    },
+    {
+     "word_id": "pollo",
+     "score": 0.502
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "manzana",
+     "score": 0.621
+    },
+    {
+     "word_id": "carne",
+     "score": 0.645
+    }
+   ]
+  },
+  "papa": {
+   "meaning": [
+    {
+     "word_id": "tomate",
+     "score": 0.573
+    },
+    {
+     "word_id": "pollo",
+     "score": 0.538
+    },
+    {
+     "word_id": "fresa",
+     "score": 0.523
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "cebolla",
+     "score": 0.915
+    },
+    {
+     "word_id": "huevo",
+     "score": 0.965
+    }
+   ]
+  },
+  "limon": {
+   "meaning": [
+    {
+     "word_id": "jugo",
+     "score": 0.554
+    },
+    {
+     "word_id": "pollo",
+     "score": 0.466
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "queso",
+     "score": 0.902
+    },
+    {
+     "word_id": "huevo",
+     "score": 0.788
+    }
+   ]
+  },
+  "tomate": {
+   "meaning": [
+    {
+     "word_id": "papa",
+     "score": 0.573
+    },
+    {
+     "word_id": "fresa",
+     "score": 0.556
+    },
+    {
+     "word_id": "pasta",
+     "score": 0.532
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "arroz",
+     "score": 0.554
+    },
+    {
+     "word_id": "manzana",
+     "score": 0.746
+    }
+   ]
+  },
+  "huevo": {
+   "meaning": [
+    {
+     "word_id": "pollo",
+     "score": 0.603
+    },
+    {
+     "word_id": "pato",
+     "score": 0.545
+    },
+    {
+     "word_id": "pajaro",
+     "score": 0.543
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "papa",
+     "score": 0.965
+    },
+    {
+     "word_id": "cebolla",
+     "score": 0.934
+    }
+   ]
+  },
+  "cebolla": {
+   "meaning": [
+    {
+     "word_id": "cocinero",
+     "score": 0.477
+    },
+    {
+     "word_id": "sopa",
+     "score": 0.476
+    },
+    {
+     "word_id": "papa",
+     "score": 0.458
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "papa",
+     "score": 0.915
+    },
+    {
+     "word_id": "huevo",
+     "score": 0.934
+    }
+   ]
+  },
+  "fresa": {
+   "meaning": [
+    {
+     "word_id": "tomate",
+     "score": 0.556
+    },
+    {
+     "word_id": "jugo",
+     "score": 0.549
+    },
+    {
+     "word_id": "papa",
+     "score": 0.523
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "manzana",
+     "score": 0.499
+    },
+    {
+     "word_id": "tomate",
+     "score": 0.517
+    }
+   ]
+  },
+  "jugo": {
+   "meaning": [
+    {
+     "word_id": "agua",
+     "score": 0.597
+    },
+    {
+     "word_id": "limon",
+     "score": 0.554
+    },
+    {
+     "word_id": "fresa",
+     "score": 0.549
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "queso",
+     "score": 0.551
+    },
+    {
+     "word_id": "limon",
+     "score": 0.582
+    }
+   ]
+  },
+  "te": {
+   "meaning": [
+    {
+     "word_id": "cafe",
+     "score": 0.612
+    },
+    {
+     "word_id": "cuchara",
+     "score": 0.531
+    },
+    {
+     "word_id": "leche",
+     "score": 0.52
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "tomate",
+     "score": 0.507
+    },
+    {
+     "word_id": "leche",
+     "score": 0.482
+    }
+   ]
+  },
+  "cafe": {
+   "meaning": [
+    {
+     "word_id": "te",
+     "score": 0.612
+    },
+    {
+     "word_id": "leche",
+     "score": 0.529
+    },
+    {
+     "word_id": "agua",
+     "score": 0.498
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "pasta",
+     "score": 0.739
+    },
+    {
+     "word_id": "sopa",
+     "score": 0.732
+    }
+   ]
+  },
+  "casa": {
+   "meaning": [
+    {
+     "word_id": "puerta",
+     "score": 0.556
+    },
+    {
+     "word_id": "cocina",
+     "score": 0.544
+    },
+    {
+     "word_id": "bano",
+     "score": 0.505
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "cama",
+     "score": 0.75
+    },
+    {
+     "word_id": "camisa",
+     "score": 0.667
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "ventana",
+     "score": 0.838
+    },
+    {
+     "word_id": "puerta",
+     "score": 0.897
+    }
+   ]
+  },
+  "puerta": {
+   "meaning": [
+    {
+     "word_id": "casa",
+     "score": 0.556
+    },
+    {
+     "word_id": "ventana",
+     "score": 0.543
+    },
+    {
+     "word_id": "cuchillo",
+     "score": 0.519
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "casa",
+     "score": 0.897
+    },
+    {
+     "word_id": "plato",
+     "score": 0.885
+    }
+   ]
+  },
+  "ventana": {
+   "meaning": [
+    {
+     "word_id": "puerta",
+     "score": 0.543
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "plato",
+     "score": 0.908
+    },
+    {
+     "word_id": "bano",
+     "score": 0.913
+    }
+   ]
+  },
+  "cama": {
+   "meaning": [
+    {
+     "word_id": "reina",
+     "score": 0.511
+    },
+    {
+     "word_id": "casa",
+     "score": 0.504
+    },
+    {
+     "word_id": "rey",
+     "score": 0.476
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "casa",
+     "score": 0.75
+    },
+    {
+     "word_id": "camisa",
+     "score": 0.667
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "ventana",
+     "score": 0.737
+    },
+    {
+     "word_id": "sofa",
+     "score": 0.851
+    }
+   ]
+  },
+  "mesa": {
+   "meaning": [
+    {
+     "word_id": "escritorio",
+     "score": 0.497
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "casa",
+     "score": 0.477
+    },
+    {
+     "word_id": "puerta",
+     "score": 0.488
+    }
+   ]
+  },
+  "silla": {
+   "meaning": [
+    {
+     "word_id": "sofa",
+     "score": 0.605
+    },
+    {
+     "word_id": "escritorio",
+     "score": 0.592
+    },
+    {
+     "word_id": "mujer",
+     "score": 0.474
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "puerta",
+     "score": 0.714
+    },
+    {
+     "word_id": "casa",
+     "score": 0.686
+    }
+   ]
+  },
+  "sofa": {
+   "meaning": [
+    {
+     "word_id": "silla",
+     "score": 0.605
+    },
+    {
+     "word_id": "escritorio",
+     "score": 0.499
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "sopa",
+     "score": 0.75
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "ventana",
+     "score": 0.854
+    },
+    {
+     "word_id": "bano",
+     "score": 0.86
+    }
+   ]
+  },
+  "lampara": {
+   "meaning": [],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "puerta",
+     "score": 0.659
+    },
+    {
+     "word_id": "casa",
+     "score": 0.621
+    }
+   ]
+  },
+  "cocina": {
+   "meaning": [
+    {
+     "word_id": "cocinero",
+     "score": 0.695
+    },
+    {
+     "word_id": "horno",
+     "score": 0.599
+    },
+    {
+     "word_id": "casa",
+     "score": 0.544
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "casa",
+     "score": 0.715
+    },
+    {
+     "word_id": "cuchillo",
+     "score": 0.732
+    }
+   ]
+  },
+  "bano": {
+   "meaning": [
+    {
+     "word_id": "casa",
+     "score": 0.505
+    },
+    {
+     "word_id": "cocina",
+     "score": 0.493
+    },
+    {
+     "word_id": "agua",
+     "score": 0.486
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "ventana",
+     "score": 0.913
+    },
+    {
+     "word_id": "plato",
+     "score": 0.937
+    }
+   ]
+  },
+  "horno": {
+   "meaning": [
+    {
+     "word_id": "cocina",
+     "score": 0.599
+    },
+    {
+     "word_id": "cocinero",
+     "score": 0.523
+    },
+    {
+     "word_id": "pan",
+     "score": 0.494
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "lampara",
+     "score": 0.452
+    },
+    {
+     "word_id": "espejo",
+     "score": 0.571
+    }
+   ]
+  },
+  "escritorio": {
+   "meaning": [
+    {
+     "word_id": "silla",
+     "score": 0.592
+    },
+    {
+     "word_id": "sofa",
+     "score": 0.499
+    },
+    {
+     "word_id": "mesa",
+     "score": 0.497
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "horno",
+     "score": 0.425
+    },
+    {
+     "word_id": "espejo",
+     "score": 0.512
+    }
+   ]
+  },
+  "espejo": {
+   "meaning": [],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "ventana",
+     "score": 0.803
+    },
+    {
+     "word_id": "puerta",
+     "score": 0.758
+    }
+   ]
+  },
+  "plato": {
+   "meaning": [
+    {
+     "word_id": "camisa",
+     "score": 0.499
+    },
+    {
+     "word_id": "carne",
+     "score": 0.485
+    },
+    {
+     "word_id": "pasta",
+     "score": 0.45
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "pato",
+     "score": 0.8
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "bano",
+     "score": 0.937
+    },
+    {
+     "word_id": "ventana",
+     "score": 0.908
+    }
+   ]
+  },
+  "cuchara": {
+   "meaning": [
+    {
+     "word_id": "te",
+     "score": 0.531
+    },
+    {
+     "word_id": "sopa",
+     "score": 0.509
+    },
+    {
+     "word_id": "cuchillo",
+     "score": 0.505
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "ventana",
+     "score": 0.79
+    },
+    {
+     "word_id": "cuchillo",
+     "score": 0.863
+    }
+   ]
+  },
+  "cuchillo": {
+   "meaning": [
+    {
+     "word_id": "cocinero",
+     "score": 0.573
+    },
+    {
+     "word_id": "puerta",
+     "score": 0.519
+    },
+    {
+     "word_id": "cocina",
+     "score": 0.513
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "plato",
+     "score": 0.907
+    },
+    {
+     "word_id": "bano",
+     "score": 0.907
+    }
+   ]
+  },
+  "camisa": {
+   "meaning": [
+    {
+     "word_id": "ropa",
+     "score": 0.659
+    },
+    {
+     "word_id": "sueter",
+     "score": 0.611
+    },
+    {
+     "word_id": "cinturon",
+     "score": 0.565
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "casa",
+     "score": 0.667
+    },
+    {
+     "word_id": "cama",
+     "score": 0.667
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "zapato",
+     "score": 0.64
+    },
+    {
+     "word_id": "abrigo",
+     "score": 0.703
+    }
+   ]
+  },
+  "zapato": {
+   "meaning": [
+    {
+     "word_id": "botas",
+     "score": 0.667
+    },
+    {
+     "word_id": "pantalones",
+     "score": 0.507
+    },
+    {
+     "word_id": "cuchillo",
+     "score": 0.461
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "pato",
+     "score": 0.667
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "abrigo",
+     "score": 0.766
+    },
+    {
+     "word_id": "botas",
+     "score": 0.803
+    }
+   ]
+  },
+  "abrigo": {
+   "meaning": [
+    {
+     "word_id": "sueter",
+     "score": 0.524
+    },
+    {
+     "word_id": "ropa",
+     "score": 0.516
+    },
+    {
+     "word_id": "traje",
+     "score": 0.497
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "botas",
+     "score": 0.748
+    },
+    {
+     "word_id": "zapato",
+     "score": 0.766
+    }
+   ]
+  },
+  "sombrero": {
+   "meaning": [
+    {
+     "word_id": "corbata",
+     "score": 0.484
+    },
+    {
+     "word_id": "camisa",
+     "score": 0.475
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "zapato",
+     "score": 0.741
+    },
+    {
+     "word_id": "abrigo",
+     "score": 0.683
+    }
+   ]
+  },
+  "corbata": {
+   "meaning": [
+    {
+     "word_id": "sombrero",
+     "score": 0.484
+    },
+    {
+     "word_id": "llaves",
+     "score": 0.474
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "vestido",
+     "score": 0.385
+    },
+    {
+     "word_id": "abrigo",
+     "score": 0.359
+    }
+   ]
+  },
+  "traje": {
+   "meaning": [
+    {
+     "word_id": "vestido",
+     "score": 0.591
+    },
+    {
+     "word_id": "ropa",
+     "score": 0.578
+    },
+    {
+     "word_id": "camisa",
+     "score": 0.534
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "falda",
+     "score": 0.484
+    },
+    {
+     "word_id": "sueter",
+     "score": 0.351
+    }
+   ]
+  },
+  "falda": {
+   "meaning": [
+    {
+     "word_id": "vestido",
+     "score": 0.631
+    },
+    {
+     "word_id": "pantalones",
+     "score": 0.537
+    },
+    {
+     "word_id": "ropa",
+     "score": 0.524
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "traje",
+     "score": 0.484
+    },
+    {
+     "word_id": "pantalones",
+     "score": 0.514
+    }
+   ]
+  },
+  "botas": {
+   "meaning": [
+    {
+     "word_id": "zapato",
+     "score": 0.667
+    },
+    {
+     "word_id": "pantalones",
+     "score": 0.466
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "zapato",
+     "score": 0.803
+    },
+    {
+     "word_id": "abrigo",
+     "score": 0.748
+    }
+   ]
+  },
+  "ropa": {
+   "meaning": [
+    {
+     "word_id": "pantalones",
+     "score": 0.718
+    },
+    {
+     "word_id": "camisa",
+     "score": 0.659
+    },
+    {
+     "word_id": "vestido",
+     "score": 0.632
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "sopa",
+     "score": 0.75
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "camisa",
+     "score": 0.506
+    },
+    {
+     "word_id": "botas",
+     "score": 0.502
+    }
+   ]
+  },
+  "vestido": {
+   "meaning": [
+    {
+     "word_id": "ropa",
+     "score": 0.632
+    },
+    {
+     "word_id": "falda",
+     "score": 0.631
+    },
+    {
+     "word_id": "traje",
+     "score": 0.591
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "abrigo",
+     "score": 0.742
+    },
+    {
+     "word_id": "pantalones",
+     "score": 0.729
+    }
+   ]
+  },
+  "pantalones": {
+   "meaning": [
+    {
+     "word_id": "ropa",
+     "score": 0.718
+    },
+    {
+     "word_id": "falda",
+     "score": 0.537
+    },
+    {
+     "word_id": "traje",
+     "score": 0.52
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "zapato",
+     "score": 0.546
+    },
+    {
+     "word_id": "vestido",
+     "score": 0.729
+    }
+   ]
+  },
+  "sueter": {
+   "meaning": [
+    {
+     "word_id": "camisa",
+     "score": 0.611
+    },
+    {
+     "word_id": "ropa",
+     "score": 0.592
+    },
+    {
+     "word_id": "abrigo",
+     "score": 0.524
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "abrigo",
+     "score": 0.436
+    },
+    {
+     "word_id": "sombrero",
+     "score": 0.479
+    }
+   ]
+  },
+  "cinturon": {
+   "meaning": [
+    {
+     "word_id": "camisa",
+     "score": 0.565
+    },
+    {
+     "word_id": "pantalones",
+     "score": 0.512
+    },
+    {
+     "word_id": "falda",
+     "score": 0.494
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "cartera",
+     "score": 0.519
+    },
+    {
+     "word_id": "botas",
+     "score": 0.493
+    }
+   ]
+  },
+  "cartera": {
+   "meaning": [
+    {
+     "word_id": "telefono",
+     "score": 0.525
+    },
+    {
+     "word_id": "dinero",
+     "score": 0.484
+    },
+    {
+     "word_id": "botella",
+     "score": 0.48
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "carta",
+     "score": 0.714
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "cinturon",
+     "score": 0.519
+    },
+    {
+     "word_id": "ropa",
+     "score": 0.429
+    }
+   ]
+  },
+  "paraguas": {
+   "meaning": [
+    {
+     "word_id": "sueter",
+     "score": 0.453
+    },
+    {
+     "word_id": "agua",
+     "score": 0.451
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "abrigo",
+     "score": 0.675
+    },
+    {
+     "word_id": "reloj",
+     "score": 0.619
+    }
+   ]
+  },
+  "reloj": {
+   "meaning": [
+    {
+     "word_id": "television",
+     "score": 0.456
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "pantalones",
+     "score": 0.4
+    },
+    {
+     "word_id": "paraguas",
+     "score": 0.619
+    }
+   ]
+  },
+  "hombre": {
+   "meaning": [
+    {
+     "word_id": "nino",
+     "score": 0.596
+    },
+    {
+     "word_id": "hermano",
+     "score": 0.581
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "tio",
+     "score": 0.971
+    },
+    {
+     "word_id": "mujer",
+     "score": 0.923
+    }
+   ]
+  },
+  "mujer": {
+   "meaning": [
+    {
+     "word_id": "abuela",
+     "score": 0.555
+    },
+    {
+     "word_id": "nina",
+     "score": 0.545
+    },
+    {
+     "word_id": "silla",
+     "score": 0.474
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "hombre",
+     "score": 0.923
+    },
+    {
+     "word_id": "tio",
+     "score": 0.909
+    }
+   ]
+  },
+  "nino": {
+   "meaning": [
+    {
+     "word_id": "hermano",
+     "score": 0.608
+    },
+    {
+     "word_id": "nina",
+     "score": 0.599
+    },
+    {
+     "word_id": "hombre",
+     "score": 0.596
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "nina",
+     "score": 0.75
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "nina",
+     "score": 0.808
+    },
+    {
+     "word_id": "tio",
+     "score": 0.787
+    }
+   ]
+  },
+  "nina": {
+   "meaning": [
+    {
+     "word_id": "nino",
+     "score": 0.599
+    },
+    {
+     "word_id": "mujer",
+     "score": 0.545
+    },
+    {
+     "word_id": "hermana",
+     "score": 0.493
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "nino",
+     "score": 0.75
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "tio",
+     "score": 0.778
+    },
+    {
+     "word_id": "nino",
+     "score": 0.808
+    }
+   ]
+  },
+  "hermano": {
+   "meaning": [
+    {
+     "word_id": "nino",
+     "score": 0.608
+    },
+    {
+     "word_id": "hermana",
+     "score": 0.608
+    },
+    {
+     "word_id": "hombre",
+     "score": 0.581
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "hermana",
+     "score": 0.857
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "hermana",
+     "score": 0.295
+    },
+    {
+     "word_id": "cocinero",
+     "score": 0.33
+    }
+   ]
+  },
+  "hermana": {
+   "meaning": [
+    {
+     "word_id": "tia",
+     "score": 0.634
+    },
+    {
+     "word_id": "hermano",
+     "score": 0.608
+    },
+    {
+     "word_id": "tio",
+     "score": 0.549
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "hermano",
+     "score": 0.857
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "cocinero",
+     "score": 0.487
+    },
+    {
+     "word_id": "hermano",
+     "score": 0.295
+    }
+   ]
+  },
+  "abuelo": {
+   "meaning": [
+    {
+     "word_id": "abuela",
+     "score": 0.784
+    },
+    {
+     "word_id": "tio",
+     "score": 0.726
+    },
+    {
+     "word_id": "tia",
+     "score": 0.595
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "abuela",
+     "score": 0.833
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "hombre",
+     "score": 0.855
+    },
+    {
+     "word_id": "tio",
+     "score": 0.817
+    }
+   ]
+  },
+  "abuela": {
+   "meaning": [
+    {
+     "word_id": "abuelo",
+     "score": 0.784
+    },
+    {
+     "word_id": "tia",
+     "score": 0.688
+    },
+    {
+     "word_id": "tio",
+     "score": 0.588
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "abuelo",
+     "score": 0.833
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "hombre",
+     "score": 0.636
+    },
+    {
+     "word_id": "abuelo",
+     "score": 0.782
+    }
+   ]
+  },
+  "tio": {
+   "meaning": [
+    {
+     "word_id": "tia",
+     "score": 0.735
+    },
+    {
+     "word_id": "abuelo",
+     "score": 0.726
+    },
+    {
+     "word_id": "abuela",
+     "score": 0.588
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "tia",
+     "score": 0.667
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "mujer",
+     "score": 0.909
+    },
+    {
+     "word_id": "hombre",
+     "score": 0.971
+    }
+   ]
+  },
+  "tia": {
+   "meaning": [
+    {
+     "word_id": "tio",
+     "score": 0.735
+    },
+    {
+     "word_id": "abuela",
+     "score": 0.688
+    },
+    {
+     "word_id": "hermana",
+     "score": 0.634
+    }
+   ],
+   "spelling": [
+    {
+     "word_id": "tio",
+     "score": 0.667
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "doctor",
+     "score": 0.38
+    },
+    {
+     "word_id": "abuela",
+     "score": 0.428
+    }
+   ]
+  },
+  "doctor": {
+   "meaning": [
+    {
+     "word_id": "hospital",
+     "score": 0.598
+    },
+    {
+     "word_id": "policia",
+     "score": 0.546
+    },
+    {
+     "word_id": "maestro",
+     "score": 0.512
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "tia",
+     "score": 0.38
+    },
+    {
+     "word_id": "rey",
+     "score": 0.244
+    }
+   ]
+  },
+  "maestro": {
+   "meaning": [
+    {
+     "word_id": "doctor",
+     "score": 0.512
+    },
+    {
+     "word_id": "policia",
+     "score": 0.48
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "tia",
+     "score": 0.326
+    },
+    {
+     "word_id": "hermano",
+     "score": 0.279
+    }
+   ]
+  },
+  "policia": {
+   "meaning": [
+    {
+     "word_id": "doctor",
+     "score": 0.546
+    },
+    {
+     "word_id": "maestro",
+     "score": 0.48
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "abuelo",
+     "score": 0.284
+    },
+    {
+     "word_id": "rey",
+     "score": 0.451
+    }
+   ]
+  },
+  "cocinero": {
+   "meaning": [
+    {
+     "word_id": "cocina",
+     "score": 0.695
+    },
+    {
+     "word_id": "cuchillo",
+     "score": 0.573
+    },
+    {
+     "word_id": "horno",
+     "score": 0.523
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "hermana",
+     "score": 0.487
+    },
+    {
+     "word_id": "tia",
+     "score": 0.347
+    }
+   ]
+  },
+  "rey": {
+   "meaning": [
+    {
+     "word_id": "reina",
+     "score": 0.691
+    },
+    {
+     "word_id": "cama",
+     "score": 0.476
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "tio",
+     "score": 0.518
+    },
+    {
+     "word_id": "nino",
+     "score": 0.55
+    }
+   ]
+  },
+  "reina": {
+   "meaning": [
+    {
+     "word_id": "rey",
+     "score": 0.691
+    },
+    {
+     "word_id": "cama",
+     "score": 0.511
+    },
+    {
+     "word_id": "hermana",
+     "score": 0.462
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "tio",
+     "score": 0.49
+    },
+    {
+     "word_id": "rey",
+     "score": 0.457
+    }
+   ]
+  },
+  "libro": {
+   "meaning": [],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "diario",
+     "score": 0.724
+    },
+    {
+     "word_id": "carta",
+     "score": 0.577
+    }
+   ]
+  },
+  "diario": {
+   "meaning": [],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "carta",
+     "score": 0.597
+    },
+    {
+     "word_id": "libro",
+     "score": 0.724
+    }
+   ]
+  },
+  "carta": {
+   "meaning": [],
+   "spelling": [
+    {
+     "word_id": "cartera",
+     "score": 0.714
+    }
+   ],
+   "picture": [
+    {
+     "word_id": "libro",
+     "score": 0.577
+    },
+    {
+     "word_id": "diario",
+     "score": 0.597
+    }
+   ]
+  },
+  "television": {
+   "meaning": [
+    {
+     "word_id": "telefono",
+     "score": 0.495
+    },
+    {
+     "word_id": "dinero",
+     "score": 0.477
+    },
+    {
+     "word_id": "casa",
+     "score": 0.467
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "libro",
+     "score": 0.32
+    },
+    {
+     "word_id": "estacion",
+     "score": 0.438
+    }
+   ]
+  },
+  "dinero": {
+   "meaning": [
+    {
+     "word_id": "telefono",
+     "score": 0.49
+    },
+    {
+     "word_id": "cartera",
+     "score": 0.484
+    },
+    {
+     "word_id": "television",
+     "score": 0.477
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "piscina",
+     "score": 0.361
+    },
+    {
+     "word_id": "libro",
+     "score": 0.267
+    }
+   ]
+  },
+  "telefono": {
+   "meaning": [
+    {
+     "word_id": "coche",
+     "score": 0.551
+    },
+    {
+     "word_id": "cartera",
+     "score": 0.525
+    },
+    {
+     "word_id": "manzana",
+     "score": 0.509
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "coche",
+     "score": 0.342
+    },
+    {
+     "word_id": "estacion",
+     "score": 0.267
+    }
+   ]
+  },
+  "llaves": {
+   "meaning": [
+    {
+     "word_id": "cuchillo",
+     "score": 0.48
+    },
+    {
+     "word_id": "corbata",
+     "score": 0.474
+    },
+    {
+     "word_id": "cartera",
+     "score": 0.461
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "hotel",
+     "score": 0.307
+    },
+    {
+     "word_id": "avion",
+     "score": 0.478
+    }
+   ]
+  },
+  "botella": {
+   "meaning": [
+    {
+     "word_id": "leche",
+     "score": 0.577
+    },
+    {
+     "word_id": "agua",
+     "score": 0.532
+    },
+    {
+     "word_id": "jugo",
+     "score": 0.518
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "vaso",
+     "score": 0.571
+    },
+    {
+     "word_id": "libro",
+     "score": 0.22
+    }
+   ]
+  },
+  "vaso": {
+   "meaning": [
+    {
+     "word_id": "botella",
+     "score": 0.498
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "libro",
+     "score": 0.432
+    },
+    {
+     "word_id": "botella",
+     "score": 0.571
+    }
+   ]
+  },
+  "estacion": {
+   "meaning": [],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "television",
+     "score": 0.438
+    },
+    {
+     "word_id": "libro",
+     "score": 0.377
+    }
+   ]
+  },
+  "piscina": {
+   "meaning": [
+    {
+     "word_id": "agua",
+     "score": 0.509
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "avion",
+     "score": 0.384
+    },
+    {
+     "word_id": "libro",
+     "score": 0.486
+    }
+   ]
+  },
+  "coche": {
+   "meaning": [
+    {
+     "word_id": "telefono",
+     "score": 0.551
+    },
+    {
+     "word_id": "perro",
+     "score": 0.481
+    },
+    {
+     "word_id": "gato",
+     "score": 0.475
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "telefono",
+     "score": 0.342
+    },
+    {
+     "word_id": "hotel",
+     "score": 0.413
+    }
+   ]
+  },
+  "avion": {
+   "meaning": [],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "carta",
+     "score": 0.533
+    },
+    {
+     "word_id": "libro",
+     "score": 0.515
+    }
+   ]
+  },
+  "hotel": {
+   "meaning": [
+    {
+     "word_id": "hospital",
+     "score": 0.513
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "coche",
+     "score": 0.413
+    },
+    {
+     "word_id": "diario",
+     "score": 0.44
+    }
+   ]
+  },
+  "hospital": {
+   "meaning": [
+    {
+     "word_id": "doctor",
+     "score": 0.598
+    },
+    {
+     "word_id": "hotel",
+     "score": 0.513
+    },
+    {
+     "word_id": "bano",
+     "score": 0.48
+    }
+   ],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "diario",
+     "score": 0.504
+    },
+    {
+     "word_id": "libro",
+     "score": 0.48
+    }
+   ]
+  },
+  "museo": {
+   "meaning": [],
+   "spelling": [],
+   "picture": [
+    {
+     "word_id": "diario",
+     "score": 0.318
+    },
+    {
+     "word_id": "libro",
+     "score": 0.42
+    }
+   ]
+  }
+ }
+}

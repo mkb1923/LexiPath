@@ -27,7 +27,7 @@ class IntegrationChecks(unittest.TestCase):
         return self.engine.new_learner('Test', ['animals'])
 
     def answer(self, state, correct=True):
-        if state.get('stage') == 'intro':
+        while state.get('stage') == 'intro':
             self.engine.complete_intro(state)
         pending = state['session']['pending']
         word = self.engine.words[pending['word_id']]['target_word']
@@ -164,7 +164,7 @@ class TestUXPedagogyUpgrades(unittest.TestCase):
         for _ in range(40):
             if resp['stage'] == 'summary':
                 resp = self.client.post(f'/api/learners/{lid}/round').get_json()
-            if resp['stage'] == 'intro':
+            while resp['stage'] == 'intro':
                 resp = self.client.post(
                     f'/api/learners/{lid}/intro-done', json={'question_id': resp['intro_card']['question_id']},
                 ).get_json()
@@ -262,7 +262,7 @@ class TestUXPedagogyUpgrades(unittest.TestCase):
         saw_speak = False
 
         for _ in range(6):
-            if resp['stage'] == 'intro':
+            while resp['stage'] == 'intro':
                 resp = self.client.post(
                     f'/api/learners/{lid}/intro-done',
                     json={'question_id': resp['intro_card']['question_id']},
@@ -354,7 +354,7 @@ class TestUXPedagogyUpgrades(unittest.TestCase):
         lid, _ = self._finish_diagnostic(name='Speak Skip Check')
         resp = self.client.post(f'/api/learners/{lid}/round').get_json()
         for _ in range(6):
-            if resp['stage'] == 'intro':
+            while resp['stage'] == 'intro':
                 resp = self.client.post(
                     f'/api/learners/{lid}/intro-done',
                     json={'question_id': resp['intro_card']['question_id']},
@@ -518,7 +518,7 @@ class TestAdaptivePolicyAndMultimodalITS(unittest.TestCase):
             intro_seen = False
 
             for slot_idx in range(6):
-                if resp['stage'] == 'intro':
+                while resp['stage'] == 'intro':
                     intro_seen = True
                     intro = resp['intro_card']
                     self.assertTrue(intro['spanish'])
@@ -651,7 +651,7 @@ class TestRuntimeRegressions(unittest.TestCase):
         saw_visual = False
         saw_speak = False
         for _ in range(6):
-            if resp['stage'] == 'intro':
+            while resp['stage'] == 'intro':
                 resp = self.client.post(
                     f'/api/learners/{lid}/intro-done',
                     json={'question_id': resp['intro_card']['question_id']},
@@ -718,7 +718,7 @@ class TestRuntimeRegressions(unittest.TestCase):
         lid, _ = self._finish_diag('Speak Fallback')
         resp = self.client.post(f'/api/learners/{lid}/round').get_json()
         for _ in range(6):
-            if resp['stage'] == 'intro':
+            while resp['stage'] == 'intro':
                 resp = self.client.post(
                     f'/api/learners/{lid}/intro-done',
                     json={'question_id': resp['intro_card']['question_id']},
@@ -754,7 +754,7 @@ class TestRuntimeRegressions(unittest.TestCase):
         self.assertTrue(warped['learner']['demo_sandbox_active'])
         self.assertEqual(warped['learner']['demo_time_offset_days'], 14.0)
 
-        if warped['stage'] == 'intro':
+        while warped['stage'] == 'intro':
             warped = self.client.post(
                 f'/api/learners/{lid}/intro-done',
                 json={'question_id': warped['intro_card']['question_id']},
@@ -792,7 +792,7 @@ class TestRuntimeRegressions(unittest.TestCase):
 
         resp = self.client.post(f'/api/learners/{lid}/round').get_json()
         for _ in range(6):
-            if resp['stage'] == 'intro':
+            while resp['stage'] == 'intro':
                 resp = self.client.post(
                     f'/api/learners/{lid}/intro-done',
                     json={'question_id': resp['intro_card']['question_id']},
@@ -839,28 +839,21 @@ class TestRuntimeRegressions(unittest.TestCase):
     def test_f16_intro_reading_time_excluded_from_question_rt(self):
         lid, _ = self._finish_diag('Intro Timer')
         resp = self.client.post(f'/api/learners/{lid}/round').get_json()
-        # Advance until we hit an intro card
-        for _ in range(6):
-            if resp['stage'] == 'intro':
-                st = self.store.get(lid)
-                st['session']['pending']['intro_started_at'] = time.time() - 60.0
-                # Persist modified timestamp back via store.change
-                self.store.change(lid, lambda s: s['session']['pending'].update({'intro_started_at': time.time() - 60.0}))
-                q_res = self.client.post(
-                    f'/api/learners/{lid}/intro-done',
-                    json={'question_id': resp['intro_card']['question_id']},
-                ).get_json()
-                ans_res = self.client.post(
-                    f'/api/learners/{lid}/answer',
-                    json={'question_id': q_res['question']['id'], 'dont_know': True},
-                ).get_json()
-                att = self.store.get(lid)['attempts'][-1]
-                self.assertLess(att['elapsed_seconds_LOG_ONLY'], 5.0)
-                self.assertGreaterEqual(att['intro_duration_sec'], 55.0)
-                return
-            resp = self.client.post(f'/api/learners/{lid}/answer', json={'question_id': resp['question']['id'], 'dont_know': True}).get_json()
-            resp = self.client.post(f'/api/learners/{lid}/next').get_json()
-        self.fail('Expected an intro card on Practice Round 1')
+        # New words: their cards open the round (study phase); reading time is logged per card and is not
+        # part of any question's response time.
+        self.assertEqual(resp['stage'], 'intro')
+        self.assertTrue(resp['intro_card']['study'])
+        self.assertIsNone(resp['question'])
+        self.store.change(lid, lambda s: s['intro_card'].update({'started_at': time.time() - 60.0}))
+        first = resp['intro_card']['word_id']
+        while resp['stage'] == 'intro':
+            resp = self.client.post(f'/api/learners/{lid}/intro-done',
+                                    json={'question_id': resp['intro_card']['question_id']}).get_json()
+        self.assertEqual(resp['stage'], 'question')
+        self.client.post(f'/api/learners/{lid}/answer', json={'question_id': resp['question']['id'], 'dont_know': True})
+        st = self.store.get(lid)
+        self.assertLess(st['attempts'][-1]['elapsed_seconds_LOG_ONLY'], 5.0)
+        self.assertGreaterEqual(st['session']['study_seconds'][first], 55.0)
 
     def test_f18_article_mismatch_and_semantic_accent_pairs(self):
         g_art = evaluate_spanish_text_answer('el mesa', {'target_word': 'mesa', 'article': 'la'})
@@ -891,7 +884,7 @@ class TestRuntimeRegressions(unittest.TestCase):
         lid, _ = self._finish_diag('Lock Order')
         resp = self.client.post(f'/api/learners/{lid}/round').get_json()
         for _ in range(6):
-            if resp['stage'] == 'intro':
+            while resp['stage'] == 'intro':
                 resp = self.client.post(
                     f'/api/learners/{lid}/intro-done',
                     json={'question_id': resp['intro_card']['question_id']},

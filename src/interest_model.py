@@ -4,7 +4,10 @@ Task      : multi-label text classification (supervised).
 Input     : one free-text English learner utterance (typed).
 Features  : TF-IDF word 1-2 grams  +  TF-IDF character 2-5 grams (robust to typos)
             +  6 domain-lexicon counts (how many words of each topic's lexicon the text contains;
-            the lexicon = English glosses of the 100 catalog words + a short hand-written topic word list).
+            the lexicon = English glosses of the 100 catalog words + a short hand-written topic word list)
+            +  12 meaning similarities from a small pretrained text-embedding model (MiniLM, offline;
+            see text_embedding.py): words outside the lexicon ("anime") still reach the closest topic.
+            Without the embedding model files the bundle's fallback pipeline (no meaning block) is used.
 Model     : One-vs-Rest Logistic Regression, one binary classifier per catalog topic.
 Output    : {topic_id: probability in [0, 1]} for the 6 catalog topics, plus the list of
             topics whose probability passes the decision threshold.
@@ -35,7 +38,7 @@ MODEL_PATH = ROOT / 'outputs/v2_models/interest_model_v2.joblib'
 REPORT_PATH = ROOT / 'outputs/v2_models/interest_model_v2.json'
 CATALOG_PATH = ROOT / 'data/v2/catalog_es_en_100.json'
 
-INTEREST_MODEL_VERSION = 'interest_tfidf_ovr_lr_calibrated_v2'
+INTEREST_MODEL_VERSION = 'interest_tfidf_minilm_ovr_lr_calibrated_v3'
 DETECT_THRESHOLD = 0.45      # per-topic probability needed to call a topic "detected"
 SUGGEST_THRESHOLD = 0.40     # aggregated profile score needed to pre-select a topic
 PROFILE_PRIOR_WEIGHT = 1.0   # pseudo-count that keeps a 1-message profile from being over-confident
@@ -105,6 +108,67 @@ class TopicLexiconCounts(BaseEstimator, TransformerMixin):
         return out
 
 
+_STOPWORDS = set("""
+a an the and or but so if of to in on at by for with from about into over after before than then as is am are was
+were be been being do does did have has had i me my mine we our you your he she it its they them their this that
+these those there here what which who whom when where why how all any both each few more most other some such no
+not only own same too very can will just should now also really like love enjoy enjoyed want would could much many
+lot lots time times day days week weekend weekends every always often usually sometimes never favourite favorite
+thing things stuff one two get got go going went make made spend spent free hobby hobbies fun best good great new
+""".split())
+
+
+def content_tokens(text: str) -> list[str]:
+    """Words that can carry a topic (stop words and very short words dropped), in order, deduplicated."""
+    return list(dict.fromkeys(t for t in _TOKEN_RE.findall((text or '').lower()) if len(t) > 2 and t not in _STOPWORDS))
+
+
+class SemanticTopicSimilarity(BaseEstimator, TransformerMixin):
+    """Feature block from a pretrained text-embedding model (MiniLM, offline): meaning similarity to each topic.
+
+    For every topic, two cosine similarities in the embedding space:
+      * word  : the best match between any content word of the text and any word of the topic lexicon
+                ("anime" is close to "film"/"movie", so it reaches a topic even though it is not in the lexicon);
+      * sentence : the whole sentence against the topic centroid (mean of its lexicon word vectors).
+    Nothing is learned here (the lexicon is fixed domain knowledge); the Logistic Regression above learns how
+    much these similarities count and how high they must be, so an interest close to no topic stays unassigned.
+    The embedder is fetched at transform time and never pickled.
+    """
+
+    def __init__(self, lexicon: dict | None = None):
+        self.lexicon = lexicon
+
+    def fit(self, X, y=None):
+        from text_embedding import get_embedder
+
+        emb = get_embedder()
+        if emb is None:
+            raise RuntimeError('Text-embedding model missing: run python src/setup_v2_offline.py --download-if-missing')
+        self.topics_ = list(self.lexicon)
+        self.word_vecs_ = {t: emb.encode(sorted(set(words))) for t, words in self.lexicon.items()}
+        cents = np.stack([v.mean(axis=0) for v in self.word_vecs_.values()])
+        self.centroids_ = cents / np.linalg.norm(cents, axis=1, keepdims=True)
+        return self
+
+    def transform(self, X):
+        from text_embedding import get_embedder
+
+        emb = get_embedder()
+        if emb is None:
+            raise RuntimeError('Text-embedding model missing.')
+        texts = [str(x or '') for x in X]
+        sent = emb.encode(texts)
+        out = np.zeros((len(texts), 2 * len(self.topics_)), dtype=float)
+        for i, text in enumerate(texts):
+            toks = content_tokens(text)
+            tok_vecs = emb.encode(toks) if toks else None
+            for j, t in enumerate(self.topics_):
+                if tok_vecs is not None:
+                    out[i, j] = float((tok_vecs @ self.word_vecs_[t].T).max())
+                out[i, len(self.topics_) + j] = float(sent[i] @ self.centroids_[j])
+        return out
+
+
 def build_topic_lexicon(path: Path = CATALOG_PATH) -> dict[str, list[str]]:
     base = catalog_keywords(path)
     return {t: sorted(base[t] | set(TOPIC_LEXICON_EXTRA.get(t, []))) for t in base}
@@ -127,6 +191,7 @@ def build_pipeline(
     lexicon_weight: float = 1.0,
     lexicon: dict | None = None,
     calibrated: bool = True,
+    semantic_weight: float = 0.0,
 ) -> Pipeline:
     blocks = [
         ('word', TfidfVectorizer(lowercase=True, ngram_range=(1, 2), sublinear_tf=True, min_df=1)),
@@ -136,6 +201,9 @@ def build_pipeline(
     if lexicon_weight > 0:
         blocks.append(('lexicon', TopicLexiconCounts(lexicon or build_topic_lexicon())))
         weights['lexicon'] = lexicon_weight
+    if semantic_weight > 0:
+        blocks.append(('semantic', SemanticTopicSimilarity(lexicon or build_topic_lexicon())))
+        weights['semantic'] = semantic_weight
     features = FeatureUnion(blocks, transformer_weights=weights)
     if calibrated:
         # Probabilities are combined across messages (noisy-OR), so they must mean what they say:
@@ -182,6 +250,14 @@ class InterestModel:
         self.topics = list(bundle['topics'])
         self.threshold = float(bundle.get('threshold', DETECT_THRESHOLD))
         self.version = bundle.get('version', INTEREST_MODEL_VERSION)
+        self.semantic = 'fallback_pipeline' in bundle
+        if self.semantic:
+            from text_embedding import get_embedder
+            if get_embedder() is None:
+                # Embedding model not installed: use the same classifier trained without meaning similarities.
+                self.pipeline = bundle['fallback_pipeline']
+                self.semantic = False
+                self.version = self.version + '+fallback_no_semantic'
 
     @classmethod
     def load(cls, path: Path = MODEL_PATH) -> 'InterestModel':

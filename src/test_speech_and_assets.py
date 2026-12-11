@@ -186,11 +186,12 @@ class TestSpeechProvenanceAndPackaging(unittest.TestCase):
         self.assertTrue(status['ready'], f'Expected offline V2 environment ready, got: {status}')
         self.assertEqual(status['missing_artifacts'], [])
         self.assertTrue(status['whisper_cache_present'])
+        self.assertTrue(status['text_embedding_model_present'])
 
     def _answer_until(self, lid, resp, want_mode=None):
         """Answer prompts correctly (intro cards dismissed) until a `want_mode` prompt is open or the round ends."""
         for _ in range(40):
-            if resp['stage'] == 'intro':
+            while resp['stage'] == 'intro':
                 resp = self.client.post(
                     f'/api/learners/{lid}/intro-done', json={'question_id': resp['intro_card']['question_id']},
                 ).get_json()
@@ -235,7 +236,7 @@ class TestSpeechProvenanceAndPackaging(unittest.TestCase):
         resp = self._answer_until(lid, ans)
         self.assertEqual(resp['stage'], 'summary')
         r1 = self.client.post(f'/api/learners/{lid}/round').get_json()
-        if r1['stage'] == 'intro':
+        while r1['stage'] == 'intro':
             r1 = self.client.post(f'/api/learners/{lid}/intro-done', json={'question_id': r1['intro_card']['question_id']}).get_json()
         pending_w = self.store.get(lid)['session']['pending']
         if pending_w['word_id'] == wid:
@@ -353,7 +354,7 @@ class TestSpeechCalibrationAndDemoClock(unittest.TestCase):
                 r = c.post(f'/api/learners/{lid}/next').get_json()
 
             r = c.post(f'/api/learners/{lid}/round').get_json()
-            if r['stage'] == 'intro':
+            while r['stage'] == 'intro':
                 r = c.post(f'/api/learners/{lid}/intro-done', json={'question_id': r['intro_card']['question_id']}).get_json()
             self.assertEqual(r['question']['category'], 'review')
 
@@ -539,14 +540,25 @@ class CatalogVisualChecks(unittest.TestCase):
         self.assertIn(first_word, s['visual_review_queue'])
 
         e.start_session(s)
+        # The word was only missed in the diagnostic, so it is taught first: its card opens the round and
+        # its question comes later, still with the visual-queue priority.
+        studied = []
+        while s['stage'] == 'intro':
+            studied.append(s['intro_card']['word_id'])
+            e.complete_intro(s)
+        if first_word in studied:
+            for _ in range(12):
+                if s['session']['pending']['word_id'] == first_word:
+                    break
+                p = s['session']['pending']
+                e.answer(s, p['id'], None, dont_know=True)
+                e.next_step(s)
+                while s['stage'] == 'intro':
+                    e.complete_intro(s)
         pending = s['session']['pending']
-        self.assertEqual(pending['category'], 'review')
         self.assertEqual(pending['word_id'], first_word)
         self.assertGreater(pending['utility']['visual_bonus'], 0.0)
-        if s['stage'] == 'intro':
-            e.complete_intro(s, pending['id'])
         e.answer(s, pending['id'], e.words[first_word]['target_word'])
-        self.assertEqual(len(s['attempts']), 13)
         self.assertTrue(s['attempts'][-1]['after_visual_review'])
 
     def test_correct_visual_pick_does_not_requeue_the_word(self):

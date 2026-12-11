@@ -376,7 +376,7 @@ class TestMultiTaskModels(unittest.TestCase):
                 engine.answer(s, q['id'], engine.words[q['word_id']]['target_word'])
                 engine.next_step(s)
             engine.start_session(s)
-            if s['stage'] == 'intro':
+            while s['stage'] == 'intro':
                 engine.complete_intro(s)
             pub_q = engine.payload(s)['question']
             self.assertIsNotNone(pub_q['prediction']['cognitive_load'])

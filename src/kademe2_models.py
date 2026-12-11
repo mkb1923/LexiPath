@@ -284,7 +284,10 @@ def summarize_committee_item(
     p_rf: float,
     p_hlr: float,
     epistemic_std: float,
+    p_dkt: float | None = None,
 ) -> dict:
+    # p_dkt (deep knowledge tracing) is shown as a fifth opinion; the spread and the exploration bonus stay
+    # those of the four original models, which were calibrated together.
     if epistemic_std >= 0.09:
         label = 'Active Probe (Models Disagree)'
     elif epistemic_std >= 0.045:
@@ -297,6 +300,7 @@ def summarize_committee_item(
         'p_mlp': round(float(p_mlp), 4),
         'p_rf': round(float(p_rf), 4),
         'p_hlr': round(float(p_hlr), 4),
+        'p_dkt': None if p_dkt is None else round(float(p_dkt), 4),
         'epistemic_std': round(float(epistemic_std), 4),
         'consensus_label': label,
         'uncertainty_bonus': round(bonus, 4),
